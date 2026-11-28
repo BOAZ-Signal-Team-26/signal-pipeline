@@ -33,7 +33,7 @@ uv run --with-requirements dashboard/requirements.txt \
 ## 4. Streamlit Community Cloud 배포 (S3 전환)
 
 1. Streamlit Community Cloud 앱 설정에서 저장소 `BOAZ-Signal-Team-26/signal-pipeline`, 진입 파일 `dashboard/app.py`를 지정한다.
-2. 앱 비밀값(Secrets)에 아래 키를 등록한다(`exports/*` 읽기 전용 IAM 사용자 키).
+2. 앱 비밀값(Secrets)에 아래 키를 등록한다(대시보드 전용 IAM 사용자: `exports/*`에 `s3:GetObject`, 조건 `s3:prefix: exports/*`로 제한한 `s3:ListBucket` 부여 — 누락 선택 객체가 `403` 대신 `NoSuchKey(404)`로 처리되도록 함).
 
 ```toml
 DASHBOARD_DATA_ROOT = "s3://<버킷명>/exports"

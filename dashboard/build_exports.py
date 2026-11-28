@@ -16,6 +16,8 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
+import uuid
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -396,30 +398,31 @@ def build_exports(
         ]
     )
 
-    # 2단계: 쓰기 중 실패하면 이번에 새로 만든 파일만 정리
-    run_dir = out_root / "runs" / resolved_run_id
-    run_dir.mkdir(parents=True, exist_ok=True)
-    created: list[Path] = []
+    # 2단계: 새 스테이징 폴더에 전체 파일을 완성한 뒤 기존 게시 폴더를 덮어쓰지 않고 게시
+    runs_root = out_root / "runs"
+    runs_root.mkdir(parents=True, exist_ok=True)
+    suffix = uuid.uuid4().hex[:8]
+    stage_dir = runs_root / f".staging-{resolved_run_id}-{suffix}"
+    stage_dir.mkdir(parents=True, exist_ok=False)
+
+    publish_dir_name = resolved_run_id
+    if (runs_root / publish_dir_name).exists():
+        ts = datetime.now(KST).strftime("%Y%m%dT%H%M%S")
+        publish_dir_name = f"{resolved_run_id}__pub-{ts}-{suffix}"
+    final_dir = runs_root / publish_dir_name
+
+    promoted = False
     try:
-        docs_path = run_dir / "dashboard_documents.parquet"
-        if not docs_path.exists():
-            created.append(docs_path)
-        _write_parquet(doc_rows, docs_path, doc_schema)
-
-        judg_path = run_dir / "axis4_judgments.parquet"
-        if not judg_path.exists():
-            created.append(judg_path)
-        _write_parquet(judgment_rows, judg_path, judg_schema)
-
-        res_sum_path = run_dir / "residual_summary.json"
-        if not res_sum_path.exists():
-            created.append(res_sum_path)
-        _write_json_atomic(res_sum_path, cleaned_summary)
+        _write_parquet(doc_rows, stage_dir / "dashboard_documents.parquet", doc_schema)
+        _write_parquet(
+            judgment_rows, stage_dir / "axis4_judgments.parquet", judg_schema
+        )
+        _write_json_atomic(stage_dir / "residual_summary.json", cleaned_summary)
 
         files_map: dict[str, str | None] = {
-            "documents": f"runs/{resolved_run_id}/dashboard_documents.parquet",
-            "axis4_judgments": f"runs/{resolved_run_id}/axis4_judgments.parquet",
-            "residual_summary": f"runs/{resolved_run_id}/residual_summary.json",
+            "documents": f"runs/{publish_dir_name}/dashboard_documents.parquet",
+            "axis4_judgments": f"runs/{publish_dir_name}/axis4_judgments.parquet",
+            "residual_summary": f"runs/{publish_dir_name}/residual_summary.json",
             "sanction_validation": None,
             "sanction_summary": None,
             "section_scores": None,
@@ -427,22 +430,21 @@ def build_exports(
         }
 
         if sanction_rows is not None and sanction_summary is not None:
-            s_parq = run_dir / "sanction_validation.parquet"
-            if not s_parq.exists():
-                created.append(s_parq)
-            _write_parquet(sanction_rows, s_parq, sanction_schema)
-
-            s_json = run_dir / "sanction_summary.json"
-            if not s_json.exists():
-                created.append(s_json)
-            _write_json_atomic(s_json, sanction_summary)
-
+            _write_parquet(
+                sanction_rows,
+                stage_dir / "sanction_validation.parquet",
+                sanction_schema,
+            )
+            _write_json_atomic(stage_dir / "sanction_summary.json", sanction_summary)
             files_map["sanction_validation"] = (
-                f"runs/{resolved_run_id}/sanction_validation.parquet"
+                f"runs/{publish_dir_name}/sanction_validation.parquet"
             )
             files_map["sanction_summary"] = (
-                f"runs/{resolved_run_id}/sanction_summary.json"
+                f"runs/{publish_dir_name}/sanction_summary.json"
             )
+
+        stage_dir.rename(final_dir)
+        promoted = True
 
         official = {
             "contract_version": CONTRACT_VERSION,
@@ -458,9 +460,10 @@ def build_exports(
         official_path = out_root / "official.json"
         _write_json_atomic(official_path, official)
     except Exception:
-        for path in created:
-            if path.exists():
-                path.unlink()
+        if stage_dir.exists():
+            shutil.rmtree(stage_dir, ignore_errors=True)
+        if promoted and final_dir.exists():
+            shutil.rmtree(final_dir, ignore_errors=True)
         raise
 
     return official_path

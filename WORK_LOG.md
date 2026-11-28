@@ -15,7 +15,8 @@
 - 실측(11월 28일, 로컬 내보내기 기준: 펀드 묶음 489개, 대표 문서 489건×10항목=4,890행, 운용사 제재 대조군 35곳)
   - `build_exports.py` 실행 결과(`../signal-data/exports/dashboard/`): 입력 SHA-256 일치, 잔차-판정 항목 건수 불일치 0건. 전체 번들 크기 약 685KB(`dashboard_documents.parquet` 29KB, `axis4_judgments.parquet` 649KB, `sanction_validation.parquet` 4.4KB, JSON 2.9KB)
   - 헤드리스 Streamlit AppTest로 3화면 전체(화면 1 지표·분포·잔차 상위 목록, 화면 2 상품 상세·10항목 펼치기, 화면 3 항목별 분해·쉬운 문장 슬롯·제재 검증 표) 예외 0건 렌더링 확인
-- 검증: `uv run ruff check .`, `uv run ruff format --check .` 통과. `uv run pytest` 316개 통과, 54개 생략(DB·선택 의존성). `uv run --with-requirements dashboard/requirements.txt pytest tests/dashboard/test_dashboard_contract.py` 6개 통과
+- PR #108 CodeRabbit 리뷰 반영(11월 29일): 화면 2 빈 필터 시 전체 대체 대신 결과 없음 안내, 화면 3 쉬운 문장 변환에 공통 문서 필터 적용, `build_exports.py` 스테이징 디렉터리 완성 후 비덮어쓰기 게시 및 실패 시 기존 번들 보존, 대시보드 IAM `s3:ListBucket`(`exports/*` 접두어 제한) 명시
+- 검증: `uv run ruff check .`, `uv run ruff format --check .` 통과. `uv run pytest` 316개 통과, 54개 생략(DB·선택 의존성). `uv run --with-requirements dashboard/requirements.txt pytest tests/dashboard/test_dashboard_contract.py` 7개 통과
 
 ## 2026-11-25 — 축 1·2 검증 설계(사람·LLM 이해도)와 쉬운 문장 변환 기록
 

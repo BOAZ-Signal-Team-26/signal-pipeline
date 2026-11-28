@@ -189,3 +189,50 @@ def test_build_exports_roundtrip_parquet_and_path_traversal_guard(
 
     with pytest.raises(ValueError, match="허용되지 않는 상대 경로"):
         _read_bytes(str(out_root), "../secret.txt")
+
+    # 같은 score_run_id 재실행: 기존 게시 폴더를 덮어쓰지 않고 새 게시 폴더에 생성
+    first_docs_rel = bundle.official["files"]["documents"]
+    first_docs_bytes = (out_root / first_docs_rel).read_bytes()
+    official_path_2 = build_exports(
+        residual_csv=residual_csv,
+        residual_json=residual_json,
+        judgments_csv=judgments_csv,
+        sanction_csv=sanction_csv,
+        score_run_id="score-test-01",
+        out_root=out_root,
+    )
+    bundle_2 = load_bundle(str(out_root))
+    second_docs_rel = bundle_2.official["files"]["documents"]
+    assert official_path_2 == official_path
+    assert second_docs_rel != first_docs_rel
+    assert (out_root / first_docs_rel).read_bytes() == first_docs_bytes
+
+    # 재실행 도중 쓰기 실패 시 기존 official.json·번들 유지 및 스테이징 정리
+    import build_exports as be_mod
+
+    orig_write_json = be_mod._write_json_atomic
+    calls = {"n": 0}
+
+    def _boom_on_second(dest: Path, payload: dict) -> None:
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise OSError("disk full")
+        orig_write_json(dest, payload)
+
+    orig_official_bytes = official_path.read_bytes()
+    be_mod._write_json_atomic = _boom_on_second
+    try:
+        with pytest.raises(OSError, match="disk full"):
+            build_exports(
+                residual_csv=residual_csv,
+                residual_json=residual_json,
+                judgments_csv=judgments_csv,
+                sanction_csv=sanction_csv,
+                score_run_id="score-test-01",
+                out_root=out_root,
+            )
+    finally:
+        be_mod._write_json_atomic = orig_write_json
+
+    assert official_path.read_bytes() == orig_official_bytes
+    assert not list((out_root / "runs").glob(".staging-*"))

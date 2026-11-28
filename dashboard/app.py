@@ -333,7 +333,13 @@ def _render_screen_2(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
     )
     all_docs["fund_uid"] = all_docs["corp_code"] + "::" + all_docs["fund_key"]
 
-    pool = filtered.copy() if not filtered.empty else all_docs.copy()
+    if filtered.empty:
+        st.info(
+            "현재 필터 조건에 해당하는 펀드 묶음이 없습니다. 좌측 필터를 조정해 주세요."
+        )
+        return
+
+    pool = filtered.copy()
     pool["fund_uid"] = pool["corp_code"] + "::" + pool["fund_key"]
     options = pool["fund_uid"].tolist()
     label_map = dict(
@@ -568,25 +574,30 @@ def _render_screen_3(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
             and "simplified_text" in sec_df.columns
             and sec_df["simplified_text"].notna().any()
         ):
-            valid_rw = sec_df[
-                sec_df["simplified_text"].notna()
-                & sec_df["meaning_preserved"].fillna(False).astype(bool)
+            rcepts_tab2 = set(filtered["rcept_no"].dropna().tolist())
+            scoped_sec = sec_df[sec_df["rcept_no"].isin(rcepts_tab2)]
+            valid_rw = scoped_sec[
+                scoped_sec["simplified_text"].notna()
+                & scoped_sec["meaning_preserved"].fillna(False).astype(bool)
             ]
-            for _, rw in valid_rw.head(20).iterrows():
-                st.markdown(f"#### `{rw['rcept_no']}` · {rw['section_title']}")
-                left, right = st.columns(2)
-                with left:
-                    st.caption(
-                        f"원문 · 백분위 {rw['section_percentile']:.1f} · LLM 정답률 {_format_pct(rw['llm_acc_before'])}"
-                    )
-                    st.write(rw["original_excerpt"])
-                with right:
-                    st.caption(
-                        f"쉬운 문장 변환 · 재계산 백분위 {rw['simplified_percentile']:.1f} · "
-                        f"LLM 정답률 {_format_pct(rw['llm_acc_after'])}"
-                    )
-                    st.write(rw["simplified_text"])
-                st.divider()
+            if valid_rw.empty:
+                st.info("현재 필터 조건에 해당하는 쉬운 문장 변환 결과가 없습니다.")
+            else:
+                for _, rw in valid_rw.head(20).iterrows():
+                    st.markdown(f"#### `{rw['rcept_no']}` · {rw['section_title']}")
+                    left, right = st.columns(2)
+                    with left:
+                        st.caption(
+                            f"원문 · 백분위 {rw['section_percentile']:.1f} · LLM 정답률 {_format_pct(rw['llm_acc_before'])}"
+                        )
+                        st.write(rw["original_excerpt"])
+                    with right:
+                        st.caption(
+                            f"쉬운 문장 변환 · 재계산 백분위 {rw['simplified_percentile']:.1f} · "
+                            f"LLM 정답률 {_format_pct(rw['llm_acc_after'])}"
+                        )
+                        st.write(rw["simplified_text"])
+                    st.divider()
         else:
             st.info(
                 "제2부 10절(투자위험)·13절(수수료와 보수) 쉬운 문장 변환 결과(`section_scores.parquet`) "
