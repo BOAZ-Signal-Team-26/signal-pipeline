@@ -119,7 +119,8 @@ def _parse_sql_tables(
     )
 
     pattern = re.compile(
-        r"^create table(?: if not exists)? (raw|staging|mart)\.(\w+) \(\n(.*?)\n\);",
+        # 허용 목록 밖 스키마(public 등)도 수집해 DBML 대조와 스키마 점검에 넣는다
+        r"^create table(?: if not exists)? (\w+)\.(\w+) \(\n(.*?)\n\);",
         re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
     table_check_re = re.compile(
@@ -132,7 +133,7 @@ def _parse_sql_tables(
     )
     for match in pattern.finditer(sql_no_block):
         schema, tname, body = match.group(1).lower(), match.group(2), match.group(3)
-        schema_counts[schema] += 1
+        schema_counts[schema] = schema_counts.get(schema, 0) + 1
         cols: dict[str, bool] = {}
         pk_cols: set[str] = set()
         for raw_line in body.splitlines():
@@ -198,6 +199,8 @@ def verify_schema_ddl(
         table_diffs.append(f"DBML에만 있는 표: {', '.join(only_dbml)}")
     if only_sql:
         table_diffs.append(f"DDL에만 있는 표: {', '.join(only_sql)}")
+    if extra := sorted(set(schema_counts) - {"raw", "staging", "mart"}):
+        table_diffs.append(f"허용되지 않은 스키마: {', '.join(extra)}")
 
     column_diffs: list[str] = []
     not_null_diffs: list[str] = []

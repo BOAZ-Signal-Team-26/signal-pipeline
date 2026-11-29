@@ -46,3 +46,18 @@ create table if not exists raw.sample_pk (
     assert unprefixed == []
     assert counts == {"raw": 1, "staging": 0, "mart": 0}
     assert tables == {"sample_pk": {"a": True, "b": True, "c": False}}
+
+
+def test_table_outside_allowed_schemas_is_reported(tmp_path: Path) -> None:
+    sql = (ROOT / "db/migrations/V1__erd_v2_2.sql").read_text(encoding="utf-8")
+    extra = tmp_path / "extra.sql"
+    extra.write_text(
+        sql + "\ncreate table public.extra (\n  id int\n);\n", encoding="utf-8"
+    )
+    report = verify_schema_ddl(sql_path=extra)
+    assert report.schema_counts["public"] == 1
+    assert report.table_diffs == [
+        "DDL에만 있는 표: extra",
+        "허용되지 않은 스키마: public",
+    ]
+    assert report.total_mismatches > 0
