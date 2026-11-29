@@ -56,6 +56,7 @@
 ### 2-3. 작업 실행 방식
 
 - 모든 작업은 BashOperator로 `uv run python -m signal_pipeline.<모듈>`을 실행. 근거: Airflow 제약 파일과 `uv.lock`이 8개 패키지에서 충돌(10월 18일 확인)해 환경을 분리함(저장 계층 설계 6절 10)
+- `uv run`은 실행 전에 가상환경을 다시 맞추지 않음. EC2 `/etc/sysconfig/airflow`의 `UV_NO_SYNC=1`을 작업이 물려받음(그대로 두면 `dev` 그룹 pytest·ruff·pre-commit이 운영 가상환경에 설치됨, signal-infra 이슈 #39). 그래서 BashOperator에 `env=`를 줄 때는 `append_env=True`로 기존 환경 변수를 함께 넘김. 의존성이 바뀐 코드는 배포 때 `uv sync --locked --no-dev`로 가상환경에 반영함
 - Airflow는 작업의 종료 코드만 봄. 크롤러는 실패 시 종료 코드 1(PR #47), 추출기·적재도 같은 규칙을 따름
 - 작업에 넘기는 값: `RAW_ROOT`, `DATABASE_URL`, `RUN_ID`, `EXTRACT_WORKERS`(2). 비밀값은 SSM Parameter Store에서 읽어 환경 변수로(저장 계층 설계 3.8)
 - 동시 작업 수 2(저장 계층 설계 3.3). 추출기 안의 파일 병렬(`EXTRACT_WORKERS`)도 2라, 추출 작업 하나가 CPU 2개를 다 씀
