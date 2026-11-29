@@ -240,7 +240,10 @@ def _render_screen_1(
             ascending=[False, False, True],
             na_position="last",
         ).reset_index(drop=True)
-        ranked.insert(0, "순위", range(1, len(ranked) + 1))
+        # 잔차가 있는 행에만 순위를 붙임. 회귀 제외 묶음은 표에 남기되 순위는 비움(Codex 반대 관점 리뷰)
+        has_res = ranked[res_col].notna()
+        ranked.insert(0, "순위", pd.Series(pd.NA, index=ranked.index, dtype="Int64"))
+        ranked.loc[has_res, "순위"] = range(1, int(has_res.sum()) + 1)
 
         display_df = pd.DataFrame(
             {

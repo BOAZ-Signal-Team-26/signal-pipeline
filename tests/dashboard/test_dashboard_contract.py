@@ -17,6 +17,7 @@ from build_exports import (
     infer_baseline_date,
     load_residual_rows,
     sanitize_residual_summary,
+    sha256_file,
     verify_residual_matches_judgments,
 )
 from constants import (
@@ -156,7 +157,13 @@ def test_build_exports_roundtrip_parquet_and_path_traversal_guard(
     residual_json = tmp_path / "residual.json"
     residual_json.write_text(
         json.dumps(
-            {"groups": 1, "used": 1, "model_a": {"r2": 0.1}, "model_b": {"r2": 0.4}}
+            {
+                "groups": 1,
+                "used": 1,
+                "model_a": {"r2": 0.1},
+                "model_b": {"r2": 0.4},
+                "inputs": {"judgments_csv": {"sha256": sha256_file(judgments_csv)}},
+            }
         ),
         encoding="utf-8",
     )
@@ -236,3 +243,42 @@ def test_build_exports_roundtrip_parquet_and_path_traversal_guard(
 
     assert official_path.read_bytes() == orig_official_bytes
     assert not list((out_root / "runs").glob(".staging-*"))
+
+    # Codex 리뷰(PR #108): 요약 JSON에 입력 해시가 없으면 게시하지 않고 기존 official.json 유지
+    no_hash_json = tmp_path / "residual_no_hash.json"
+    no_hash_json.write_text(json.dumps({"groups": 1, "used": 1}), encoding="utf-8")
+    with pytest.raises(ValueError, match="입력 해시"):
+        build_exports(
+            residual_csv=residual_csv,
+            residual_json=no_hash_json,
+            judgments_csv=judgments_csv,
+            score_run_id="score-test-01",
+            out_root=out_root,
+        )
+    assert official_path.read_bytes() == orig_official_bytes
+
+    # Codex 리뷰(PR #108): 같은 실행을 동시에 처음 게시해 다른 빌드가 먼저 폴더를 만든 경우
+    orig_write_parquet = be_mod._write_parquet
+    other = out_root / "runs" / "score-race"
+
+    def _other_build_wins(rows, dest, schema) -> None:
+        if not other.exists():
+            other.mkdir()
+            (other / "dashboard_documents.parquet").write_bytes(b"other")
+        orig_write_parquet(rows, dest, schema)
+
+    be_mod._write_parquet = _other_build_wins
+    try:
+        build_exports(
+            residual_csv=residual_csv,
+            residual_json=residual_json,
+            judgments_csv=judgments_csv,
+            score_run_id="score-race",
+            out_root=out_root,
+        )
+    finally:
+        be_mod._write_parquet = orig_write_parquet
+    race = load_bundle(str(out_root))
+    assert race.official["files"]["documents"].startswith("runs/score-race__pub-")
+    assert len(race.documents) == 1
+    assert (other / "dashboard_documents.parquet").read_bytes() == b"other"

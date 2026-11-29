@@ -323,10 +323,12 @@ def build_exports(
     raw_summary = json.loads(residual_json.read_text(encoding="utf-8"))
     expected_sha = raw_summary.get("inputs", {}).get("judgments_csv", {}).get("sha256")
     actual_sha = sha256_file(judgments_csv)
-    if expected_sha and actual_sha != expected_sha and not allow_sha_mismatch:
+    # 해시가 없거나 비어 있어도 같은 실행인지 확인할 수 없으므로 게시하지 않음(Codex 반대 관점 리뷰)
+    if actual_sha != expected_sha and not allow_sha_mismatch:
         raise ValueError(
-            "판정 CSV 해시가 잔차 요약 JSON의 입력 해시와 다릅니다. "
-            "같은 실행의 판정 CSV를 지정하거나 --allow-sha-mismatch를 사용하세요."
+            "판정 CSV 해시가 잔차 요약 JSON의 입력 해시(inputs.judgments_csv.sha256)와 "
+            "다르거나 요약 JSON에 없습니다. 같은 실행의 판정 CSV를 지정하거나 "
+            "--allow-sha-mismatch를 사용하세요."
         )
 
     resolved_run_id = score_run_id or judgments_csv.parent.name
@@ -405,10 +407,13 @@ def build_exports(
     stage_dir = runs_root / f".staging-{resolved_run_id}-{suffix}"
     stage_dir.mkdir(parents=True, exist_ok=False)
 
+    def _unique_name() -> str:
+        ts = datetime.now(KST).strftime("%Y%m%dT%H%M%S")
+        return f"{resolved_run_id}__pub-{ts}-{uuid.uuid4().hex[:8]}"
+
     publish_dir_name = resolved_run_id
     if (runs_root / publish_dir_name).exists():
-        ts = datetime.now(KST).strftime("%Y%m%dT%H%M%S")
-        publish_dir_name = f"{resolved_run_id}__pub-{ts}-{suffix}"
+        publish_dir_name = _unique_name()
     final_dir = runs_root / publish_dir_name
 
     promoted = False
@@ -419,10 +424,11 @@ def build_exports(
         )
         _write_json_atomic(stage_dir / "residual_summary.json", cleaned_summary)
 
+        # 게시 폴더 이름은 rename 뒤에 확정되므로 파일 이름만 두고 경로는 나중에 붙임
         files_map: dict[str, str | None] = {
-            "documents": f"runs/{publish_dir_name}/dashboard_documents.parquet",
-            "axis4_judgments": f"runs/{publish_dir_name}/axis4_judgments.parquet",
-            "residual_summary": f"runs/{publish_dir_name}/residual_summary.json",
+            "documents": "dashboard_documents.parquet",
+            "axis4_judgments": "axis4_judgments.parquet",
+            "residual_summary": "residual_summary.json",
             "sanction_validation": None,
             "sanction_summary": None,
             "section_scores": None,
@@ -436,15 +442,24 @@ def build_exports(
                 sanction_schema,
             )
             _write_json_atomic(stage_dir / "sanction_summary.json", sanction_summary)
-            files_map["sanction_validation"] = (
-                f"runs/{publish_dir_name}/sanction_validation.parquet"
-            )
-            files_map["sanction_summary"] = (
-                f"runs/{publish_dir_name}/sanction_summary.json"
-            )
+            files_map["sanction_validation"] = "sanction_validation.parquet"
+            files_map["sanction_summary"] = "sanction_summary.json"
 
-        stage_dir.rename(final_dir)
+        try:
+            stage_dir.rename(final_dir)
+        except OSError:
+            # 같은 score_run_id를 동시에 처음 게시하면 다른 빌드가 먼저 폴더를 만들 수 있음.
+            # 덮어쓰지 않고 새 이름으로 한 번 더 시도함(Codex 반대 관점 리뷰)
+            if not final_dir.exists():
+                raise
+            publish_dir_name = _unique_name()
+            final_dir = runs_root / publish_dir_name
+            stage_dir.rename(final_dir)
         promoted = True
+        files_map = {
+            k: (None if v is None else f"runs/{publish_dir_name}/{v}")
+            for k, v in files_map.items()
+        }
 
         official = {
             "contract_version": CONTRACT_VERSION,
