@@ -41,11 +41,18 @@ create table if not exists raw.sample_pk (
   c text,
   primary key (a, b)
 );
+create table if not exists raw.sample_chk (
+  c text,
+  constraint c_check check (c <> 'primary key (c)')
+);
 """
     tables, _, counts, unprefixed = _parse_sql_tables(sample)
     assert unprefixed == []
-    assert counts == {"raw": 1, "staging": 0, "mart": 0}
-    assert tables == {"sample_pk": {"a": True, "b": True, "c": False}}
+    assert counts == {"raw": 2, "staging": 0, "mart": 0}
+    assert tables == {
+        "sample_pk": {"a": True, "b": True, "c": False},
+        "sample_chk": {"c": False},
+    }
 
 
 def test_table_outside_allowed_schemas_is_reported(tmp_path: Path) -> None:

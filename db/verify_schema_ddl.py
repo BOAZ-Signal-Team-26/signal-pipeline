@@ -128,7 +128,8 @@ def _parse_sql_tables(
         re.IGNORECASE,
     )
     table_pk_re = re.compile(
-        r"primary\s+key\s*\(([^)]+)\)",
+        # 줄 맨 앞(선택적 CONSTRAINT 이름 뒤)의 PRIMARY KEY만. CHECK 문자열 안의 글자는 무시
+        r"(?:constraint\s+\w+\s+)?primary\s+key\s*\(([^)]+)\)",
         re.IGNORECASE,
     )
     for match in pattern.finditer(sql_no_block):
@@ -150,7 +151,7 @@ def _parse_sql_tables(
                     checks[(tname, cname_chk)] = [
                         v.strip().strip("'") for v in tbl_chk.group(2).split(",")
                     ]
-                tbl_pk = table_pk_re.search(line)
+                tbl_pk = table_pk_re.match(line)
                 if tbl_pk:
                     for col_part in tbl_pk.group(1).split(","):
                         col_clean = col_part.strip().strip('"')
