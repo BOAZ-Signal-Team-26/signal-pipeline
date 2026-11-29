@@ -288,3 +288,12 @@ def test_class_code_substring_is_not_matched() -> None:
     value = {"classes": [_cls("C", 1.0), _cls("Ce", 0.9), _cls("A", 0.4)]}
     fixed, _ = fee_input.correct(value, table)
     assert [c["total_fee"]["amount"] for c in fixed["classes"]] == [1.0, 0.8, 0.5]
+
+
+def test_different_class_code_is_not_order_matched() -> None:
+    # CodeRabbit(PR #102): 행 수가 같아도 정리본 Ce·A, 모델 C·A면 C를 Ce 행에 순서로 맞추지 않음
+    rows = (fee_input.FeeRow("Ce", "0.8", None), fee_input.FeeRow("A", "0.5", None))
+    table = fee_input.FeeTable("t", "p", "0" * 64, rows)
+    value = {"classes": [_cls("C", 1.0), _cls("A", 0.4)]}
+    fixed, _ = fee_input.correct(value, table)
+    assert [c["total_fee"]["amount"] for c in fixed["classes"]] == [1.0, 0.5]

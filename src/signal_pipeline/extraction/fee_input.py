@@ -147,15 +147,38 @@ def _name_index(name: str | None, rows: tuple[FeeRow, ...]) -> int | None:
     return coded[0] if len(coded) == 1 else None
 
 
+_CODE = re.compile(r"([A-Za-z][A-Za-z0-9-]{0,5})(?:\(.*)?")
+_PAREN_CODE = re.compile(r"\(([A-Za-z][A-Za-z0-9-]{0,5})\)")
+
+
+def _code(name: str) -> str | None:
+    """클래스 코드: 이름 전체(「Ce」), 맨 앞 코드(「A(…)」), 괄호 코드(「…(A)」) 순. 없으면 None."""
+    m = _CODE.fullmatch(name) or _PAREN_CODE.search(name)
+    return m.group(1) if m else None
+
+
+def _codes_differ(name: str | None, label: str) -> bool:
+    a, b = _code(_bare(name)), _code(label)
+    return a is not None and b is not None and a != b
+
+
 def _mapping(classes: list[dict], rows: tuple[FeeRow, ...]) -> list[int | None]:
     """클래스마다 맞춘 행 번호. 이름으로 못 맞춘 클래스는 행 수가 같고, 이름으로 맞춘 클래스가 모두
-    같은 순서의 행에 맞았을 때만 같은 순서의 행을 씀(순서가 하나라도 어긋나면 순서 매칭을 쓰지 않음)."""
+    같은 순서의 행에 맞았을 때만 같은 순서의 행을 씀(순서가 하나라도 어긋나면 순서 매칭을 쓰지 않음).
+    클래스 코드가 서로 다르게 적힌 행(모델 「C」, 정리본 「Ce」)에는 순서 매칭도 쓰지 않음."""
     by_name = [_name_index(c["class_name"], rows) for c in classes]
     in_order = len(rows) == len(classes) and all(
         j is None or j == i for i, j in enumerate(by_name)
     )
     return [
-        j if j is not None else (i if in_order else None) for i, j in enumerate(by_name)
+        j
+        if j is not None
+        else (
+            i
+            if in_order and not _codes_differ(c["class_name"], rows[i].label)
+            else None
+        )
+        for i, (c, j) in enumerate(zip(classes, by_name))
     ]
 
 
