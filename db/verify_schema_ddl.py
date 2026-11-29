@@ -109,9 +109,12 @@ def _parse_sql_tables(
     checks: dict[tuple[str, str], list[str]] = {}
     schema_counts = {"raw": 0, "staging": 0, "mart": 0}
 
+    # 블록 주석(/* ... */) 안의 예시 CREATE TABLE 오탐 방지
+    sql_no_block = re.sub(r"/\*.*?\*/", "", sql, flags=re.DOTALL)
+
     unprefixed = re.findall(
         r"^create table(?: if not exists)? (\w+) \(",
-        sql,
+        sql_no_block,
         re.MULTILINE | re.IGNORECASE,
     )
 
@@ -123,10 +126,15 @@ def _parse_sql_tables(
         r"check\s*\(\s*(\w+)\s+in\s*\(([^)]+)\)",
         re.IGNORECASE,
     )
-    for match in pattern.finditer(sql):
+    table_pk_re = re.compile(
+        r"primary\s+key\s*\(([^)]+)\)",
+        re.IGNORECASE,
+    )
+    for match in pattern.finditer(sql_no_block):
         schema, tname, body = match.group(1).lower(), match.group(2), match.group(3)
         schema_counts[schema] += 1
         cols: dict[str, bool] = {}
+        pk_cols: set[str] = set()
         for raw_line in body.splitlines():
             line = re.sub(r"--.*$", "", raw_line).strip()
             if not line:
@@ -141,6 +149,12 @@ def _parse_sql_tables(
                     checks[(tname, cname_chk)] = [
                         v.strip().strip("'") for v in tbl_chk.group(2).split(",")
                     ]
+                tbl_pk = table_pk_re.search(line)
+                if tbl_pk:
+                    for col_part in tbl_pk.group(1).split(","):
+                        col_clean = col_part.strip().strip('"')
+                        if col_clean:
+                            pk_cols.add(col_clean)
                 continue
             col_match = re.match(r"^(\w+)\s+(.*)$", line)
             if col_match:
@@ -158,6 +172,9 @@ def _parse_sql_tables(
                     checks[(tname, cname)] = [
                         v.strip().strip("'") for v in chk.group(1).split(",")
                     ]
+        for pk_col in pk_cols:
+            if pk_col in cols:
+                cols[pk_col] = True
         tables[tname] = cols
     return tables, checks, schema_counts, unprefixed
 

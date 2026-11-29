@@ -27,6 +27,7 @@
 | `Enum` 정의 및 인라인 `CHECK (... IN (...))` | 27종(30칼럼) | 30칼럼 | **0** |
 | 스키마 누락 표(`public` 생성) | — | 0 | **0** |
 
+- 검증 범위 한계: `db/verify_schema_ddl.py`는 표 이름·칼럼 이름·`NOT NULL` 제약·`Enum` `CHECK` 값 집합·스키마 접두어만 자동 대조하며, 물리 칼럼 데이터 타입(예: `varchar(n)`·`text`·`bigint`·`timestamptz`)은 비교하지 않는다. 물리 타입 정합성은 [데이터 테이블·ERD 설계](data-model.md) 「물리 결정」 6건 기준으로 별도 관리한다.
 - 참고: `raw.document.distributor_id → staging.distributor` 논리 관계는 `raw` 단독 복원을 위해 물리 외래 키 대신 `db/checks/document_distributor.sql`(0행 검증)으로 대체한다([데이터 테이블·ERD 설계](data-model.md) 「물리 결정」 6).
 
 ---
@@ -50,7 +51,7 @@
 |---|---:|---:|---:|
 | 수수료(`fee_structure`) 실패(FAILED) | 52건 | 20건 | **2건** |
 | 수수료 성공(FOUND) | 약 448건 | 약 480건 | **495건** |
-| 표 값 보정 건수(「총보수·비용」 열 오류 대응) | — | — | **161건** |
+| `fee-table-v1` 표 값 보정 건수(정규화 OK 457건 중 총보수·동종유형 열 값 보정) | — | — | **161건** |
 | FOUND 클래스 근거 확인률 | — | — | **90.1%** |
 | 적재 검증 위반 | 0 | 0 | **0** |
 

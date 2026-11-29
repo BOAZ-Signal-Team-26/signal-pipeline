@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "db") not in sys.path:
     sys.path.insert(0, str(ROOT / "db"))
 
-from verify_schema_ddl import verify_schema_ddl
+from verify_schema_ddl import _parse_sql_tables, verify_schema_ddl
 
 
 def test_ddl_tables_match_dbml() -> None:
@@ -26,3 +26,23 @@ def test_ddl_tables_match_dbml() -> None:
     assert report.enum_diffs == []
     assert report.total_mismatches == 0
     assert not re.search(r"^create table if not exists \w+ \(", sql, re.MULTILINE)
+
+
+def test_parse_sql_ignores_block_comments_and_marks_table_level_pk() -> None:
+    sample = """
+/*
+create table fake_in_comment (
+  id int
+);
+*/
+create table if not exists raw.sample_pk (
+  a bigint,
+  b text,
+  c text,
+  primary key (a, b)
+);
+"""
+    tables, _, counts, unprefixed = _parse_sql_tables(sample)
+    assert unprefixed == []
+    assert counts == {"raw": 1, "staging": 0, "mart": 0}
+    assert tables == {"sample_pk": {"a": True, "b": True, "c": False}}
