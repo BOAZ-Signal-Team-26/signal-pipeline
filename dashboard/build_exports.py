@@ -297,7 +297,7 @@ def _write_parquet(rows: list[dict[str, Any]], dest: Path, schema: Any) -> None:
 
 
 def _write_json_atomic(dest: Path, payload: dict[str, Any]) -> None:
-    tmp = dest.with_name(f".{dest.name}.tmp")
+    tmp = dest.with_name(f".{dest.name}.{uuid.uuid4().hex[:8]}.tmp")
     tmp.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
