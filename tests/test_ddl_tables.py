@@ -1,21 +1,28 @@
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "db") not in sys.path:
+    sys.path.insert(0, str(ROOT / "db"))
+
+from verify_schema_ddl import verify_schema_ddl
 
 
 def test_ddl_tables_match_dbml() -> None:
-    dbml = (ROOT / "docs/schema.dbml").read_text(encoding="utf-8")
     sql = (ROOT / "db/migrations/V1__erd_v2_2.sql").read_text(encoding="utf-8")
-    dbml_tables = set(re.findall(r"^Table (\w+) \{", dbml, re.MULTILINE))
-    placed = re.findall(
-        r"^create table if not exists (raw|staging|mart)\.(\w+) \(", sql, re.MULTILINE
-    )
-    assert len(dbml_tables) == 17
-    assert {table for _, table in placed} == dbml_tables
-    counts = {
-        schema: sum(s == schema for s, _ in placed)
-        for schema in ("raw", "staging", "mart")
-    }
-    assert counts == {"raw": 5, "staging": 9, "mart": 3}
+    report = verify_schema_ddl()
+    assert report.dbml_tables == 17
+    assert report.sql_tables == 17
+    assert report.schema_counts == {"raw": 5, "staging": 9, "mart": 3}
+    assert report.total_columns == 236
+    assert report.total_not_null == 127
+    assert report.dbml_enums == 27
+    assert report.checked_enum_columns == 30
+    assert report.unprefixed_tables == []
+    assert report.table_diffs == []
+    assert report.column_diffs == []
+    assert report.not_null_diffs == []
+    assert report.enum_diffs == []
+    assert report.total_mismatches == 0
     assert not re.search(r"^create table if not exists \w+ \(", sql, re.MULTILINE)
