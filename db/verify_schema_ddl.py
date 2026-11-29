@@ -14,6 +14,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DBML = ROOT / "docs" / "schema.dbml"
 DEFAULT_SQL = ROOT / "db" / "migrations" / "V1__erd_v2_2.sql"
+# 표별 스키마 배치. DBML에는 스키마가 없으므로 signal-infra docs/storage-design.md 3.6절 표를 옮겨 둠
+# (data-model.md 「물리 결정」 6: raw 5, staging 9, mart 3)
+EXPECTED_SCHEMA = {
+    **dict.fromkeys(
+        (
+            "pipeline_run",
+            "collection_attempt",
+            "raw_object",
+            "document",
+            "source_watermark",
+        ),
+        "raw",
+    ),
+    **dict.fromkeys(
+        (
+            "distributor",
+            "fund_group",
+            "product",
+            "product_distributor",
+            "document_product",
+            "match_failure",
+            "file_extraction",
+            "section",
+            "llm_field_extraction",
+        ),
+        "staging",
+    ),
+    **dict.fromkeys(("metric_definition", "population_snapshot", "score"), "mart"),
+}
 
 
 @dataclass(frozen=True)
@@ -97,16 +126,34 @@ def _parse_dbml_tables(dbml: str) -> dict[str, dict[str, tuple[str, bool]]]:
     return tables
 
 
+def _check_body(text: str) -> str | None:
+    """첫 「check (」부터 짝이 맞는 닫는 괄호까지의 안쪽 식. check가 없으면 None."""
+    m = re.search(r"\bcheck\s*\(", text, re.IGNORECASE)
+    if not m:
+        return None
+    depth, start = 1, m.end()
+    for i in range(start, len(text)):
+        depth += {"(": 1, ")": -1}.get(text[i], 0)
+        if depth == 0:
+            return text[start:i]
+    return text[start:]
+
+
 def _parse_sql_tables(
     sql: str,
 ) -> tuple[
     dict[str, dict[str, bool]],
-    dict[tuple[str, str], list[str]],
+    dict[tuple[str, str], list[str] | None],
     dict[str, int],
     list[str],
+    dict[str, str],
+    int,
 ]:
+    """반환: 표별 칼럼 NOT NULL, enum CHECK 값(식이 「칼럼 in (…)」 하나가 아니면 None), 스키마별 표 수,
+    스키마 없는 표, 표별 스키마, 해석하지 못한 CREATE TABLE 수."""
     tables: dict[str, dict[str, bool]] = {}
-    checks: dict[tuple[str, str], list[str]] = {}
+    table_schema: dict[str, str] = {}
+    checks: dict[tuple[str, str], list[str] | None] = {}
     schema_counts = {"raw": 0, "staging": 0, "mart": 0}
 
     # 블록 주석(/* ... */) 안의 예시 CREATE TABLE 오탐 방지
@@ -118,6 +165,9 @@ def _parse_sql_tables(
         re.MULTILINE | re.IGNORECASE,
     )
 
+    declared = len(
+        re.findall(r"^\s*create\s+table\b", sql_no_block, re.MULTILINE | re.IGNORECASE)
+    )
     pattern = re.compile(
         # 허용 목록 밖 스키마(public 등)도 수집해 DBML 대조와 스키마 점검에 넣는다
         r"^create table(?: if not exists)? (\w+)\.(\w+) \(\n(.*?)\n\);",
@@ -135,6 +185,7 @@ def _parse_sql_tables(
     for match in pattern.finditer(sql_no_block):
         schema, tname, body = match.group(1).lower(), match.group(2), match.group(3)
         schema_counts[schema] = schema_counts.get(schema, 0) + 1
+        table_schema[tname] = schema
         cols: dict[str, bool] = {}
         pk_cols: set[str] = set()
         for raw_line in body.splitlines():
@@ -165,20 +216,25 @@ def _parse_sql_tables(
                     "primary key" in rest.lower()
                 )
                 cols[cname] = not_null
-                chk = re.search(
-                    r"check\s*\(\s*" + re.escape(cname) + r"\s+in\s*\(([^)]+)\)",
-                    rest,
-                    re.IGNORECASE,
-                )
-                if chk:
-                    checks[(tname, cname)] = [
-                        v.strip().strip("'") for v in chk.group(1).split(",")
-                    ]
+                body_chk = _check_body(rest)
+                if body_chk is not None:
+                    # 「칼럼 in (…)」 하나만 허용. OR 등이 붙으면 허용값을 확정할 수 없으므로 None
+                    chk = re.fullmatch(
+                        r"\s*" + re.escape(cname) + r"\s+in\s*\(([^)]+)\)\s*",
+                        body_chk,
+                        re.IGNORECASE,
+                    )
+                    checks[(tname, cname)] = (
+                        [v.strip().strip("'") for v in chk.group(1).split(",")]
+                        if chk
+                        else None
+                    )
         for pk_col in pk_cols:
             if pk_col in cols:
                 cols[pk_col] = True
         tables[tname] = cols
-    return tables, checks, schema_counts, unprefixed
+    unparsed = declared - len(tables) - len(unprefixed)
+    return tables, checks, schema_counts, unprefixed, table_schema, unparsed
 
 
 def verify_schema_ddl(
@@ -191,7 +247,9 @@ def verify_schema_ddl(
 
     dbml_enums = _parse_dbml_enums(dbml)
     dbml_tables = _parse_dbml_tables(dbml)
-    sql_tables, sql_checks, schema_counts, unprefixed = _parse_sql_tables(sql)
+    sql_tables, sql_checks, schema_counts, unprefixed, table_schema, unparsed = (
+        _parse_sql_tables(sql)
+    )
 
     table_diffs: list[str] = []
     only_dbml = sorted(set(dbml_tables) - set(sql_tables))
@@ -202,6 +260,12 @@ def verify_schema_ddl(
         table_diffs.append(f"DDL에만 있는 표: {', '.join(only_sql)}")
     if extra := sorted(set(schema_counts) - {"raw", "staging", "mart"}):
         table_diffs.append(f"허용되지 않은 스키마: {', '.join(extra)}")
+    if unparsed:
+        table_diffs.append(f"해석하지 못한 CREATE TABLE: {unparsed}건")
+    for tname, schema in sorted(table_schema.items()):
+        expected = EXPECTED_SCHEMA.get(tname)
+        if expected and expected != schema:
+            table_diffs.append(f"{tname} 스키마: 기대 {expected}, DDL {schema}")
 
     column_diffs: list[str] = []
     not_null_diffs: list[str] = []
@@ -226,6 +290,11 @@ def verify_schema_ddl(
             if ctype in dbml_enums:
                 checked_enum_columns += 1
                 d_vals = set(dbml_enums[ctype])
+                if sql_checks.get((tname, cname), []) is None:
+                    enum_diffs.append(
+                        f"{tname}.{cname}({ctype}): CHECK가 「in (…)」 하나가 아니라 허용값을 확정할 수 없음"
+                    )
+                    continue
                 s_vals = set(sql_checks.get((tname, cname), []))
                 if d_vals != s_vals:
                     only_d = sorted(d_vals - s_vals)

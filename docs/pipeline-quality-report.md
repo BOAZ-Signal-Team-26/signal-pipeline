@@ -27,7 +27,7 @@
 | `Enum` 정의 및 인라인 `CHECK (... IN (...))` | 27종(30칼럼) | 30칼럼 | **0** |
 | 스키마 누락 표(`public` 생성) | — | 0 | **0** |
 
-- 검증 범위 한계: `db/verify_schema_ddl.py`는 표 이름·칼럼 이름·`NOT NULL` 제약·`Enum` `CHECK` 값 집합·스키마 접두어만 자동 대조하며, 물리 칼럼 데이터 타입(예: `varchar(n)`·`text`·`bigint`·`timestamptz`)은 비교하지 않는다. 물리 타입 정합성은 [데이터 테이블·ERD 설계](data-model.md) 「물리 결정」 6건 기준으로 별도 관리한다.
+- 검증 범위 한계: `db/verify_schema_ddl.py`는 표 이름·칼럼 이름·`NOT NULL` 제약·`Enum` `CHECK` 값 집합(식이 「칼럼 in (…)」 하나가 아니면 불일치로 봄)·표별 스키마 배치(signal-infra `docs/storage-design.md` 3.6절 기준)·해석하지 못한 `CREATE TABLE`만 자동 대조하며, 물리 칼럼 데이터 타입(예: `varchar(n)`·`text`·`bigint`·`timestamptz`)은 비교하지 않는다. 물리 타입 정합성은 [데이터 테이블·ERD 설계](data-model.md) 「물리 결정」 6건 기준으로 별도 관리한다.
 - 참고: `raw.document.distributor_id → staging.distributor` 논리 관계는 `raw` 단독 복원을 위해 물리 외래 키 대신 `db/checks/document_distributor.sql`(0행 검증)으로 대체한다([데이터 테이블·ERD 설계](data-model.md) 「물리 결정」 6).
 
 ---

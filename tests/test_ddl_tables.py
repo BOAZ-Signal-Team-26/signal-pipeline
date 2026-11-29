@@ -46,7 +46,8 @@ create table if not exists raw.sample_chk (
   constraint c_check check (c <> 'primary key (c)')
 );
 """
-    tables, _, counts, unprefixed = _parse_sql_tables(sample)
+    tables, _, counts, unprefixed, _, unparsed = _parse_sql_tables(sample)
+    assert unparsed == 0
     assert unprefixed == []
     assert counts == {"raw": 2, "staging": 0, "mart": 0}
     assert tables == {
@@ -68,3 +69,51 @@ def test_table_outside_allowed_schemas_is_reported(tmp_path: Path) -> None:
         "허용되지 않은 스키마: public",
     ]
     assert report.total_mismatches > 0
+
+
+def _variant(tmp_path: Path, old: str, new: str) -> Path:
+    sql = (ROOT / "db/migrations/V1__erd_v2_2.sql").read_text(encoding="utf-8")
+    assert sql.count(old) == 1
+    out = tmp_path / "variant.sql"
+    out.write_text(sql.replace(old, new), encoding="utf-8")
+    return out
+
+
+def test_one_line_create_table_is_reported(tmp_path: Path) -> None:
+    # Codex 리뷰(PR #113): 한 줄 선언 표가 검증에서 빠지던 문제
+    sql = (ROOT / "db/migrations/V1__erd_v2_2.sql").read_text(encoding="utf-8")
+    extra = tmp_path / "one_line.sql"
+    extra.write_text(sql + "\nCREATE TABLE public.extra (id int);\n", encoding="utf-8")
+    report = verify_schema_ddl(sql_path=extra)
+    assert "해석하지 못한 CREATE TABLE: 1건" in report.table_diffs
+
+
+def test_swapped_schema_is_reported(tmp_path: Path) -> None:
+    # Codex 리뷰(PR #113): 스키마별 표 수가 같아도 표 위치가 바뀌면 불일치
+    path = _variant(
+        tmp_path,
+        "create table if not exists raw.document (",
+        "create table if not exists staging.document (",
+    )
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "create table if not exists staging.distributor (",
+            "create table if not exists raw.distributor (",
+        ),
+        encoding="utf-8",
+    )
+    report = verify_schema_ddl(sql_path=path)
+    assert report.schema_counts == {"raw": 5, "staging": 9, "mart": 3}
+    assert "document 스키마: 기대 raw, DDL staging" in report.table_diffs
+    assert "distributor 스키마: 기대 staging, DDL raw" in report.table_diffs
+
+
+def test_enum_check_with_or_is_reported(tmp_path: Path) -> None:
+    # Codex 리뷰(PR #113): CHECK에 OR로 값을 더하면 허용값을 확정할 수 없음
+    path = _variant(
+        tmp_path,
+        "check (run_kind in ('EXTRACT', 'SCORE'))",
+        "check (run_kind in ('EXTRACT', 'SCORE') or run_kind = 'OTHER')",
+    )
+    report = verify_schema_ddl(sql_path=path)
+    assert any(d.startswith("pipeline_run.run_kind") for d in report.enum_diffs)
