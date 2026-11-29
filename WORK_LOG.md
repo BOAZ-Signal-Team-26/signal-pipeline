@@ -1,5 +1,17 @@
 # 작업 기록
 
+## 2026-11-29 — 파이프라인 품질 리포트 초안과 DBML-DDL 불일치 0건 검증기
+
+- 기준: Project-Management `docs/05-timeline.md` 6절 완료 판정 기준(파이프라인 문서 3종 존재, 스키마 정의와 실제 DDL 불일치 0건)
+- 바꾼 것
+  - `db/verify_schema_ddl.py` 신설: `docs/schema.dbml`과 `db/migrations/V1__erd_v2_2.sql`의 표 17개·칼럼 236개·`NOT NULL` 127개·`Enum` 27종(30칼럼) `CHECK` 값 집합·무스키마 표 0건을 전수 대조
+  - `tests/test_ddl_tables.py`: 기존 표 이름 대조에 칼럼·`NOT NULL`·`Enum`·무스키마 표 불일치 0건 검증 추가
+  - `docs/pipeline-quality-report.md` 신설: 완성 파이프라인 문서 3종 중 품질 리포트 초안(스키마-DDL 정합성, `prep-7→8→9` 절 분할, LLM 추출·`fee-table-v1`, 표지 위험등급·`fund_key`, 축 4 99/100·잔차 회귀 474묶음 실측 통합, 12월 16일 전 채울 항목 정리)
+- 바꾸지 않은 것
+  - `docs/schema.dbml`, `db/migrations/V1__erd_v2_2.sql`
+- 실측(11월 29일): `uv run python db/verify_schema_ddl.py` → 표 17, 칼럼 236, `NOT NULL` 127, `Enum` 27종(30칼럼), 무스키마 표 0, 불일치 **0건**
+- 검증: `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest tests/test_ddl_tables.py` 통과
+
 ## 2026-11-25 — 축 1·2 검증 설계(사람·LLM 이해도)와 쉬운 문장 변환 기록
 
 - 기준: `docs/scoring-and-population.md` 「축 1~3 검증: 사람 이해도 조사」(9월 29일 팀 논의 결론, 9차 미팅 확정 기록), Notion 검증 기획서(9월 30일)
