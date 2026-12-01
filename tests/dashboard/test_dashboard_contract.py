@@ -13,6 +13,7 @@ if str(DASHBOARD_DIR) not in sys.path:
     sys.path.insert(0, str(DASHBOARD_DIR))
 
 from build_exports import (
+    apply_part_b,
     build_exports,
     infer_baseline_date,
     load_residual_rows,
@@ -282,3 +283,37 @@ def test_build_exports_roundtrip_parquet_and_path_traversal_guard(
     assert race.official["files"]["documents"].startswith("runs/score-race__pub-")
     assert len(race.documents) == 1
     assert (other / "dashboard_documents.parquet").read_bytes() == b"other"
+
+
+def test_apply_part_b_fills_columns_and_rejects_mismatch(tmp_path: Path) -> None:
+    rows = [
+        {
+            "corp_code": "C1",
+            "fund_key": "F1",
+            "rcept_no": "20260901000001",
+            "part_b_status": "PENDING",
+        },
+        {
+            "corp_code": "C1",
+            "fund_key": "F2",
+            "rcept_no": "20260901000002",
+            "part_b_status": "PENDING",
+        },
+    ]
+    header = "corp_code,fund_key,rcept_no,part_b_status,axis1_raw,axis2_raw,part_b_score,part_b_percentile,part_b_residual_b,part_b_grade_5\n"
+    good = tmp_path / "pb.csv"
+    good.write_text(
+        header
+        + "C1,F1,20260901000001,OK,14.5,0.46,62.0,55.0,1.5,4\n"
+        + "C1,F2,20260901000002,UNDETERMINED,,,,,,\n",
+        encoding="utf-8",
+    )
+    out = apply_part_b(rows, good)
+    assert out[0]["part_b_score"] == 62.0 and out[0]["part_b_grade_5"] == 4
+    assert out[1]["part_b_status"] == "UNDETERMINED" and out[1]["part_b_score"] is None
+    assert rows[0]["part_b_status"] == "PENDING"  # 입력 행은 바꾸지 않음
+
+    wrong = tmp_path / "pb_wrong.csv"
+    wrong.write_text(header + "C1,F1,20260901000009,OK,1,1,1,1,1,1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="대표 문서가 다름"):
+        apply_part_b(rows, wrong)

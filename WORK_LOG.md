@@ -1,5 +1,17 @@
 # 작업 기록
 
+## 2026-12-02 — 파트 B v0 점수·백분위·잔차 계산과 대시보드 내보내기 연결(이슈 #115)
+
+- 기준: Project-Management `docs/05-timeline.md` 12월 2일 PM 결정(파트 B v0 고정과 v1 교체 규칙), 분석·리서치(민석) 가중치 제안(계층형 동일 가중)
+- 바꾼 것
+  - `src/signal_pipeline/scoring/part_b.py` 신설: 축 1·2 결과 CSV(sha256 고정)와 축 4 잔차 CSV의 펀드 묶음 목록으로 대표 문서별 파트 B 점수(백분위 계층형 동일 가중), 층내 백분위(위험등급 × ETF, 고유 펀드 30개 미만 층은 비움), 5단계 등급, 모형 B 잔차를 계산. 잔차 제외는 등급 없음·대표 문서 동률·축 1·2 판정 불가(축 4 전용 「있음+없음 0」은 쓰지 않음)
+  - `dashboard/build_exports.py`: `--part-b-csv` 추가. 펀드 묶음·대표 접수번호가 모두 맞아야 `part_b_*`·`axis1_raw`·`axis2_raw`를 채우고 `has_part_b`를 참으로 씀
+  - 테스트: `tests/scoring/test_part_b.py` 5개, `tests/dashboard/test_dashboard_contract.py` 1개 추가
+- 바꾸지 않은 것
+  - 축 1·2 원지표 계산(데이터 사이언스(다빈) 노트북, v1 마감 12월 5일), `residual.py`
+- 실측(12월 2일, v0 = 11월 25일 노트북 결과 prep-8): 대표 문서 489건 조인 누락 0, OK 486·판정 불가 3, 층내 백분위 420건(6개 층), 잔차 474건, 모형 B 결정계수 0.544, 5단계 등급 97·97·98·97·97건. 대시보드 헤드리스 실행에서 3화면 예외 0건
+- 검증: `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest`(380개 통과, 54개 생략), `uv run --with-requirements dashboard/requirements.txt pytest tests/dashboard`(8개 통과)
+
 ## 2026-11-29 — 파이프라인 품질 리포트 초안과 DBML-DDL 불일치 0건 검증기
 
 - 기준: Project-Management `docs/05-timeline.md` 6절 완료 판정 기준(파이프라인 문서 3종 존재, 스키마 정의와 실제 DDL 불일치 0건)
