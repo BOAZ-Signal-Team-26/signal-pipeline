@@ -11,6 +11,22 @@
   - `dashboard/build_exports.py`, `src/signal_pipeline/scoring/part_b.py`
 - 검증: `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest`, `uv run --with-requirements dashboard/requirements.txt pytest tests/dashboard`, 로컬 번들(`../signal-data/exports/dashboard`) 대상 3화면 `AppTest`
 
+## 2026-12-02 — 파트 B v0 가중치 민감도 분석 모듈과 리포트 추가(이슈 #119)
+
+- 기준: Project-Management `docs/05-timeline.md` 6절(12월 2일 PM 결정: 몬테카를로 1,000회·시드 `20261202`·통과 기준 고정), 분석·리서치(민석) 가중치 제안서
+- 바꾼 것
+  - `src/signal_pipeline/scoring/part_b_sensitivity.py` 신설: 기준집단 전체·층내 백분위·모형 B 잔차 대상 몬테카를로 1,000회(`random.Random(20261202)`, `0.25~0.75`), 고정 시나리오 7개 + 2-1 흔한 용어(50% 이상 문서 등장 23개) 제외 시나리오 구현, `--expect-sha256` 검증 및 고속 모형 B 잔차 투영기 포함
+  - `tests/scoring/test_part_b_sensitivity.py` 신설: 순위 상관·고속 잔차 투영기·시나리오·시드 재현성·sha256 검증·통과 기준 판정 테스트 6개 추가
+  - `docs/part-b-sensitivity-report.md` 신설 및 `docs/README.md` 링크 추가: 「v0 잠정, 기준 미달이므로 축별 점수 함께 표시와 5단계 등급 적용」 결론과 실측 표·v1 교체 계획 기록
+- 바꾸지 않은 것
+  - `src/signal_pipeline/scoring/part_b.py`, `src/signal_pipeline/scoring/residual.py`, `pyproject.toml`
+- 실측(12월 2일, v0 기준 489건 중 OK 486·층내 6개 층 420·잔차 474):
+  - 전체 기준집단: 순위 상관 중앙값 0.899(미달)·하위 5% 0.754(미달)·상위 10% 유지율 71.4%(통과)
+  - 층내 백분위(30개+ 층 중앙값): 순위 상관 중앙값 0.902(통과)·하위 5% 0.778(미달)·상위 10% 유지율 72.1%(통과)
+  - 모형 B 잔차: 순위 상관 중앙값 0.934(통과)·하위 5% 0.852(통과)·상위 10% 유지율 75.0%(통과)
+  - 출력: `../signal-data/exports/part_b/part_b_sensitivity_part-b-v0__20261202.{csv,json}`
+- 검증: `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest`, `uv run --with-requirements dashboard/requirements.txt pytest tests/dashboard`
+
 ## 2026-12-02 — 파트 B v0 점수·백분위·잔차 계산과 대시보드 내보내기 연결(이슈 #115)
 
 - 기준: Project-Management `docs/05-timeline.md` 12월 2일 PM 결정(파트 B v0 고정과 v1 교체 규칙), 분석·리서치(민석) 가중치 제안(계층형 동일 가중)
