@@ -112,6 +112,46 @@ def load_residual_rows(residual_csv: Path) -> list[dict[str, Any]]:
     return rows
 
 
+PART_B_FIELDS = (
+    "axis1_raw",
+    "axis2_raw",
+    "part_b_score",
+    "part_b_percentile",
+    "part_b_residual_b",
+)
+
+
+def apply_part_b(
+    doc_rows: list[dict[str, Any]], part_b_csv: Path
+) -> list[dict[str, Any]]:
+    """`signal_pipeline.scoring.part_b` 출력 CSV로 파트 B 칼럼을 채운 새 행 목록을 돌려준다.
+
+    펀드 묶음(corp_code, fund_key)마다 한 행이 있어야 하고, 대표 접수번호가 같아야 한다.
+    """
+    with part_b_csv.open("r", encoding="utf-8-sig", newline="") as fh:
+        part_b = {(r["corp_code"], r["fund_key"]): r for r in csv.DictReader(fh)}
+    out: list[dict[str, Any]] = []
+    for row in doc_rows:
+        pb = part_b.get((row["corp_code"], row["fund_key"]))
+        if pb is None or pb["rcept_no"] != row["rcept_no"]:
+            raise ValueError(
+                f"파트 B CSV에 펀드 묶음이 없거나 대표 문서가 다름: {row['corp_code']} / {row['fund_key']}"
+            )
+        out.append(
+            row
+            | {
+                "part_b_status": pb["part_b_status"],
+                "part_b_grade_5": _parse_int(pb["part_b_grade_5"]),
+            }
+            | {k: _parse_float(pb[k]) for k in PART_B_FIELDS}
+        )
+    if len(part_b) != len(out):
+        raise ValueError(
+            f"파트 B CSV 행 수({len(part_b)})가 펀드 묶음 수({len(out)})와 다름"
+        )
+    return out
+
+
 def load_judgment_rows(
     judgments_csv: Path,
     allowed_rcepts: set[str],
@@ -313,6 +353,7 @@ def build_exports(
     out_root: Path,
     score_run_id: str | None = None,
     sanction_csv: Path | None = None,
+    part_b_csv: Path | None = None,
     allow_sha_mismatch: bool = False,
     require_all_10: bool = True,
 ) -> Path:
@@ -339,6 +380,8 @@ def build_exports(
         doc_rows, judgment_rows, require_all_10=require_all_10
     )
     cleaned_summary = sanitize_residual_summary(raw_summary)
+    if part_b_csv is not None:
+        doc_rows = apply_part_b(doc_rows, part_b_csv)
 
     sanction_rows: list[dict[str, Any]] | None = None
     sanction_summary: dict[str, Any] | None = None
@@ -467,7 +510,7 @@ def build_exports(
             "baseline_date": infer_baseline_date(doc_rows),
             "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
             "residual_default_model": "model_b",
-            "has_part_b": False,
+            "has_part_b": part_b_csv is not None,
             "has_rewrites": False,
             "has_sanction_audit": False,
             "files": files_map,
@@ -492,6 +535,7 @@ def main() -> None:
     parser.add_argument("--residual-json", type=Path, required=True)
     parser.add_argument("--judgments-csv", type=Path, required=True)
     parser.add_argument("--sanction-csv", type=Path, default=None)
+    parser.add_argument("--part-b-csv", type=Path, default=None)
     parser.add_argument("--score-run-id", type=str, default=None)
     parser.add_argument("--out-root", type=Path, required=True)
     parser.add_argument("--allow-sha-mismatch", action="store_true")
@@ -504,6 +548,7 @@ def main() -> None:
         out_root=args.out_root,
         score_run_id=args.score_run_id,
         sanction_csv=args.sanction_csv,
+        part_b_csv=args.part_b_csv,
         allow_sha_mismatch=args.allow_sha_mismatch,
     )
     print(f"내보내기 생성 완료: {official_path}")
