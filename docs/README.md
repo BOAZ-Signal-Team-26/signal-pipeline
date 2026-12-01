@@ -17,7 +17,7 @@
 | 9 | [파이프라인 아키텍처 초안](architecture.md) | 처리 흐름이 저장 계층 위에서 어떻게 실행되는지: DAG 2개, 단계별 입출력, 실행 환경, 인프라 결정 의견 |
 | 10 | [대시보드 연결·내보내기 계약·3화면 와이어프레임](dashboard-design.md) | 대시보드 연결 확정, `exports/` Parquet·JSON 계약, 3화면 와이어프레임, 로컬에서 S3 전환 절차 |
 | 참조 | [스키마 명세](schema-catalog.md), [DBML](schema.dbml) | 칼럼 단위 확인 |
-| 근거 | [records/](records/) | 결정의 실측 근거와 검토 이력 |
+| 근거 | [records/](records/), [파트 B v0 민감도 리포트](part-b-sensitivity-report.md) | 결정의 실측 근거·검토 이력·파트 B v0 가중치 민감도 결과 |
 
 ## 프로젝트 전제
 
