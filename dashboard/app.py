@@ -23,6 +23,7 @@ from constants import (
     AXIS4_ITEM_MAP,
     AXIS4_ITEM_ORDER,
     DISCLAIMER_TEXT,
+    PART_B_PROVISIONAL_TEXT,
     REWRITE_DISCLAIMER_TEXT,
     STATUS_COLORS,
     STATUS_ORDER,
@@ -159,8 +160,10 @@ def _render_screen_1(
     )
     k4.metric(
         "파트 B (축 1·2 읽기 난이도)",
-        "반영 완료" if bundle.official.get("has_part_b") else "합류 대기",
-        "파트 A와 비합산 원칙",
+        "잠정 반영 (v0)" if bundle.official.get("has_part_b") else "합류 대기",
+        "지표 보완 전 · 파트 A와 비합산"
+        if bundle.official.get("has_part_b")
+        else "파트 A와 비합산 원칙",
     )
 
     tab_a, tab_b = st.tabs(
@@ -297,23 +300,39 @@ def _render_screen_1(
             )
 
     with tab_b:
-        if bundle.official.get("has_part_b") and filtered["part_b_score"].notna().any():
-            st.dataframe(
-                filtered[
-                    [
-                        "manager",
-                        "fund_key",
-                        "risk_grade",
-                        "axis1_raw",
-                        "axis2_raw",
-                        "part_b_score",
-                        "part_b_percentile",
-                        "part_b_residual_b",
-                    ]
-                ],
-                width="stretch",
-                hide_index=True,
-            )
+        if bundle.official.get("has_part_b"):
+            st.warning(PART_B_PROVISIONAL_TEXT)
+            if filtered["part_b_score"].notna().any():
+                part_b_view = pd.DataFrame(
+                    {
+                        "운용사": filtered["manager"],
+                        "펀드 묶음": filtered["fund_key"],
+                        "위험등급": filtered["risk_grade"].map(
+                            lambda x: f"{int(x)}등급" if pd.notna(x) else "-"
+                        ),
+                        "축 1(평균 문장 길이)": filtered["axis1_raw"].map(
+                            lambda x: f"{x:.2f}" if pd.notna(x) else "-"
+                        ),
+                        "축 2(원점수 평균)": filtered["axis2_raw"].map(
+                            lambda x: f"{x:.4f}" if pd.notna(x) else "-"
+                        ),
+                        "파트 B 점수(잠정)": filtered["part_b_score"].map(
+                            lambda x: f"{x:.2f}" if pd.notna(x) else "-"
+                        ),
+                        "5단계 등급(5=어려움)": filtered["part_b_grade_5"].map(
+                            lambda x: f"{int(x)}등급" if pd.notna(x) else "-"
+                        ),
+                        "층내 백분위": filtered["part_b_percentile"].map(
+                            lambda x: f"{x:.1f}" if pd.notna(x) else "-"
+                        ),
+                        "모형 B 잔차(잠정)": filtered["part_b_residual_b"].map(
+                            _format_num
+                        ),
+                    }
+                )
+                st.dataframe(part_b_view, width="stretch", hide_index=True)
+            else:
+                st.info("현재 필터 조건에 해당하는 파트 B 점수 데이터가 없습니다.")
         else:
             st.info(
                 "파트 B(축 1 언어 복잡도 · 축 2 용어 부담) 점수 파일이 아직 합류되지 않았습니다. "
@@ -442,6 +461,37 @@ def _render_screen_2(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
 
     st.divider()
     st.subheader("구역 B · 파트 B — 부·절별 읽기 난이도 점수 및 감점 사유")
+    if bundle.official.get("has_part_b"):
+        st.warning(PART_B_PROVISIONAL_TEXT)
+        pb1, pb2, pb3, pb4 = st.columns(4)
+        pb1.metric(
+            "파트 B 점수(잠정)",
+            f"{doc['part_b_score']:.2f}" if pd.notna(doc["part_b_score"]) else "-",
+            f"{int(doc['part_b_grade_5'])}등급 (5단계)"
+            if pd.notna(doc["part_b_grade_5"])
+            else "판정 불가",
+        )
+        pb2.metric(
+            "층내 백분위",
+            f"{doc['part_b_percentile']:.1f}"
+            if pd.notna(doc["part_b_percentile"])
+            else "-",
+            "위험등급×ETF 30개+ 층"
+            if pd.notna(doc["part_b_percentile"])
+            else "소규모 층 제외",
+        )
+        pb3.metric(
+            "모형 B 잔차(잠정)",
+            _format_num(doc["part_b_residual_b"]),
+            "위험등급·ETF·운용사 통제",
+        )
+        pb4.metric(
+            "축별 원지표 (축 1 / 축 2)",
+            f"{doc['axis1_raw']:.2f}" if pd.notna(doc["axis1_raw"]) else "-",
+            f"축 2 원점수 {doc['axis2_raw']:.4f}"
+            if pd.notna(doc["axis2_raw"])
+            else "-",
+        )
     if bundle.section_scores is not None and pd.notna(rcept_no):
         sec = bundle.section_scores[
             bundle.section_scores["rcept_no"] == rcept_no
