@@ -317,3 +317,66 @@ def test_apply_part_b_fills_columns_and_rejects_mismatch(tmp_path: Path) -> None
     wrong.write_text(header + "C1,F1,20260901000009,OK,1,1,1,1,1,1\n", encoding="utf-8")
     with pytest.raises(ValueError, match="대표 문서가 다름"):
         apply_part_b(rows, wrong)
+
+
+def test_app_renders_part_b_provisional_notice(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pytest.importorskip("pyarrow")
+    pytest.importorskip("pandas")
+    st_testing = pytest.importorskip("streamlit.testing.v1")
+    from constants import PART_B_PROVISIONAL_TEXT
+
+    residual_csv = tmp_path / "residual.csv"
+    residual_csv.write_text(
+        "운용사코드,운용사,묶음키,대표접수번호,위험등급,ETF,운용사_묶음수,"
+        "있음,없음,판정불가,적용대상아님,없음비율,적합값_A,잔차_A,적합값_B,잔차_B,제외사유\n"
+        "00000001,테스트운용,테스트펀드1호,20260929000001,2,0,1,9,1,0,0,0.1,0.1,0.0,0.2,-0.1,\n",
+        encoding="utf-8-sig",
+    )
+    judg_lines = ["번호,접수번호,항목,판정값,근거절,인용문장_또는_사유"]
+    for idx, item in enumerate(AXIS4_ITEM_ORDER, 1):
+        status = "없음" if item == "3.3" else "있음"
+        judg_lines.append(f"{idx},20260929000001,{item},{status},제2부 10절,근거 문장")
+    judgments_csv = tmp_path / "axis4_judgments.csv"
+    judgments_csv.write_text("\n".join(judg_lines) + "\n", encoding="utf-8-sig")
+    residual_json = tmp_path / "residual.json"
+    residual_json.write_text(
+        json.dumps(
+            {
+                "groups": 1,
+                "used": 1,
+                "model_a": {"r2": 0.1},
+                "model_b": {"r2": 0.4},
+                "inputs": {"judgments_csv": {"sha256": sha256_file(judgments_csv)}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    part_b_csv = tmp_path / "part_b.csv"
+    part_b_csv.write_text(
+        "corp_code,fund_key,rcept_no,part_b_status,axis1_raw,axis2_raw,"
+        "part_b_score,part_b_percentile,part_b_residual_b,part_b_grade_5\n"
+        "00000001,테스트펀드1호,20260929000001,OK,14.5,0.46,62.0,55.0,1.5,4\n",
+        encoding="utf-8-sig",
+    )
+    out_root = tmp_path / "exports"
+    build_exports(
+        residual_csv=residual_csv,
+        residual_json=residual_json,
+        judgments_csv=judgments_csv,
+        part_b_csv=part_b_csv,
+        score_run_id="score-test-pb",
+        out_root=out_root,
+    )
+
+    monkeypatch.setenv("DASHBOARD_DATA_ROOT", str(out_root))
+    app_path = str(DASHBOARD_DIR / "app.py")
+    at = st_testing.AppTest.from_file(app_path, default_timeout=30).run()
+    assert not at.exception
+    assert any(PART_B_PROVISIONAL_TEXT in w.value for w in at.warning)
+
+    screen2_opt = at.sidebar.radio[0].options[1]
+    at.sidebar.radio[0].set_value(screen2_opt).run()
+    assert not at.exception
+    assert any(PART_B_PROVISIONAL_TEXT in w.value for w in at.warning)

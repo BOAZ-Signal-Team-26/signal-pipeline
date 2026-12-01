@@ -1,5 +1,16 @@
 # 작업 기록
 
+## 2026-12-02 — 대시보드 파트 B v0 잠정 표시와 5단계 등급 반영(이슈 #117)
+
+- 기준: Project-Management `docs/05-timeline.md` 12월 2일 PM 결정(v0 지표 보완 전 잠정 표기, 민감도 기준 미달 시 축별 점수 함께 표시와 5단계 등급)
+- 바꾼 것
+  - `dashboard/constants.py`: `PART_B_PROVISIONAL_TEXT` 추가
+  - `dashboard/app.py`: `has_part_b`가 참일 때 화면 1(KPI 카드·파트 B 탭)과 화면 2(구역 B)에 지표 보완(v1) 전 잠정 값(v0) 경고 문구, 축별 원지표(`axis1_raw`, `axis2_raw`), 5단계 등급(`part_b_grade_5`), 층내 백분위, 모형 B 잔차를 함께 표시
+  - `tests/dashboard/test_dashboard_contract.py`: `AppTest`로 `has_part_b=True`일 때 화면 1·2 잠정 안내 노출과 예외 0건을 검증하는 `test_app_renders_part_b_provisional_notice` 추가
+- 바꾸지 않은 것
+  - `dashboard/build_exports.py`, `src/signal_pipeline/scoring/part_b.py`
+- 검증: `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest`, `uv run --with-requirements dashboard/requirements.txt pytest tests/dashboard`, 로컬 번들(`../signal-data/exports/dashboard`) 대상 3화면 `AppTest`
+
 ## 2026-12-02 — 파트 B v0 가중치 민감도 분석 모듈과 리포트 추가(이슈 #119)
 
 - 기준: Project-Management `docs/05-timeline.md` 6절(12월 2일 PM 결정: 몬테카를로 1,000회·시드 `20261202`·통과 기준 고정), 분석·리서치(민석) 가중치 제안서

@@ -15,6 +15,11 @@ REWRITE_DISCLAIMER_TEXT = (
     "의미 보존 검사(수수료율·위험등급·원금손실 고지·핵심어)를 통과한 변환문만 표시합니다."
 )
 
+PART_B_PROVISIONAL_TEXT = (
+    "파트 B(축 1 언어 복잡도 · 축 2 용어 부담) 수치는 지표 보완(v1) 전 잠정 값(v0)입니다. "
+    "가중치 민감도 기준 미달 대안(12월 2일 PM 결정)에 따라 축별 점수와 5단계 등급(5=가장 읽기 어려움)을 함께 표시합니다."
+)
+
 # docs/scoring-and-population.md 「점검표 v0 판정 대상 (11월 4일 확정)」 기준
 AXIS4_ITEMS: list[dict[str, str]] = [
     {
