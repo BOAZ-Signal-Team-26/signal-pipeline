@@ -205,7 +205,7 @@ backups/postgres/{YYYY-MM-DD}/signal.dump                        # + signal.dump
 - 파생 파일은 두 개뿐. 절 텍스트를 따로 저장하지 않음
   - `text.txt`: canonical text 전체
   - `structure.json`: 부·절 제목과 글자 범위, 표 영역(글자 범위), 간이 요약 구간
-- 파서 버전 형식 예: `pdftotext-24.02_prep-3`. 소문자·숫자·`.`·`-`·`_`만 쓰고 전처리 버전을 포함함. 추출 도구, 전처리, CPU 아키텍처, 형태소 분석기(텍스트 처리에 영향을 줄 때)가 바뀌면 파서 버전을 올림
+- 파서 버전 형식 예: `pdftotext-24.02_prep-3`. 소문자·숫자·`.`·`-`·`_`만 쓰고 전처리 버전을 포함함. 추출 도구, 전처리, CPU 아키텍처가 바뀌면 파서 버전을 올림. 형태소 분석기(Kiwi)는 채점에만 쓰므로 바뀌면 파서 버전이 아니라 지표 버전을 올림([데이터 처리 요구 명세](processing-requirements.md))
 - `runs/{run_id}/…`·`populations/`는 실행 아래. 채점 실행은 `pipeline_run.upstream_run_id`로 추출 실행을 가리킴 → 산식만 바뀐 재채점은 `derived/`를 새로 만들지 않음
 
 LLM 호출 저장:
