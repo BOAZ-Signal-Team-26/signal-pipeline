@@ -120,7 +120,7 @@ v0은 데이터 사이언스(다빈)의 11월 25일 노트북 결과(`prep-8` �
 | RDS `signal-db`(PostgreSQL 16.15, db.t4g.micro) 표 구조 | Flyway V1 적용 | 1절 DDL과 같음 |
 | 로컬 DB → RDS 데이터 이전(`pg_dump`/`pg_restore`, 데이터만) | 행 수·내용 md5 **일치** | 절차는 signal-infra `scripts/aws/README.md` 「로컬 결과를 옮기는 순서」 |
 | S3 원본 파일 이전(`20-upload-raw-root.py`, 새 키에만 씀) | 53,704개 파일 대조, 덮어쓰기 0 | 새로 올림 15,202 · 이미 같은 파일 38,502 |
-| 이전 뒤 `load_checks` | **통과**(PASS 23항목) | S3 원본 기준 |
+| 이전 뒤 `load_checks` | **통과**(PASS 23 · FAIL 0 · WARN 1) | WARN은 목차 없이 절을 찾은 문서 12건(C7, 2-1의 알려진 항목) |
 | 대시보드 원천 S3 `exports/` 전환 | 3화면 데이터 읽기 성공 | 대표 문서 489건 · 판정 4,890행. 이전 게시본 대비 바뀐 파일은 정밀도가 들어간 `sanction_summary.json` 하나 |
 | 대시보드 전용 IAM 사용자 권한 | `exports/*` 읽기만 허용 | IAM 정책 시뮬레이터: `raw/`·`runs/`·`eval/` 읽기, `exports/` 쓰기, 목록 조회 모두 거부 |
 | 예산 동작 | EC2·RDS 중지 동작 2개(실제 비용 100%, 자동 승인) | 임계값을 낮춘 실제 중지 시험은 4절 |
