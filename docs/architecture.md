@@ -1,4 +1,4 @@
-# 파이프라인 아키텍처 초안
+# 파이프라인 아키텍처
 
 처리 흐름이 저장 계층(signal-infra `docs/storage-design.md`) 위에서 어떻게 실행되는지를 정한다. 실행 단위와 DAG, 단계별 입출력 위치, 실행 환경, 인프라 결정 6건에 대한 의견을 담는다.
 
@@ -6,12 +6,29 @@
 
 | 항목 | 내용 |
 |---|---|
-| 상태 | 초안. PM(대현) 리뷰 반영(10월 29일). 인프라 결정 6건·Airflow 2.11.2는 PM 동의(10월 25일 리뷰) |
+| 상태 | 설계 확정, 일부 구축(12월 8일 기준, 아래 「구축 상태」). 완성 파이프라인 문서 3종 중 ① 다이어그램. 인프라 결정 6건·Airflow 2.11.2는 PM 동의(10월 25일 리뷰) |
 | 작성 | 데이터 엔지니어링·인프라(주영), 10월 22일 |
 | 입력 | 저장 계층 설계(signal-infra `docs/storage-design.md`, 10월 19일 병합), [원본 보관과 수집·파싱 실패 처리 규칙](storage-and-failure-rules.md)·ERD v2.2(`dev`), [2단계 데이터 파이프라인 Flow 설계 입력](pipeline-flow.md)(9월 30일 초안), 크롤러(PR #47)·추출기(PR #51)·로컬 DDL(PR #59)·적재(PR #63) 코드 |
 | 정하는 것 | 처리 흐름이 저장 계층 위에서 어떻게 실행되는가: 실행 단위와 DAG, 단계별 입출력 위치, 실행 환경, 인프라 결정 6건에 대한 의견 |
 | 정하지 않는 것 | 저장 계층(S3 트리·보관·권한·비용: 저장 계층 설계에서 확정), 채점 산식(CDI 담당), 추출 모듈·점수 계산·축 4 판정·통합 실행의 담당(10월 31일 미팅에서 PM 확정 예정) |
 | 다음 단계 | 11차 미팅 안건 6 인프라 결정, Week 7 구축 체크리스트. 완성 Flow 설계(ERD v2.2 표별 쓰기 주체·Airflow 작업 흐름도 상세)는 11월 4일 |
+
+## 구축 상태(12월 8일)
+
+그림과 아래 절은 설계다. 12월 8일 기준 실제로 만들어진 것과 아직 없는 것은 다음과 같다. 실측 수치는 [파이프라인 품질 리포트](pipeline-quality-report.md) 2-7.
+
+| 구성 요소 | 상태 | 근거 |
+|---|---|---|
+| VPC·서브넷·보안 그룹·S3 게이트웨이 엔드포인트·탄력적 IP | 구축 | signal-infra `scripts/aws/01~04` |
+| S3 데이터 버킷(`raw/`·`derived/`·`runs/`·`exports/`) | 구축, 로컬 원본 이전 완료 | signal-infra `scripts/aws/20-upload-raw-root.py` |
+| RDS `signal-db`(PostgreSQL 16.15) | 구축, Flyway V1 적용, 로컬 DB 데이터 이전 완료(행 수·md5 일치) | signal-infra `scripts/aws/README.md` 「로컬 결과를 옮기는 순서」 |
+| EC2 Airflow 2.11.2(웹 서버·스케줄러) | 동작 중 | signal-infra `scripts/aws/10-ec2-setup.sh` |
+| 운영 DAG `signal_extract`·`signal_score`(3절) | **없음**. EC2에 등록된 DAG 0개 | 수집·추출·적재·채점은 로컬에서 모듈 단위로 실행 |
+| 배포(GitHub Actions → CodeDeploy) | **없음**. EC2가 signal-pipeline을 직접 받는 방식 | |
+| 예산 동작 | EC2·RDS 중지 동작 2개(실제 비용 100%) | signal-infra PR #52 |
+| 대시보드(Streamlit Community Cloud + S3 `exports/`) | S3 `exports/` 게시 완료, 대시보드 전용 IAM 사용자 생성. 접근 키를 Streamlit 비밀값에 넣으면 공개 | signal-infra PR #53, signal-pipeline PR #126 |
+
+- 6절 「지금 코드와 설계의 차이」 중 `run_id` 발급 주체, 적재 upsert 전환, EXTRACT 실행의 `inputs.json`은 DAG 작성 때 맞추기로 한 항목이라 아직 그대로다
 
 ## 1. 한 장 그림
 
@@ -221,7 +238,7 @@ PR #47(수집)·#51(추출)·#59(로컬 DDL, 리뷰 중)·#63(적재, 리뷰 중
 | Airflow 2.11.2와 signal-pipeline이 함께 쓸 Python 3.12의 arm64 실제 실행 확인(판은 4-1에서 3.12로 정함) | 데이터 엔지니어링·인프라(주영) | Week 7 arm64 실행 확인 때 |
 | 같은 `run_id` 재시도: `attempt_no` 증가, 「Clear task」 대신 새 DAG run으로만 재실행할지, 소스 하나가 실패할 때 다른 소스를 계속 처리할지 | 데이터 엔지니어링·인프라(주영), PM(대현) | Week 7 DAG 작성 전 |
 | LLM: 채점 `inputs.json`에 쓴 LLM 결과 id 고정, 재시도·비용 상한 | 추출 모듈 담당, PM(대현) | 추출 모듈 구현 전 |
-| RDS db.t4g.micro 합격 기준(CPU 크레딧, 캐시 적중률, 덤프 실측 크기. 넘으면 t4g.small) | 데이터 엔지니어링·인프라(주영) | Week 7 |
+| RDS db.t4g.micro 합격 기준 중 캐시 적중률·덤프 실측 크기. CPU 초과 요금 기준은 정함(한 달 초과 요금이 18.98달러를 넘으면 db.t4g.small, signal-infra `docs/storage-design.md` 3.1, 12월 8일) | 데이터 엔지니어링·인프라(주영) | 첫 전량 재실행 뒤 |
 | SCORE 실행별 결과 보관 정책 | PM(대현), 데이터 사이언스(다빈) | 11월 4일 Flow 설계 |
 | `airflow` 메타데이터 DB 백업 범위 | 데이터 엔지니어링·인프라(주영) | Week 7 |
 | 분석 쪽 접근 경로(공식 실행 기준 분석용 사본은 별도) | PM(대현), 분석·리서치(민석) | Week 7 |

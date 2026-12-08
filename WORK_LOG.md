@@ -1,5 +1,17 @@
 # 작업 기록
 
+## 2026-12-08 — 파이프라인 품질 리포트 최종판 초안과 완성 문서 3종 갱신(이슈 #127)
+
+- 기준: Project-Management `docs/05-timeline.md` 6절 완료 판정 기준(완성 파이프라인 문서 3종)
+- 바꾼 것
+  - `docs/pipeline-quality-report.md`: 최종판 초안. 2-5 파트 B v0, 2-6 축 4 제재 검증과 감사 정밀도(잠정, LLM 판정), 2-7 AWS 이전(RDS·S3·대시보드 S3 전환·예산 동작·Airflow DAG 0개), 3절 테스트 수치, 4절 알려진 한계, 17차 회의 결정 대기 항목을 미결로
+  - `docs/architecture.md`: 「구축 상태(12월 8일)」 절 추가, 제목에서 「초안」 제거, 8절 RDS 합격 기준 행 갱신
+  - `docs/data-model.md`: 상태 표에 운영 적용(RDS Flyway V1, 불일치 0건) 행 추가
+  - `docs/README.md`: 품질 리포트를 읽는 순서 11로 추가
+- 바꾸지 않은 것
+  - 코드, `docs/schema.dbml`, `db/migrations/`
+- 실측(12월 8일): `uv run python db/verify_schema_ddl.py` 불일치 0건, `uv run pytest` 387개 통과·55개 생략
+
 ## 2026-12-02 — 대시보드 파트 B v0 잠정 표시와 5단계 등급 반영(이슈 #117)
 
 - 기준: Project-Management `docs/05-timeline.md` 12월 2일 PM 결정(v0 지표 보완 전 잠정 표기, 민감도 기준 미달 시 축별 점수 함께 표시와 5단계 등급)

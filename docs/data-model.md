@@ -11,6 +11,7 @@
 | 기준 | [DBML](schema.dbml)이 칼럼·복합키의 정본. 칼럼 전체는 [스키마 명세](schema-catalog.md) |
 | 반영한 팀 결정 | 09-20 7차 미팅 3건: run_id 통일, fund_key 고정, 비교 모집단 별도 표 |
 | 승인 | 수정 1~9와 B11 안 1은 10월 3일 팀 채널에서 이의 없이 확정, 수정 10은 9차 미팅(9월 30일) 확정. 결정 대기 표시 항목과 CDI 산식 담당 승인은 미완료 |
+| 운영 적용 | 완성 파이프라인 문서 3종 중 ② 스키마 정의. `db/migrations/V1__erd_v2_2.sql`(Flyway V1)을 로컬 PostgreSQL 16과 AWS RDS `signal-db`(PostgreSQL 16.15)에 적용. DBML과 DDL 불일치 0건(`db/verify_schema_ddl.py`, 12월 8일) |
 | 범위 밖 | 운영 DB 제품·버전, 인덱스 튜닝, decimal 정밀도 → 2단계 데이터 파이프라인 Flow 설계. 로컬 PostgreSQL 16의 물리 결정은 「물리 결정」 |
 | 결정 대기 | 결정 대기 A, C(10월 8일 PM 확정, 데이터 사이언스(다빈) 이의 확인 대기), 10월 4일 판단 항목 중 간이 대표 역할, 그대로 미결인 B·D·F·G·H·I·B5·B12·B13 (아래 「v2.2」·「미결」). E는 10월 14일 확정 |
 
