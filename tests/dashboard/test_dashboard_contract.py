@@ -15,7 +15,9 @@ if str(DASHBOARD_DIR) not in sys.path:
 from build_exports import (
     apply_part_b,
     build_exports,
+    build_sanction_summary,
     infer_baseline_date,
+    load_audit_precision,
     load_residual_rows,
     sanitize_residual_summary,
     sha256_file,
@@ -258,6 +260,18 @@ def test_build_exports_roundtrip_parquet_and_path_traversal_guard(
         )
     assert official_path.read_bytes() == orig_official_bytes
 
+    # CodeRabbit 리뷰(PR #126): 감사 정밀도만 주고 제재 CSV를 빼면 조용히 무시하지 않고 거부
+    with pytest.raises(ValueError, match="--sanction-csv와 함께"):
+        build_exports(
+            residual_csv=residual_csv,
+            residual_json=residual_json,
+            judgments_csv=judgments_csv,
+            audit_json=tmp_path / "audit.json",
+            score_run_id="score-test-01",
+            out_root=out_root,
+        )
+    assert official_path.read_bytes() == orig_official_bytes
+
     # Codex 리뷰(PR #108): 같은 실행을 동시에 처음 게시해 다른 빌드가 먼저 폴더를 만든 경우
     orig_write_parquet = be_mod._write_parquet
     other = out_root / "runs" / "score-race"
@@ -380,3 +394,46 @@ def test_app_renders_part_b_provisional_notice(
     at.sidebar.radio[0].set_value(screen2_opt).run()
     assert not at.exception
     assert any(PART_B_PROVISIONAL_TEXT in w.value for w in at.warning)
+
+
+def test_sanction_summary_audit_precision(tmp_path: Path) -> None:
+    rows = [
+        {
+            "group": "제재 있음",
+            "unmet_ratio_all_10": 0.1,
+            "unmet_ratio_discriminating_5": 0.2,
+        },
+        {
+            "group": "대조군 후보",
+            "unmet_ratio_all_10": 0.0,
+            "unmet_ratio_discriminating_5": 0.0,
+        },
+    ]
+    pending = build_sanction_summary(rows)
+    assert pending["audit_precision_status"] == "PENDING"
+    assert pending["audit_by_item"] == []
+
+    audit_json = tmp_path / "audit.json"
+    audit_json.write_text(
+        json.dumps(
+            {
+                "status": "PROVISIONAL",
+                "judge": "LLM 판정",
+                "overall": {"item": "전체", "precision": 0.6},
+                "by_item": [{"item": "3.3", "precision": 0.05}],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    filled = build_sanction_summary(rows, load_audit_precision(audit_json))
+    assert filled["audit_precision_status"] == "PROVISIONAL"
+    assert filled["audit_overall"]["precision"] == 0.6
+    assert filled["audit_by_item"][0]["item"] == "3.3"
+    assert filled["sanctioned_managers"] == 1
+    assert pending["audit_precision_status"] == "PENDING"  # 원본 요약은 바뀌지 않음
+
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"status": "PROVISIONAL"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="없는 키"):
+        load_audit_precision(bad)
