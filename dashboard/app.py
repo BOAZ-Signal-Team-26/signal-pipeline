@@ -688,6 +688,8 @@ def _render_screen_3(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
                 st.warning(s_summary.get("audit_precision_note", ""))
             elif s_summary.get("audit_by_item"):
                 st.subheader("대조군 감사 표본 정밀도 (Wilson 95% 신뢰구간)")
+                if s_summary.get("audit_precision_status") != "FINAL":
+                    st.warning(s_summary.get("audit_precision_note", ""))
                 st.dataframe(pd.DataFrame(s_summary["audit_by_item"]), width="stretch")
 
         if s_df is not None and not s_df.empty:

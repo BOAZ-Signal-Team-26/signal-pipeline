@@ -298,8 +298,10 @@ def infer_baseline_date(doc_rows: list[dict[str, Any]]) -> str:
     return f"{latest[:4]}-{latest[4:6]}-{latest[6:8]}"
 
 
-def build_sanction_summary(sanction_rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """법인 단위 비교 요약과 12월 2일 대조군 감사 정밀도 슬롯을 생성한다."""
+def build_sanction_summary(
+    sanction_rows: list[dict[str, Any]], audit: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """법인 단위 비교 요약과 대조군 감사 정밀도를 만든다. audit이 없으면 정밀도는 PENDING."""
     sanctioned = [r for r in sanction_rows if r["group"] == "제재 있음"]
     control = [r for r in sanction_rows if r["group"] == "대조군 후보"]
 
@@ -307,7 +309,7 @@ def build_sanction_summary(sanction_rows: list[dict[str, Any]]) -> dict[str, Any
         vals = [r[key] for r in rows if r[key] is not None]
         return round(sum(vals) / len(vals), 4) if vals else None
 
-    return {
+    summary = {
         "firm_level_note": (
             "문서를 제출한 운용사 16곳의 금감원 제재 21건 중 투자설명서 기재 관련 제재는 0건으로 "
             "확인되어 법인 단위 비교는 음성 결과로 보고함(11월 24일 PM 결정, 2인 독립 판정 검증 중)."
@@ -326,6 +328,25 @@ def build_sanction_summary(sanction_rows: list[dict[str, Any]]) -> dict[str, Any
         "audit_overall": None,
         "audit_by_item": [],
     }
+    if audit is None:
+        return summary
+    return {
+        **summary,
+        "firm_level_note": audit.get("firm_level_note", summary["firm_level_note"]),
+        "audit_precision_status": audit["status"],
+        "audit_precision_note": audit["judge"],
+        "audit_overall": audit["overall"],
+        "audit_by_item": audit["by_item"],
+    }
+
+
+def load_audit_precision(audit_json: Path) -> dict[str, Any]:
+    """감사 표본 정밀도 JSON(signal-data exports/axis4_sanction/audit_precision__*.json)을 읽는다."""
+    audit = json.loads(audit_json.read_text(encoding="utf-8"))
+    missing = [k for k in ("status", "judge", "overall", "by_item") if k not in audit]
+    if missing:
+        raise ValueError(f"감사 정밀도 JSON에 없는 키: {missing} ({audit_json})")
+    return audit
 
 
 def _write_parquet(rows: list[dict[str, Any]], dest: Path, schema: Any) -> None:
@@ -356,6 +377,7 @@ def build_exports(
     part_b_csv: Path | None = None,
     allow_sha_mismatch: bool = False,
     require_all_10: bool = True,
+    audit_json: Path | None = None,
 ) -> Path:
     """대시보드 계약 파일 묶음(official.json + runs/{score_run_id}/)을 원자적으로 생성한다."""
     import pyarrow as pa
@@ -387,7 +409,8 @@ def build_exports(
     sanction_summary: dict[str, Any] | None = None
     if sanction_csv is not None:
         sanction_rows = load_sanction_rows(sanction_csv)
-        sanction_summary = build_sanction_summary(sanction_rows)
+        audit = load_audit_precision(audit_json) if audit_json is not None else None
+        sanction_summary = build_sanction_summary(sanction_rows, audit)
 
     doc_schema = pa.schema(
         [
@@ -512,7 +535,10 @@ def build_exports(
             "residual_default_model": "model_b",
             "has_part_b": part_b_csv is not None,
             "has_rewrites": False,
-            "has_sanction_audit": False,
+            "has_sanction_audit": bool(
+                sanction_summary
+                and sanction_summary["audit_precision_status"] != "PENDING"
+            ),
             "files": files_map,
         }
         official_path = out_root / "official.json"
@@ -536,6 +562,7 @@ def main() -> None:
     parser.add_argument("--judgments-csv", type=Path, required=True)
     parser.add_argument("--sanction-csv", type=Path, default=None)
     parser.add_argument("--part-b-csv", type=Path, default=None)
+    parser.add_argument("--audit-precision-json", type=Path, default=None)
     parser.add_argument("--score-run-id", type=str, default=None)
     parser.add_argument("--out-root", type=Path, required=True)
     parser.add_argument("--allow-sha-mismatch", action="store_true")
@@ -550,6 +577,7 @@ def main() -> None:
         sanction_csv=args.sanction_csv,
         part_b_csv=args.part_b_csv,
         allow_sha_mismatch=args.allow_sha_mismatch,
+        audit_json=args.audit_precision_json,
     )
     print(f"내보내기 생성 완료: {official_path}")
 

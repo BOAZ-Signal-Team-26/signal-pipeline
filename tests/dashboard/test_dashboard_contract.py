@@ -15,7 +15,9 @@ if str(DASHBOARD_DIR) not in sys.path:
 from build_exports import (
     apply_part_b,
     build_exports,
+    build_sanction_summary,
     infer_baseline_date,
+    load_audit_precision,
     load_residual_rows,
     sanitize_residual_summary,
     sha256_file,
@@ -380,3 +382,46 @@ def test_app_renders_part_b_provisional_notice(
     at.sidebar.radio[0].set_value(screen2_opt).run()
     assert not at.exception
     assert any(PART_B_PROVISIONAL_TEXT in w.value for w in at.warning)
+
+
+def test_sanction_summary_audit_precision(tmp_path: Path) -> None:
+    rows = [
+        {
+            "group": "제재 있음",
+            "unmet_ratio_all_10": 0.1,
+            "unmet_ratio_discriminating_5": 0.2,
+        },
+        {
+            "group": "대조군 후보",
+            "unmet_ratio_all_10": 0.0,
+            "unmet_ratio_discriminating_5": 0.0,
+        },
+    ]
+    pending = build_sanction_summary(rows)
+    assert pending["audit_precision_status"] == "PENDING"
+    assert pending["audit_by_item"] == []
+
+    audit_json = tmp_path / "audit.json"
+    audit_json.write_text(
+        json.dumps(
+            {
+                "status": "PROVISIONAL",
+                "judge": "LLM 판정",
+                "overall": {"item": "전체", "precision": 0.6},
+                "by_item": [{"item": "3.3", "precision": 0.05}],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    filled = build_sanction_summary(rows, load_audit_precision(audit_json))
+    assert filled["audit_precision_status"] == "PROVISIONAL"
+    assert filled["audit_overall"]["precision"] == 0.6
+    assert filled["audit_by_item"][0]["item"] == "3.3"
+    assert filled["sanctioned_managers"] == 1
+    assert pending["audit_precision_status"] == "PENDING"  # 원본 요약은 바뀌지 않음
+
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"status": "PROVISIONAL"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="없는 키"):
+        load_audit_precision(bad)
