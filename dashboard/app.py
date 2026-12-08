@@ -690,7 +690,9 @@ def _render_screen_3(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
                 st.subheader("대조군 감사 표본 정밀도 (Wilson 95% 신뢰구간)")
                 if s_summary.get("audit_precision_status") != "FINAL":
                     st.warning(s_summary.get("audit_precision_note", ""))
-                st.dataframe(pd.DataFrame(s_summary["audit_by_item"]), width="stretch")
+                overall = s_summary.get("audit_overall")
+                audit_rows = ([overall] if overall else []) + s_summary["audit_by_item"]
+                st.dataframe(pd.DataFrame(audit_rows), width="stretch")
 
         if s_df is not None and not s_df.empty:
             group_avg = (

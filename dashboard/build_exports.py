@@ -394,6 +394,8 @@ def build_exports(
             "--allow-sha-mismatch를 사용하세요."
         )
 
+    if audit_json is not None and sanction_csv is None:
+        raise ValueError("--audit-precision-json은 --sanction-csv와 함께 줘야 한다")
     resolved_run_id = score_run_id or judgments_csv.parent.name
     doc_rows = load_residual_rows(residual_csv)
     allowed_rcepts = {r["rcept_no"] for r in doc_rows if r["rcept_no"] is not None}

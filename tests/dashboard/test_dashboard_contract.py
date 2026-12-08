@@ -260,6 +260,18 @@ def test_build_exports_roundtrip_parquet_and_path_traversal_guard(
         )
     assert official_path.read_bytes() == orig_official_bytes
 
+    # CodeRabbit 리뷰(PR #126): 감사 정밀도만 주고 제재 CSV를 빼면 조용히 무시하지 않고 거부
+    with pytest.raises(ValueError, match="--sanction-csv와 함께"):
+        build_exports(
+            residual_csv=residual_csv,
+            residual_json=residual_json,
+            judgments_csv=judgments_csv,
+            audit_json=tmp_path / "audit.json",
+            score_run_id="score-test-01",
+            out_root=out_root,
+        )
+    assert official_path.read_bytes() == orig_official_bytes
+
     # Codex 리뷰(PR #108): 같은 실행을 동시에 처음 게시해 다른 빌드가 먼저 폴더를 만든 경우
     orig_write_parquet = be_mod._write_parquet
     other = out_root / "runs" / "score-race"
