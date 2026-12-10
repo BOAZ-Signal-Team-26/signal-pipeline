@@ -216,7 +216,10 @@ def test_abbreviated_labels_are_3_3_meaning():
 def test_split_header_is_3_3_meaning():
     # 머리글이 두 줄로 갈라져 등급 숫자 순서가 1·3·6 / 2·4·5로 나온 표
     assert not re.search(_pattern("scale_grade_rows"), SPLIT_HEADER)
-    assert re.search(_pattern("scale_grade_header"), SPLIT_HEADER)
+    m = re.search(_pattern("scale_grade_header"), SPLIT_HEADER)
+    assert m
+    # 근거로 저장되는 일치 구간에 등급 머리글과 라벨이 함께 들어감
+    assert "6등급" in m.group() and "낮은" in m.group()
 
 
 @pytest.mark.parametrize(
