@@ -496,7 +496,7 @@ def test_validate_keywords_rejects_bad_shapes() -> None:
 
 
 def test_real_keyword_asset_shape() -> None:
-    path = resources.files("signal_pipeline.scoring") / "keywords" / "axis4_v1.json"
+    path = resources.files("signal_pipeline.scoring") / "keywords" / "axis4_v2.json"
     validate_keywords(json.loads(path.read_text(encoding="utf-8")))
 
 
