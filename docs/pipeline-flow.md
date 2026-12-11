@@ -28,7 +28,7 @@ flowchart TB
   end
   subgraph S1["1. 수집: 소스 → 원본 파일"]
     A1 --> W["source_watermark<br/>소스별로 어디까지 받았는지 조회"]
-    W --> C1["DART list.json<br/>report_nm으로 투자설명서 판별<br/>본문 PDF는 download.do"]
+    W --> C1["DART list.json<br/>report_nm으로 투자설명서 판별<br/>본문 PDF는 금투협 공시 첨부<br/>(이슈 #132)"]
     W --> C2["공공데이터포털<br/>펀드상품기본정보 전건"]
     W --> C3["KRX ETF 일별 목록"]
     W -.-> C4["금투협 · 금감원<br/>[결정 대기 D: Phase 1 포함 여부]<br/>금감원 제재 수집기(크롤러)는 게시판 정찰 뒤 결정<br/>착수 대상 아님(현재)"]

@@ -265,7 +265,7 @@
 | 1 | v2 이전 조인 키 대조표(J1~J14)·미확인 목록 | git 이력에서 복원 → [조인 키 확인 기록](records/phase1-erd/join-key-checks.md) |
 | 2 | 옛 점수 문서 3-1~3-3절(문서=펀드 논증, 위험등급 내생성·c안, 매칭 편향) | git 이력에서 복원 → [점수 저장과 비교 모집단](scoring-and-population.md) 「알려진 분석 위험」에 수록 완료 |
 | 3 | 제재공시 게시판 전수 5,727 vs 5,735 | [3단계 입력](io-schema.md) 「미결」 |
-| 4 | DART viewer.do Referer 필요 여부 | [데이터 소스 수집 명세](data-sources.md) 「미결」 |
+| 4 | DART viewer.do Referer 필요 여부 | 확인 불필요. 수집기가 공개 뷰어를 쓰지 않음(12월 11일, [이슈 #132](https://github.com/BOAZ-Signal-Team-26/signal-pipeline/issues/132)) |
 | 5 | finlife 소스 존치 | [데이터 테이블·ERD 설계](data-model.md) 「미결」 |
 | 6 | 경영유의사항 API 채택 | [데이터 테이블·ERD 설계](data-model.md) 「미결」, [3단계 입력](io-schema.md) 「미결」 |
 | 7 | KRX 매칭 실패 229건 처리 방침 → 10월 4일 PM 초안, 10월 6일 1,167종목 재감사 반영(팀 확인 대기) | [매칭 규칙](matching-rules.md) 「KRX 매칭 실패 처리」 |

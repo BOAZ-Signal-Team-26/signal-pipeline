@@ -41,8 +41,9 @@ raw/{source}/{기준일 YYYY-MM-DD}/...                 # 스냅숏형 API만(da
 소스별 실제 모양(키 형식 예시이며 실제 값이 아님):
 
 ```text
-raw/dart/{접수번호 14자리}/body_pdf__v1.pdf
-raw/dart/{접수번호 14자리}/cover_html__v1.html
+raw/dart/{접수번호 14자리}/body_pdf__v1.pdf        # 12월 11일부터 금투협 공시 첨부에서 받음
+raw/dart/{접수번호 14자리}/cover_xml__v1.zip
+raw/kofia_disclosure/_list/{시작일}_{끝일}/selectAnn__v1.xml   # DART 수집기가 실행마다 받는 금투협 공시 목록
 raw/kofia_disclosure/{companyCd}~{standardDt}~{announceTtl 인코딩}~{tmpV1}/prospectus__v1.pdf
 raw/kofia_disclosure/{companyCd}~{standardDt}~{announceTtl 인코딩}~{tmpV1}/attachment-01__v1.pdf
 raw/fss_sanction/{examMgmtNo}~{emOpenSeq}~{transCode}~{actGbn}/api_response__v1.json
@@ -155,10 +156,11 @@ API 스냅숏 저장 단위:
 
 ### DART와 소스 간 중복
 
-- 공개 `viewer.do` 표지는 HTML(`cover_html`)로 보관. 공개 뷰어 표지 실측을 API `document.xml` 응답 실측으로 취급하지 않음
+- 공개 `viewer.do` 표지(`cover_html`)와 뷰어 목차(`viewer_tree`)는 12월 11일부터 받지 않음. 그 전에 받은 파일은 그대로 보관([이슈 #132](https://github.com/BOAZ-Signal-Team-26/signal-pipeline/issues/132)). 공개 뷰어 표지 실측을 API `document.xml` 응답 실측으로 취급하지 않음
 - `document.xml` API 응답은 ZIP을 원바이트로 보관. 내부 XML/PDF 동봉 여부는 확인 후 기록
-- 공개 뷰어 경로와 API 경로를 섞어 문서당 정확히 2파일을 강제하지 않음
-- 본문 PDF는 별도 `body_pdf`
+- DART 투자설명서가 받는 파일은 표지 XML(`cover_xml`)과 본문 PDF(`body_pdf`). 영구 실패(표지 XML 「014 파일 없음」, 금투협 공시 없음)가 있어 문서당 정확히 2파일을 강제하지 않음
+- 본문 PDF는 별도 `body_pdf`. 금투협 공시 첨부에서 받아 DART 접수번호 폴더에 저장하고, 받은 공시는 `.meta.json`의 `origin`에 기록([데이터 소스 수집 명세](data-sources.md) 「DART」)
+- DART 본문 PDF와 금투협 투자설명서 첨부(`prospectus`)는 대부분 같은 파일(9월 표본 15건 중 14건 sha256 같음). 금투협 수집기를 따로 만들면 바이트 중복이 생김
 - 간이투자설명서는 DART 본문 PDF 안의 요약 구간일 수 있음. 별도 첨부라고 가정하지 않음([DART 본문 PDF 부·절 분할 실현성 검증](records/phase1-erd/dart-section-split.md) 「함의」)
 - 금투협 간이 PDF와 DART 본문 속 요약 구간은 파일 해시가 달라도 내용이 중복될 수 있음. 파일 해시 교집합 0은 내용 중복 0의 증거가 아님([2단계 데이터 파이프라인 Flow 설계 입력](pipeline-flow.md) 「먼저 측정할 것: 소스 간 중복률」)
 - CAS는 바이트 저장 중복은 해결하지만 비교 모집단의 펀드·대표본 중복은 해결하지 못함

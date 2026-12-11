@@ -341,7 +341,8 @@ v2.1(2026-09-23)에서 9월 30일 재검토 확정안을 반영한 판. 확정 �
 | file_extraction | extract_status, error_reason | 성공/부분/미지원/실패 등 파일 × 파서 버전의 현재 상태. 실행별 시도 이력은 `runs/{run_id}/extraction_attempts.jsonl`(10월 9일, [원본 보관과 수집·파싱 실패 처리 규칙](storage-and-failure-rules.md) 「추출 실패와 절 품질」) |
 | file_extraction | structure_status, structure_manifest_path/sha256 | 페이지·블록 구조 추출 결과(v2) |
 
-- DART 공개 뷰어 표지: HTML(`cover_html`)
+- DART 표지: OPEN DART `document.xml` ZIP(`cover_xml`). 공개 뷰어 표지 HTML(`cover_html`)은 12월 11일부터 받지 않음([이슈 #132](https://github.com/BOAZ-Signal-Team-26/signal-pipeline/issues/132))
+- DART 본문 PDF(`body_pdf`): 12월 11일부터 금투협 공시 첨부에서 받아 DART 접수번호 폴더에 저장. 실제로 받은 공시는 `.meta.json`의 `origin`에 기록
 - `document.xml` API: ZIP 응답. 내부 파일 확인 전 XML이나 PDF 가정 금지
 - 본문 PDF 속 요약 구간과 금투협 별도 간이 PDF를 구분
 - 파일 해시: 바이트 중복 판정용. 해시가 같아도 새 파서 버전이면 추출 가능해야 함
@@ -569,8 +570,8 @@ v2.2 수정 1로 아래 표 4개를 DBML에서 뺐다. 산식·평가 프로토�
 | 소스/필드 | 실제 형태 | 논리 타입·처리 | 목적지 |
 |---|---|---|---|
 | DART rcept_no(14자리) / corp_code(8자리) | 숫자로 보이는 코드. 길이는 09-30 목록 API 실측([데이터 소스 명세](data-sources.md) 「OPEN DART API」) | 문자열, 선행 0 보존 | document / distributor |
-| DART 공개 표지 | HTML, 명칭·위험등급·코드 | 원본 HTML + 구조 추출 | raw_object(cover_html), product 근거 |
-| DART document.xml | ZIP 응답; 내용 확인 미완료 | ZIP 원본. 오류 XML과 매직바이트 구분 | raw_object, collection_attempt |
+| DART 공개 표지(12월 11일부터 수집하지 않음) | HTML, 명칭·위험등급·코드 | 원본 HTML + 구조 추출 | raw_object(cover_html), product 근거 |
+| DART document.xml | ZIP 응답. 안에 표지 XML 1개(명칭·위험등급·펀드코드) | ZIP 원본. 오류 XML과 매직바이트 구분 | raw_object(cover_xml), collection_attempt, product 근거 |
 | DART 본문 | PDF 안에 요약 및 제1~5부 | 바이트 → canonical text → 실제 구간 | raw_object → file_extraction → section |
 | 포털 response.body.items.item | 객체 또는 배열 | 항상 레코드 배열로 정규화 | API 원본 + product |
 | 포털 srtnCd | 5자리 영숫자 | varchar(5), 비유일 | product.short_code |

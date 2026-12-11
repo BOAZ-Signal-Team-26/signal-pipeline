@@ -29,6 +29,7 @@
 | 대시보드(Streamlit Community Cloud + S3 `exports/`) | S3 `exports/` 게시 완료, 대시보드 전용 IAM 사용자 생성. 접근 키를 Streamlit 비밀값에 넣으면 공개 | signal-infra PR #53, signal-pipeline PR #126 |
 
 - 6절 「지금 코드와 설계의 차이」 중 `run_id` 발급 주체, 적재 upsert 전환, EXTRACT 실행의 `inputs.json`은 DAG 작성 때 맞추기로 한 항목이라 아직 그대로다
+- DART 공개 뷰어(`dart.fss.or.kr`)는 AWS에서 연결되지 않는다(12월 11일 EC2·CloudShell 확인). DART 수집기는 본문 PDF를 금투협 공시 첨부에서 받도록 바뀌었다([이슈 #132](https://github.com/BOAZ-Signal-Team-26/signal-pipeline/issues/132), [데이터 소스 수집 명세](data-sources.md) 「DART」). EC2에서 금투협 공시 목록·다운로드 서버 연결은 12월 11일 확인
 
 ## 1. 한 장 그림
 
@@ -211,7 +212,7 @@ PR #47(수집)·#51(추출)·#59(로컬 DDL, 리뷰 중)·#63(적재, 리뷰 중
 | 원본·파생 저장 | 로컬 폴더 | S3 조건부 쓰기 | Week 7, 공통 모듈과 추출기(3-3) | 데이터 엔지니어링·인프라(주영) |
 | 적재 방식 | 일회성 `TRUNCATE` 재적재(PR #63) | upsert(2-2) | Week 7 DAG 작성 | 미정 |
 | EXTRACT 실행의 `runs/{run_id}/inputs.json` | 쓰지 않음(`extract.py`) | 원본 보관 규칙상 EXTRACT·SCORE 실행 모두 입력 manifest를 씀 | Week 7 DAG 작성 | 데이터 엔지니어링·인프라(주영) |
-| 뷰어 목차(`viewer_tree`) | 파일로 저장하지만 적재 안 함(`file_role` enum에 없음) | enum에 추가하고 적재. 계속 수집할 파일인지 확인 | 이슈 #68 | PM(대현) |
+| 뷰어 목차(`viewer_tree`) | 12월 11일부터 받지 않음(이슈 #132). 이전에 받은 파일은 남아 있고 적재 안 함(`file_role` enum에 없음) | enum에 추가하고 적재. 계속 수집할 파일인지 확인 | 이슈 #68 | PM(대현) |
 | 같은 PDF 두 문서 | 문서마다 `raw_object`·`section` 따로(34행 중복) | 원본 보관 규칙대로 유지 | 변경 없음 | |
 | 등록·매칭 | 미구현 | EXTRACT DAG 작업 3 | 담당 미정 | 10월 31일 미팅에서 확정 예정 |
 | LLM 추출·채점 | LLM 추출은 독립 EXTRACT 실행(PR #79), 채점은 미구현 | SCORE DAG 1·3(LLM 추출 위치는 11월 15일 PM 결정) | Week 7 DAG 작성 | 채점 담당 미정 |

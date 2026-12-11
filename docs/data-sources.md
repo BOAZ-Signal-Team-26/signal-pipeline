@@ -5,7 +5,7 @@
 | 항목 | 내용 |
 |---|---|
 | 상태 | 현행 명세. 소스가 바뀌면 실측일을 덧붙이지 않고 이 문서를 고침 |
-| 기준일 | 2026-09-22 (최초 작성 09-20, 금감원 실호출 09-21~22 반영) |
+| 기준일 | 12월 11일 (최초 작성 09-20, 금감원 실호출 09-21~22 반영, DART 본문 PDF 출처 변경 12월 11일 반영) |
 | 담당 | 대현 |
 | 승인 | 팀 승인 전 |
 | 범위 | 「어떻게 호출해서 받아오는가」만 다룸. 받은 뒤의 보관·실패 판정은 [원본 보관과 수집·파싱 실패 처리 규칙](storage-and-failure-rules.md), 조인과 칼럼은 [데이터 테이블·ERD 설계](data-model.md) |
@@ -23,7 +23,9 @@
 | 금투협 판매사별 펀드 목록으로 판매관계를 코드로 채움 | 판매사코드와 표준코드를 직접 줌. [조인 키 확인 기록](records/phase1-erd/join-key-checks.md) 「판매회사 명단 소스」 |
 | 공공데이터포털 증분은 `beginBasDt` 사용, `setpDt`는 워터마크로 쓰지 않음 | `beginBasDt`는 그 날짜 이후 전체, `basDt`는 그 하루. `setpDt`는 과거 설정일 |
 | KRX ETF 일별 스냅숏은 과거 일자로 몰아 받을 수 있음 | 2016-09-02 조회 성공. 최소 10년 소급 |
-| DART 표지는 노드 텍스트 「투 자 설 명 서」로 찾고 `eleId` 번호로 찾지 않음 | 원본은 `eleId=1`, 정정본은 `eleId=2`가 표지 |
+| DART 공개 뷰어의 표지는 노드 텍스트 「투 자 설 명 서」로 찾고 `eleId` 번호로 찾지 않음(공개 뷰어 경로. 12월 11일부터 수집기에서 쓰지 않음) | 원본은 `eleId=1`, 정정본은 `eleId=2`가 표지 |
+| DART 투자설명서 본문 PDF는 금투협 공시 첨부에서 받음. DART 공개 뷰어는 수집기에서 쓰지 않음 | 공개 뷰어(`dart.fss.or.kr`)가 AWS 출발 연결에 응답하지 않음(12월 11일 EC2·CloudShell 확인). 9월 표본 15건 중 14건이 DART 본문 PDF와 sha256 같음, 1건은 쪽수 같고 줄 일치율 99.8%. [이슈 #132](https://github.com/BOAZ-Signal-Team-26/signal-pipeline/issues/132) |
+| DART 문서와 금투협 공시는 표지 XML 펀드코드로 잇고, 없으면 펀드 이름으로 이음 | 펀드코드 5자리가 금투협 표준코드 7~11번째 자리와 같음. 9월 투자설명서 513건 중 펀드코드 317, 이름 97, 못 찾음 99 |
 | DART 본문은 PDF 하나를 받아 부·절로 나눔 | 부 45/45, 절 292/294. [DART 본문 PDF 부·절 분할 실현성 검증](records/phase1-erd/dart-section-split.md) |
 | 금감원 OPEN API는 개인 키 기준 1개월(28일) 창, `euc-kr` 디코드, JSON 루트 키 `reponse` | 09-21 실호출 |
 | 금감원 제재 증분은 `inputDate` 기준 | 09-22 표본 8건 중 1건에서 확인, 10월 13일 다른 달 조회로 확정(10월 조회 12건 중 10건이 사건일 9월·입력일 10월) |
@@ -36,7 +38,7 @@
 | 금투협 전자공시 | 불필요 | 실호출 확인 | 없음. 화면 JS 역공학 | [`fetch_kofia_ann.py`](../research/scripts/fetch_kofia_ann.py) · [`fetch_kofia_sales.py`](../research/scripts/fetch_kofia_sales.py) · [`kofia_attachments.py`](../research/scripts/kofia_attachments.py) |
 | 공공데이터포털 펀드상품기본정보 | 키 | 실호출 확인 (183,649건) | 있으나 미열람 (활용가이드 docx·Swagger) | [`verify_etf_rule.py`](../research/scripts/verify_etf_rule.py) |
 | KRX ETF 일별매매정보 | 키 + 서비스별 승인 | 실호출 확인 (1,167건) | 공식 명세 없음. 응답 구조 실측 완료(09-20) | [`verify_etf_rule.py`](../research/scripts/verify_etf_rule.py) |
-| DART 공개 뷰어 | 불필요 | 실호출 확인 | 없음. HTML 판독 | [`dart_sections.py`](../research/scripts/dart_sections.py) |
+| DART 공개 뷰어 | 불필요 | 로컬 실호출 확인. AWS에서는 연결 시간 초과(12월 11일). 수집기에서 쓰지 않음 | 없음. HTML 판독 | [`dart_sections.py`](../research/scripts/dart_sections.py) |
 | OPEN DART API | 키 | 실호출 확인 (09-30, 목록 최근 7일 147건 + 원문 zip 1건) | 가이드 페이지 판독 + 응답 실측 | [`probe_opendart.py`](../research/scripts/probe_opendart.py) |
 | 금감원 검사결과제재 / 경영유의사항 | 키 | 실호출 확인 (09-21 개인 키, 제재 8건) | 있음. 결과변수 표와 샘플 공개 | [`fetch_fss_sanctions.py`](../research/scripts/fetch_fss_sanctions.py) |
 | 금감원 분쟁조정결정례 | 불필요 | 실호출 확인 | 없음. HTML 판독 (경로 09-20 복구) | [`fetch_fss_dispute.py`](../research/scripts/fetch_fss_dispute.py) + [`hwp_text.py`](../research/scripts/hwp_text.py) |
@@ -62,7 +64,9 @@
 
 | 주의점 | 내용 |
 |---|---|
-| 금투협은 `urllib`로 받을 수 없음 | 응답이 중간에서 잘림(1,499행 중 43행). `curl` 사용 |
+| 금투협은 `urllib`로 받을 수 없음 | 응답이 중간에서 잘림(1,499행 중 43행). 조사 스크립트는 `curl` 사용. 수집기(`collectors/kofia.py`)는 httpx로 받고 응답 끝 `</root>`와 건수를 확인함. 12월 11일 로컬 실수집에서 16일 창 9,758행(8.9MB)을 잘림 없이 받음 |
+| 금투협은 curl 기본 User-Agent에 응답하지 않음 | TLS 연결 뒤 0바이트. 브라우저 User-Agent와 수집기 User-Agent(`BOAZ-Signal-crawler/0.1`)에는 응답(12월 11일) |
+| 금투협 다운로드 서버는 중간 인증서를 보내지 않음 | `disdown.kofia.or.kr`은 서버 인증서 1장만 보냄. 시스템 인증서 묶음만으로는 검증 실패(curl 오류 60). 검증을 끄지 않고 중간 인증서(GlobalSign RSA OV SSL CA 2018)를 더해 검증함 |
 | 파라미터 누락이 오류가 아니라 빈 결과로 나타남 | 금투협 `uRptAllYN=0`이면 HTTP 200 + 정상 XML + 0행. 0건을 정상으로 넘기지 않음 |
 | 금감원 JSON 루트 키가 `reponse` | `response`가 아님. 공식 스펙의 오타이며 그대로 따라야 함 |
 
@@ -155,6 +159,8 @@ Referer: https://dis.kofia.or.kr/
 ```
 
 - 쿼리값 셋을 각각 URL 인코딩(`quote(safe="")`). `originalFileNm`이 한글이라 인코딩 없이 붙이면 실패
+- 응답은 307 리다이렉트를 거쳐 PDF. 리다이렉트를 따라가야 함
+- TLS: 서버가 중간 인증서를 보내지 않음. 수집기는 `src/signal_pipeline/certs/globalsign_rsa_ov_ssl_ca_2018.pem`을 기본 루트 인증서에 더해 검증함. 이 파일은 서버 인증서의 발급자 주소(`http://secure.globalsign.com/cacert/gsrsaovsslca2018.crt`)에서 받아 GlobalSign 루트로 검증한 것. 중간 인증서 만료는 2028년 11월 21일, 서버 인증서 만료는 2027년 4월 5일
 - `fileNm`은 서버 저장명이라 내려받기 전에 같은 파일을 가릴 수 있음. 중복 판정 규칙은 [원본 보관과 수집·파싱 실패 처리 규칙](storage-and-failure-rules.md) 「금투협 클래스 행 중복 제거」
 
 ### 판매회사 마스터 — `DISMngCompInqSO.select`
@@ -245,7 +251,31 @@ Header: AUTH_KEY: {키}
 
 ## DART
 
-### 공개 뷰어 (인증 불필요, 실호출 확인)
+### 수집 경로 (수집기 `collectors/dart.py`, 12월 11일부터)
+
+- 목록과 표지: OPEN DART API(아래 「OPEN DART API」). 목록 `list.json`으로 투자설명서를 찾고 원문 `document.xml`로 표지 XML(`cover_xml`)을 받음
+- 본문 PDF: 금투협 전자공시의 투자설명서 공시 첨부(위 「금투협 전자공시」). DART 공개 뷰어는 AWS에서 연결되지 않아 쓰지 않음([이슈 #132](https://github.com/BOAZ-Signal-Team-26/signal-pipeline/issues/132))
+- 문서 완료 조건: 표지 XML과 본문 PDF. 뷰어 목차(`viewer_tree`)와 표지 HTML(`cover_html`)은 받지 않음. 이전에 받은 파일은 그대로 둠
+- 위험등급: 표지 XML에서 읽고, 표지 XML이 없거나 등급이 없거나 여럿이면 본문 PDF 1~2쪽에서 읽음(`parsing/risk_grade.py`). 9월 투자설명서 513건 중 494건 판정, 기존 표지 HTML 판정과 겹치는 493건 모두 같음
+
+금투협 공시 찾기:
+
+1. 실행 시작 때 「시작일 7일 전 ~ 끝일 7일 뒤」 공시 목록을 1개월 단위로 받아 원본을 `raw/kofia_disclosure/_list/{시작일}_{끝일}/selectAnn__v{n}.xml`에 저장. 목록을 못 받으면 문서를 처리하지 않고 실행을 실패로 끝냄
+2. 공시 제목(`announceTtl`)에 「투자설명서」가 있는 행만 씀
+3. 표지 XML의 「펀드코드 : EQ848」 5자리와 표준코드(`standardCd`) 7~11번째 자리가 같은 행을 찾음
+4. 펀드코드가 없거나(표지 XML 「014 파일 없음」 포함) 못 찾으면, 펀드 이름이 같은 모펀드 행을 찾음. 이름 비교 전에 HTML 엔티티를 풀고, 숫자 뒤 「호」와 공백·괄호를 지움. DART 펀드 이름은 `report_nm`의 마지막 괄호 안
+5. 3·4 모두 금투협 공시일이 DART 접수일 앞뒤 7일 안인 행만 씀. 가장 가까운 날의 공시 묶음(`companyCd`·공시일·제목·모펀드 코드)이 둘 이상이면 고르지 않음
+6. 그 공시의 첨부 중 파일 이름에 「투자설명서」가 있고 「간이」·「정오표」·「대비표」가 없는 파일이 하나일 때만 받음
+
+- 받은 PDF는 DART 접수번호 폴더의 `body_pdf`로 저장. 실제로 받은 금투협 공시는 `.meta.json`의 `origin`에 남김(`matched_by`, `companyCd`, `standardDt`, `standardCd`, `announceTtl`, `serverFileNm`)
+- 못 찾은 문서는 영구 실패로 기록하고 그날 완료를 막지 않음. 룩백으로 그날을 다시 처리할 때 다시 찾음. 실행 요약의 `body_not_found`에 접수번호와 사유(`NOT_FOUND`, `AMBIGUOUS`, `NO_BODY_FILE`, `AMBIGUOUS_FILES`)를 남김
+- 표지 XML 요청이 일시 실패(재시도 가능)한 문서는 본문 PDF를 받지 않고 다음 실행으로 미룸. 표지 없이 이름으로 고른 본문은 다음 실행에서 펀드코드로 다시 확인하지 않기 때문
+- 금투협 목록 응답은 `</root>`로 끝나고, 전체 건수 태그(`dbio_total_count_`)가 있고, 그 값이 `<list>` 행 수와 같을 때만 씀. 건수 태그가 없으면 잘린 응답으로 보고 재시도
+- 9월 투자설명서 513건 기준 못 찾는 문서는 99건(19%)
+
+### 공개 뷰어 (인증 불필요, 실호출 확인. 수집기에서 쓰지 않음)
+
+- 12월 11일 EC2와 CloudShell에서 `dart.fss.or.kr`로 보낸 연결 요청에 응답이 없음(TCP SYN 재전송만, RST·ICMP 없음). 같은 대역의 `opendart.fss.or.kr`은 응답. 로컬에서는 응답
 
 ```
 GET https://dart.fss.or.kr/dsaf001/main.do?rcpNo={접수번호}
@@ -265,9 +295,9 @@ GET https://dart.fss.or.kr/report/viewer.do
 - 위험등급은 표지 노드 안 `「n등급[문구]」` 표기. 띄어쓰기 변형 있음
 - ETF 여부는 표지 「집합투자기구 명칭」의 「상장지수」로 후보 선별 가능(표본 ETF 3건 전부). 판정은 KRX 대조가 1차([상품·법인 매칭 규칙](matching-rules.md) 「ETF 판정」)
 - 판매회사 명단은 표지에 없음(10/10). 판매사는 금투협 판매사별 펀드에서 받음
-- `viewer.do` 호출에는 `Referer`로 `main.do?rcpNo=...` URL을 붙여 보냄. Referer 없이 호출해 비교한 적은 없음 → 필요 여부 미확인(「미결」)
+- `viewer.do` 호출에는 `Referer`로 `main.do?rcpNo=...` URL을 붙여 보냄. Referer 없이 호출해 비교한 적은 없음. 수집기가 공개 뷰어를 쓰지 않아 확인하지 않음
 
-### 본문 PDF
+### 본문 PDF (공개 뷰어 경로. 수집기에서 쓰지 않음)
 
 - 「[ 본 문 ]」 요소는 PDF 링크 한 줄(10건 전부). 실제 본문은 별도 다운로드
 
@@ -312,8 +342,9 @@ GET https://opendart.fss.or.kr/api/document.xml?crtfc_key={키}&rcept_no={접수
 
 - 인자 둘, 응답은 zip(`Content-Type: application/x-msdownload`)
 - 접수번호 `20260929000066`(투자설명서) 실측: zip 4,217바이트 안에 **`{접수번호}.xml` 1개만** 15,922바이트. PDF 등 첨부 없음. XML 앞부분 태그는 `DOCUMENT` → `DOCUMENT-NAME` → `COMPANY-NAME` → `BODY` → `CORRECTION` → 표. 표지와 정정 안내가 내용이며 본문은 없음
-- 데이터 엔지니어링·인프라(주영)의 09-02 확인(「필요 데이터 6종 API Key 발급 및 수집 테스트」: 투자설명서 74쪽 14,962단어에 대해 XML은 330단어)과 일치. 본문 PDF는 위 「본문 PDF」의 공개 뷰어 경로로 받음
-- 따라서 OPEN DART 키의 용도는 목록(신규 감지·정정 이력)과 표지(위험등급) 수집이며, 본문 수집에는 쓰지 않음
+- 데이터 엔지니어링·인프라(주영)의 09-02 확인(「필요 데이터 6종 API Key 발급 및 수집 테스트」: 투자설명서 74쪽 14,962단어에 대해 XML은 330단어)과 일치. 본문 PDF는 위 「수집 경로」의 금투협 공시 첨부로 받음
+- 따라서 OPEN DART 키의 용도는 목록(신규 감지·정정 이력)과 표지(위험등급·펀드코드) 수집이며, 본문 수집에는 쓰지 않음
+- 9월 투자설명서 513건 중 155건(대부분 정정본)은 원문 API가 「014 파일 없음」을 줌. 이 문서는 펀드 이름으로 금투협 공시를 찾음
 
 ## 금감원 검사결과제재·경영유의사항
 
@@ -468,7 +499,7 @@ GET https://www.fss.or.kr/fss/kr/openApi/api/openInfoImpr.jsp    # 경영유의�
 
 | 질문 | 결정 필요 주체 | 필요 시점 |
 |---|---|---|
-| DART `viewer.do`에 Referer가 꼭 필요한가 (명세는 「필요」, 실측은 Referer 붙여서만 호출) | 주영 (Referer 없이 1회 호출) | DART 수집기 구현 전 |
+| 금투협에서 못 찾는 투자설명서(9월 513건 중 99건)를 수집 대상에서 빼는가 | PM(대현) | 12월 16일 산출물 동결 전 |
 | 경영유의사항(`impr`) 본문의 실제 마스킹 수준 (공개 샘플이 제재와 같은 예시 텍스트) | 대현 (`--kind impr`로 2026-09 구간 호출) | 경영유의사항 API 채택 결정 전 |
 | 경영유의사항 API를 소스로 채택하는가 (09-20 안건, 결과 기록 없음). 판매사별 표가 정답지 용도를 잃어 우선순위 하향 | 팀 (09-20 회의록 확인) | 09-30 2단계 설계 확정 전 |
 | `emOpenNo`가 제재·경영유의에 걸쳐 유일한가 (저장 표본에서는 8/8 공백) | 대현 (같은 기간을 양쪽에서 받아 교집합 확인) | 제재 문서 키 확정 전 |
