@@ -1,11 +1,14 @@
-"""DART 펀드공시 크롤러 1차 (이슈 #45).
+"""DART 펀드공시 크롤러 (이슈 #45, 본문 출처 변경 이슈 #132).
 
 수집 경로와 규칙은 docs/data-sources.md 「DART」, 원본 보관은 docs/storage-and-failure-rules.md.
 
 처리 흐름 (접수일 하루씩, 오름차순)
+0. 실행 시작 때 금투협 투자설명서 공시 목록(시작일 7일 전 ~ 끝일 7일 뒤)을 받아 색인을 만든다
 1. list_stream: OPEN DART list.json(pblntf_ty=G)을 100건씩 받아 report_nm으로 분류
-2. 투자설명서(정정본 포함)만 받는다: 표지 XML(document.xml) + 뷰어 트리(main.do) + 표지 HTML(viewer.do)
-   + 본문 PDF(download.do)
+2. 투자설명서(정정본 포함)만 받는다: 표지 XML(OPEN DART document.xml) + 본문 PDF(금투협 공시 첨부)
+   - 본문 PDF는 DART 공개 뷰어(dart.fss.or.kr)가 AWS 출발 연결에 응답하지 않아 금투협에서 받는다(이슈 #132)
+   - 금투협 공시는 표지 XML의 펀드코드로 찾고, 없거나 못 찾으면 펀드 이름으로 찾는다(collectors/kofia.py)
+   - 못 찾은 문서는 영구 실패로 기록하고 넘어간다. 룩백으로 그날을 다시 처리할 때 다시 찾는다
    증권신고서·일괄신고서는 건수만 세고 요청하지 않는다. 목록 응답(api_response)에는 남는다.
    현재 설계에서 점수 계산에 쓰이지 않고, 첫 실행에서 요청의 약 절반을 차지했음(10월 5일 결정)
 3. 그날 문서를 빠짐없이 처리하면 워터마크를 그날로 전진. 실패가 남은 날 이후로는 전진하지 않음
@@ -18,10 +21,12 @@ from __future__ import annotations
 
 import argparse
 import html
+import io
 import json
 import os
 import re
 import sys
+import zipfile
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
@@ -29,13 +34,20 @@ from enum import StrEnum
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from signal_pipeline.common.http import FetchResult, HttpClient, Outcome
+from signal_pipeline.collectors.kofia import DOWNLOAD_URL as KOFIA_DOWNLOAD_URL
+from signal_pipeline.collectors.kofia import (
+    MATCH_DAYS,
+    KofiaClient,
+    body_candidates,
+    ssl_context,
+)
+from signal_pipeline.common.http import HttpClient, Outcome
 from signal_pipeline.common.runlog import RunLog
 from signal_pipeline.common.state import Watermark
 from signal_pipeline.common.storage import RawStore, encode_source_key, is_pdf, is_zip
 
 SOURCE = "dart"
-CRAWLER_VERSION = "dart-crawler 0.2"
+CRAWLER_VERSION = "dart-crawler 0.3"
 USER_AGENT = (
     "BOAZ-Signal-crawler/0.1 (+https://github.com/BOAZ-Signal-Team-26/signal-pipeline)"
 )
@@ -43,7 +55,6 @@ KST = ZoneInfo("Asia/Seoul")
 
 LIST_URL = "https://opendart.fss.or.kr/api/list.json"
 DOC_URL = "https://opendart.fss.or.kr/api/document.xml"
-VIEWER_BASE = "https://dart.fss.or.kr"
 PAGE_COUNT = 100  # OPEN DART 페이지당 최대 건수
 LIST_FOLDER = "_list"  # 목록 응답 폴더. 14자리 접수번호 폴더와 섞이지 않게 `_`로 시작
 
@@ -71,16 +82,14 @@ class Kind(StrEnum):
 
 
 TARGET_KINDS = {Kind.PROSPECTUS}
-# 뷰어 트리에서 표지를 찾을 노드 이름(공백 제거 후 비교). 번호(eleId)로 찾지 않음(docs/data-sources.md)
-COVER_NODE = "투자설명서"
-BODY_NODE = "[본문]"
-REQUIRED_ROLES = ["cover_xml", "viewer_tree", "cover_html", "body_pdf"]
+# 뷰어 트리·표지 HTML은 DART 공개 뷰어에서만 받을 수 있어 받지 않는다(이슈 #132). 이전에 받은 파일은 그대로 둔다
+REQUIRED_ROLES = ["cover_xml", "body_pdf"]
 EXT = {
     "cover_xml": "zip",
-    "viewer_tree": "html",
-    "cover_html": "html",
     "body_pdf": "pdf",
 }
+# 표지 XML의 「(펀드코드 : EQ848 )」. 금투협 표준코드 7~11번째 자리와 같다
+FUND_CODE = re.compile(r"펀드\s*코드\s*[:：]\s*([0-9A-Z]{5})")
 
 
 def classify_report(report_nm: str) -> tuple[Kind, bool]:
@@ -93,25 +102,26 @@ def classify_report(report_nm: str) -> tuple[Kind, bool]:
     return Kind.OTHER, correction
 
 
-def parse_tree(page: str) -> list[dict[str, str]]:
-    """main.do의 문서 트리 노드. 트리 JS가 `var nodeN = {}`를 노드마다 재사용하므로 블록 단위로 끊어 읽는다."""
-    nodes = []
-    for block in re.split(r"var\s+node\d+\s*=\s*\{\}\s*;", page)[1:]:
-        fields = dict(re.findall(r"node\d+\['(\w+)'\]\s*=\s*\"([^\"]*)\"", block))
-        if fields.get("eleId"):
-            nodes.append(fields)
-    return nodes
+def fund_name(report_nm: str) -> str:
+    """「[기재정정]투자설명서(집합투자증권)(펀드명)」의 펀드명. 펀드명 안의 괄호는 그대로 둔다."""
+    base = re.sub(r"^(\[[^\]]*\])+", "", report_nm).strip()
+    match = re.match(r"[^(]*\([^()]*\)\((.*)\)\s*$", base)
+    return match.group(1) if match else ""
 
 
-def find_node(nodes: list[dict[str, str]], name: str) -> dict[str, str] | None:
-    return next(
-        (n for n in nodes if re.sub(r"\s", "", n.get("text", "")) == name), None
-    )
+def cover_text(content: bytes) -> str:
+    """표지 XML zip 안 XML의 태그를 지운 글자. zip이 깨졌으면 빈 문자열."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+            raw = archive.read(archive.namelist()[0]).decode("utf-8", "replace")
+    except (zipfile.BadZipFile, IndexError, KeyError):
+        return ""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
 
 
-def find_pdf_link(viewer_page: str) -> str | None:
-    match = re.search(r"download\.do\?[^\"'>\s]+", viewer_page)
-    return html.unescape(match.group(0)) if match else None
+def fund_code(content: bytes) -> str | None:
+    match = FUND_CODE.search(cover_text(content))
+    return match.group(1) if match else None
 
 
 @dataclass
@@ -131,6 +141,8 @@ class Summary:
     documents_new: int = 0
     body_pdf_new: int = 0
     cover_xml_014: list[str] = field(default_factory=list)
+    body_matched_by: Counter[str] = field(default_factory=Counter)
+    body_not_found: list[str] = field(default_factory=list)
     permanent_failures: list[str] = field(default_factory=list)
     list_failures: list[str] = field(default_factory=list)
     lookback_new: list[str] = field(default_factory=list)
@@ -145,8 +157,10 @@ class DartCrawler:
         log: RunLog,
         api_key: str,
         max_pdf: int,
+        kofia: KofiaClient,
     ) -> None:
         self.client, self.store, self.log = client, store, log
+        self.kofia = kofia
         self.api_key = api_key
         self.max_pdf = max_pdf
         self.summary = Summary()
@@ -277,114 +291,29 @@ class DartCrawler:
             final_error=f"document.xml status {code}" if code else "zip 아님",
         )
 
-    def viewer_tree(self, rcept_no: str) -> tuple[list[dict[str, str]], Outcome]:
-        stored = self._latest(rcept_no, "viewer_tree")
-        if stored is not None:  # 이미 받은 트리는 다시 호출하지 않고 읽음
-            return parse_tree(stored.read_text("utf-8", "replace")), Outcome.SUCCESS
-        url = f"{VIEWER_BASE}/dsaf001/main.do"
-        result = self.client.fetch(url, params={"rcpNo": rcept_no})
-        request_key = f"main.do:{rcept_no}"
-        if result.outcome is not Outcome.SUCCESS:
-            outcome = self.log.log_fetch(
-                result, source=SOURCE, request_key=request_key, document_key=rcept_no
-            )
-            return [], outcome
-        content = result.content or b""
-        nodes = parse_tree(content.decode("utf-8", "replace"))
-        if not nodes:
-            outcome = self.log.log_fetch(
-                result,
-                source=SOURCE,
-                request_key=request_key,
-                document_key=rcept_no,
-                final_outcome=Outcome.PERMANENT_FAILED,
-                final_error="트리 노드 없음",
-            )
-            return [], outcome
-        path = self._save(
-            rcept_no, "viewer_tree", content, {"endpoint": result.endpoint}
-        )
-        self.log.log_fetch(
-            result,
-            source=SOURCE,
-            request_key=request_key,
-            document_key=rcept_no,
-            storage_path=path,
-            result_count=len(nodes),
-        )
-        return nodes, Outcome.SUCCESS
-
-    def _viewer(self, rcept_no: str, node: dict[str, str]) -> FetchResult:
-        params = {
-            "rcpNo": rcept_no,
-            "dcmNo": node.get("dcmNo", ""),
-            "eleId": node.get("eleId", ""),
-            "offset": node.get("offset", ""),
-            "length": node.get("length", ""),
-            "dtd": node.get("dtd", "dart4.xsd"),
-        }
-        referer = f"{VIEWER_BASE}/dsaf001/main.do?rcpNo={rcept_no}"
-        return self.client.fetch(
-            f"{VIEWER_BASE}/report/viewer.do",
-            params=params,
-            headers={"Referer": referer},
-        )
-
-    def cover_html(self, rcept_no: str, nodes: list[dict]) -> Outcome:
-        node = find_node(nodes, COVER_NODE)
-        request_key = f"viewer.do:cover:{rcept_no}"
-        if node is None:
-            self.summary.permanent_failures.append(f"{rcept_no} 표지 노드 없음")
+    def body_pdf(self, item: dict) -> Outcome:
+        """금투협 공시 첨부에서 투자설명서 PDF를 받아 이 접수번호의 body_pdf로 저장한다."""
+        rcept_no = item["rcept_no"]
+        cover = self._latest(rcept_no, "cover_xml")
+        code = fund_code(cover.read_bytes()) if cover is not None else None
+        name = fund_name(item.get("report_nm", ""))
+        day = date.fromisoformat(f"{rcept_no[:4]}-{rcept_no[4:6]}-{rcept_no[6:8]}")
+        match = self.kofia.index.find(code, name, day)
+        if match.announcement is None:
+            self.summary.body_not_found.append(f"{rcept_no} {match.reason}")
             return Outcome.PERMANENT_FAILED
-        result = self._viewer(rcept_no, node)
-        if result.outcome is not Outcome.SUCCESS:
-            return self.log.log_fetch(
-                result, source=SOURCE, request_key=request_key, document_key=rcept_no
-            )
-        path = self._save(
-            rcept_no,
-            "cover_html",
-            result.content or b"",
-            {"endpoint": result.endpoint, "node_text": node.get("text")},
-        )
-        return self.log.log_fetch(
-            result,
-            source=SOURCE,
-            request_key=request_key,
-            document_key=rcept_no,
-            storage_path=path,
-        )
-
-    def body_pdf(self, rcept_no: str, nodes: list[dict]) -> Outcome:
-        node = find_node(nodes, BODY_NODE)
-        if node is None:
-            self.summary.permanent_failures.append(f"{rcept_no} 본문 노드 없음")
+        ann = match.announcement
+        found, outcome = self.kofia.attachments(ann, rcept_no)
+        if outcome is not Outcome.SUCCESS:
+            return outcome
+        candidates = body_candidates(found)
+        if len(candidates) != 1:
+            reason = "NO_BODY_FILE" if not candidates else "AMBIGUOUS_FILES"
+            self.summary.body_not_found.append(f"{rcept_no} {reason}")
             return Outcome.PERMANENT_FAILED
-        result = self._viewer(rcept_no, node)
-        request_key = f"viewer.do:body:{rcept_no}"
-        if result.outcome is not Outcome.SUCCESS:
-            return self.log.log_fetch(
-                result, source=SOURCE, request_key=request_key, document_key=rcept_no
-            )
-        link = find_pdf_link((result.content or b"").decode("utf-8", "replace"))
-        if link is None:
-            self.summary.permanent_failures.append(f"{rcept_no} PDF 링크 없음")
-            return self.log.log_fetch(
-                result,
-                source=SOURCE,
-                request_key=request_key,
-                document_key=rcept_no,
-                final_outcome=Outcome.PERMANENT_FAILED,
-                final_error="PDF 링크 없음",
-            )
-        self.log.log_fetch(
-            result, source=SOURCE, request_key=request_key, document_key=rcept_no
-        )
-        pdf = self.client.fetch(
-            f"{VIEWER_BASE}/report/{link}",
-            headers={"Referer": f"{VIEWER_BASE}/report/viewer.do"},
-        )
-        request_key = f"download.do:{rcept_no}"
+        att = candidates[0]
+        pdf = self.kofia.download(att)
+        request_key = f"COMFSFileDownload:{rcept_no}"
         if pdf.outcome is not Outcome.SUCCESS:
             return self.log.log_fetch(
                 pdf, source=SOURCE, request_key=request_key, document_key=rcept_no
@@ -404,8 +333,23 @@ class DartCrawler:
             rcept_no,
             "body_pdf",
             content,
-            {"endpoint": pdf.endpoint, "file_name": link.split("flNm=")[-1]},
+            {
+                "endpoint": KOFIA_DOWNLOAD_URL,
+                "file_name": att.original_name,
+                # 실제로 받은 곳. 폴더는 DART 접수번호 기준이고 파일은 금투협 공시 첨부다(이슈 #132)
+                "origin": {
+                    "source": "kofia_disclosure",
+                    "matched_by": match.by,
+                    "fund_code": code,
+                    "companyCd": ann.company_cd,
+                    "standardDt": ann.standard_dt,
+                    "standardCd": ann.standard_cd,
+                    "announceTtl": ann.title,
+                    "serverFileNm": att.file_nm,
+                },
+            },
         )
+        self.summary.body_matched_by[match.by] += 1
         return self.log.log_fetch(
             pdf,
             source=SOURCE,
@@ -422,21 +366,18 @@ class DartCrawler:
 
         doc = DocResult()
         outcomes: dict[str, Outcome] = {}
+        # 표지 XML을 먼저 받는다. 본문을 찾을 펀드코드가 여기에 있다
         if "cover_xml" in missing:
             outcomes["cover_xml"] = self.cover_xml(rcept_no)
-        if {"viewer_tree", "cover_html", "body_pdf"} & set(missing):
-            nodes, outcomes["viewer_tree"] = self.viewer_tree(rcept_no)
-            if nodes:
-                if "cover_html" in missing:
-                    outcomes["cover_html"] = self.cover_html(rcept_no, nodes)
-                if "body_pdf" in missing:
-                    outcomes["body_pdf"] = self.body_pdf(rcept_no, nodes)
-                    doc.new_pdf = outcomes["body_pdf"] is Outcome.SUCCESS
+        if "body_pdf" in missing and outcomes.get("cover_xml") not in STOP_OUTCOMES:
+            outcomes["body_pdf"] = self.body_pdf(item)
+            doc.new_pdf = outcomes["body_pdf"] is Outcome.SUCCESS
 
         for outcome in outcomes.values():
             if outcome in STOP_OUTCOMES:
                 doc.stop = outcome
-            # 영구 실패(014, 노드 없음, PDF 아님)는 다시 해도 같으므로 그날 완료를 막지 않음
+            # 영구 실패(014, 금투협 공시 없음, PDF 아님)는 그날 완료를 막지 않음.
+            # 금투협 공시 없음은 룩백으로 그날을 다시 처리할 때 다시 찾는다
             if outcome in (Outcome.RETRYABLE_FAILED, *STOP_OUTCOMES):
                 doc.complete = False
         doc.new_any = any(o is Outcome.SUCCESS for o in outcomes.values())
@@ -476,6 +417,14 @@ class DartCrawler:
 
     def run(self, start: date, end: date, mark: Watermark) -> bool:
         previous_mark = mark.load()
+        # 금투협 목록 없이 진행하면 모든 문서가 「공시 없음」 영구 실패가 되어 워터마크가 잘못 전진한다.
+        # 목록을 못 받으면 문서를 처리하지 않고 실패로 끝낸다
+        window = timedelta(days=MATCH_DAYS)
+        kofia = self.kofia.load(start - window, end + window)
+        if kofia is not Outcome.SUCCESS:
+            self.summary.list_failures.append(f"kofia {kofia}")
+            self.summary.stopped_by = f"kofia {kofia}"
+            return False
         advancing = True
         current = start
         while current <= end:
@@ -497,7 +446,7 @@ class DartCrawler:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="DART 펀드공시 크롤러 1차")
+    parser = argparse.ArgumentParser(description="DART 펀드공시 크롤러")
     parser.add_argument(
         "--from",
         dest="start",
@@ -547,8 +496,15 @@ def main(argv: list[str] | None = None) -> int:
     }
     log = RunLog(raw_root, baseline_date=end.isoformat(), config=config)
     print(f"run_id={log.run_id} {start}~{end}", file=sys.stderr)
-    with HttpClient(USER_AGENT, min_interval=args.min_interval) as client:
-        crawler = DartCrawler(client, RawStore(raw_root), log, api_key, args.max_pdf)
+    store = RawStore(raw_root)
+    with (
+        HttpClient(USER_AGENT, min_interval=args.min_interval) as client,
+        HttpClient(
+            USER_AGENT, min_interval=args.min_interval, verify=ssl_context()
+        ) as kofia_client,
+    ):
+        kofia = KofiaClient(kofia_client, store, log)
+        crawler = DartCrawler(client, store, log, api_key, args.max_pdf, kofia)
         try:
             ok = crawler.run(start, end, mark)
         except BaseException:
@@ -564,6 +520,8 @@ def main(argv: list[str] | None = None) -> int:
             "documents_skipped": summary.documents_skipped,
             "body_pdf_new": summary.body_pdf_new,
             "cover_xml_014": summary.cover_xml_014,
+            "body_matched_by": dict(summary.body_matched_by),
+            "body_not_found": summary.body_not_found,
             "permanent_failures": summary.permanent_failures,
             "list_failures": summary.list_failures,
             "lookback_new": summary.lookback_new,

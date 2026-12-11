@@ -93,7 +93,7 @@
 | action_date | date | 허용 |  | 원본값 | 제재 actReqDate. 공시 입력/접수 날짜와 다름 |
 | source_input_at | timestamp | 허용 |  | 원본값 | 제재 inputDate. 원문 문자열과 시간대 해석은 payload에 보존 |
 | rcept_no | varchar(14) | 허용 |  | 원본값 | DART 접수번호. DART 전용 칸(09-14 티켓 메모 반영) — 그 외 소스는 NULL. 14자리 숫자(09-30 목록 API 실측으로 확인, [데이터 소스 명세](data-sources.md) 「OPEN DART API」) |
-| dcm_no | varchar | 허용 |  | 원본값 | DART 문서번호. download.do?dcmNo=로 본문 PDF를 받을 때 필요. DART 전용 칸. 길이 미정 |
+| dcm_no | varchar | 허용 |  | 원본값 | DART 문서번호. 공개 뷰어 download.do?dcmNo=로 본문 PDF를 받을 때 쓰던 값. 12월 11일부터 공개 뷰어를 쓰지 않아 채울 값이 없음([이슈 #132](https://github.com/BOAZ-Signal-Team-26/signal-pipeline/issues/132)). DART 전용 칸. 길이 미정 |
 | corp_code | varchar | 허용 |  | 원본값 | DART 법인코드(제출 법인=운용사). distributor.corp_code와 값 체계가 같아 보이나 FK로 명시된 바 없어 관계선을 긋지 않았다([데이터 테이블·ERD 설계](data-model.md) 「ERD」의 그림에 넣지 않은 관계 1번). 8자리(09-30 목록 API 실측으로 확인) |
 | document_type | document_type_enum | 불가 |  | 계산값 |  |
 | report_name | text | 허용 |  | 원본값 | DART 보고서명 원문(예: "[기재정정] 투자설명서"). document_type은 이 값에서 파생 |
