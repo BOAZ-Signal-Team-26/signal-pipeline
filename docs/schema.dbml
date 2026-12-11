@@ -97,10 +97,10 @@ Enum match_failure_status_enum {
 }
 
 Enum file_role_enum {
-  cover_html [note: 'DART 공개 뷰어 표지 HTML. document.xml API ZIP과 구분']
-  cover_xml [note: '실제 XML 표지로 확인된 경우만 사용. document.xml API 응답은 ZIP이며 내부 구성 미확인']
-  body_pdf [note: 'DART download.do 본문 PDF']
-  viewer_tree [note: 'DART 공개 뷰어 목차 HTML. 본문 PDF·표지 HTML의 위치(노드)를 찾는 데 쓰고 매 수집 때 다시 받는다. 본문 비대상(추출하지 않음)']
+  cover_html [note: 'DART 공개 뷰어 표지 HTML. document.xml API ZIP과 구분. 12월 11일부터 수집하지 않음(공개 뷰어가 AWS에서 연결되지 않음, 이슈 #132)']
+  cover_xml [note: 'OPEN DART document.xml 응답 ZIP 원본. 안에 표지 XML 1개(9월 30일 실측). 위험등급·펀드코드의 출처']
+  body_pdf [note: 'DART 투자설명서 본문 PDF. 12월 11일부터 금투협 공시 첨부에서 받음(이슈 #132). 그 전 수집분은 DART download.do']
+  viewer_tree [note: 'DART 공개 뷰어 목차 HTML. 본문 PDF·표지 HTML의 위치(노드)를 찾는 데 썼다. 12월 11일부터 수집하지 않음(이슈 #132). 본문 비대상(추출하지 않음)']
   api_response
   attachment
   prospectus [note: '금투협 첨부. 투자설명서 (records/phase1-erd/kofia-rows-and-etf-rule.md 「검증 1: 금투협 중복 행」 반영)']
@@ -230,7 +230,7 @@ Table document {
   action_date date [note: '제재 actReqDate. 공시 입력/접수 날짜와 다름']
   source_input_at timestamp [note: '제재 inputDate. 원문 문자열과 시간대 해석은 payload에 보존']
   rcept_no varchar(14) [note: 'DART 접수번호. DART 전용 칸(09-14 티켓 메모 반영) — 그 외 소스는 NULL. 14자리 숫자(09-30 목록 API 실측으로 확인, data-sources.md 「OPEN DART API」)']
-  dcm_no varchar [note: 'DART 문서번호. download.do?dcmNo=로 본문 PDF를 받을 때 필요. DART 전용 칸. 길이 미정']
+  dcm_no varchar [note: 'DART 문서번호. 공개 뷰어 download.do?dcmNo=로 본문 PDF를 받을 때 쓰던 값. 12월 11일부터 공개 뷰어를 쓰지 않아 채울 값이 없음(이슈 #132). DART 전용 칸. 길이 미정']
   corp_code varchar [note: 'DART 법인코드(제출 법인=운용사). distributor.corp_code와 값 체계가 같아 보이나 FK로 명시된 바 없어 관계선을 긋지 않았다(data-model.md 「ERD」의 그림에 넣지 않은 관계 1번). 8자리(09-30 목록 API 실측으로 확인)']
   document_type document_type_enum [not null]
   report_name text [note: 'DART 보고서명 원문(예: "[기재정정] 투자설명서"). document_type은 이 값에서 파생']
@@ -258,7 +258,8 @@ Table document {
   않는다 — 응답에 상품을 가리키는 칸이 없거나(제재) 상품명이 마스킹(분쟁조정)이라
   매칭을 시도하면 실패 로그만 쌓이고 실패율이 실제보다 높게 나온다(matching-rules.md 「매칭 실패 기록」의 NO_CODE_IN_SOURCE). 매칭
   모듈은 이 document_type들을 매칭 대상에서 제외해야 한다.
-  DART 공개 뷰어는 cover_html과 body_pdf를 수집한다. API ZIP은 별도이며 파일 수를 2개로 고정하지 않는다. 간이투자설명서는
+  DART 투자설명서는 표지 XML(cover_xml, OPEN DART API ZIP)과 본문 PDF(body_pdf, 12월 11일부터 금투협 공시 첨부)를 수집한다.
+  공개 뷰어 표지(cover_html)는 12월 11일부터 받지 않는다. 표지 XML이 없는 문서(014)가 있어 파일 수를 2개로 고정하지 않는다. 간이투자설명서는
   DART에서 별도 첨부가 아니라 본문 PDF 안의 절이다(09-20 정정, records/phase1-erd/dart-section-split.md) — document_type
   값으로서의 실제 사용 여부는 재검토 대상.
   '''
@@ -411,8 +412,8 @@ Table raw_object {
   Note: '''
   단위 = "원본파일 1건"(09-14 티켓 메모 반영, 구 수집_이력) — 사건(문서) 1건에 첨부가 여러 개
   붙으므로 수집·추출 성공/실패는 문서 단위가 아니라 파일 단위로 판정한다.
-  DART 공개 뷰어는 cover_html + body_pdf. API ZIP은 별도 바이트로 보존하며
-  ZIP 내부 구성은 미확인이다. 문서당 정확히 2행이라고 강제하지 않는다. 금투협 수시공시
+  DART 투자설명서는 cover_xml + body_pdf(12월 11일부터. 그 전 수집분에는 cover_html·viewer_tree도 있다).
+  API ZIP은 원바이트로 보존하며 안에 표지 XML 1개가 있다(9월 30일 실측). 문서당 정확히 2행이라고 강제하지 않는다. 금투협 수시공시
   한 건은 2~3행(prospectus / prospectus_simple / change_summary)을 만든다.
   주의: 금투협은 클래스 행 N개가 같은 파일 집합을 가리킨다 — 중복 판정은 fileNm으로
   다운로드 전에 끝내고 sha256은 받은 뒤 검증용으로만 기록한다(storage-and-failure-rules.md 「금투협 클래스 행 중복 제거」).

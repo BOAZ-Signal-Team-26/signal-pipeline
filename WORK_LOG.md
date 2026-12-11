@@ -15,6 +15,29 @@
   - `docs/pipeline-quality-report.md`: EC2 스케줄 실행 2회 뒤에 실행 기록과 한계를 반영
   - EC2에서의 실제 DART 호출은 아직 확인하지 않음
 
+## 2026-12-11 — DART 본문 PDF를 금투협 공시 첨부에서 받도록 수집기 변경(이슈 #132)
+
+- 배경: DART 공개 뷰어(`dart.fss.or.kr`)가 AWS 출발 연결에 응답하지 않음(EC2·CloudShell). OPEN DART API는 응답함
+- 바꾼 것
+  - `collectors/kofia.py` 신설: 금투협 공시 목록·첨부 목록·다운로드, DART 문서와 금투협 공시 연결(표지 XML 펀드코드 우선, 없으면 정규화한 펀드 이름, 공시일 7일 안, 가장 가까운 날의 공시 묶음이 둘 이상이면 고르지 않음)
+  - `collectors/dart.py`: 문서 완료 조건을 「표지 XML + 본문 PDF」로 바꿈. 뷰어 목차·표지 HTML 요청 제거. 실행 시작 때 금투협 목록을 받고, 못 받으면 문서를 처리하지 않고 실패로 끝냄. 못 찾은 문서는 영구 실패로 기록하고 요약 `body_not_found`에 남김. 본문 PDF `.meta.json`에 실제 출처(`origin`) 기록
+  - `common/http.py`: POST, 인증서 검증 설정(`verify`) 추가. 재시도·결과 분류는 GET과 같음
+  - `src/signal_pipeline/certs/`: 금투협 다운로드 서버가 보내지 않는 중간 인증서(GlobalSign RSA OV SSL CA 2018). 검증을 끄지 않음
+  - `parsing/risk_grade.py`: 위험등급 출처를 표지 HTML에서 표지 XML로 바꿈. 표지 XML이 없거나 등급이 없거나 여럿이면 본문 PDF 1~2쪽(pdfplumber). PDF에서는 「n등급으로 분류」 문장도 읽음(12월 11일 주영 결정)
+  - 테스트: `tests/test_kofia.py` 신설, `tests/test_dart.py`·`tests/test_http.py`·`tests/parsing/test_risk_grade.py` 갱신
+  - 문서: `docs/data-sources.md` 「DART」 수집 경로·주의점·미결, `docs/architecture.md` 구축 상태·6절, `docs/pipeline-flow.md` 수집 그림
+  - 설계 문서의 공개 뷰어·표지 HTML 설명: `docs/schema.dbml`·`docs/schema-catalog.md`(파일 역할·`dcm_no` 설명), `docs/data-model.md`, `docs/storage-and-failure-rules.md`(경로 예시, DART와 소스 간 중복), `docs/README.md` 확인 필요 4번(Referer 확인 불필요), `docs/data-sources.md` 미결의 Referer 행 삭제
+- 실측(9월 투자설명서 513건, 로컬 원본과 금투협 목록 원본으로 오프라인 재현)
+  - 금투협 공시 연결: 펀드코드 317, 이름 97, 못 찾음 99(19%), 고르지 않음 0
+  - 위험등급: 494건 판정(표지 XML 293, 본문 PDF 201), 결측 19건(하위펀드별 등급 17, 표기 없음 2). 기존 표지 HTML 판정과 겹치는 493건 모두 같음
+- 실수집(12월 11일 로컬, 9월 1일 접수분, 본문 PDF 상한 5건): 요청 17건 모두 첫 시도 성공. 금투협 목록 9,758행을 잘림 없이 받음(응답의 전체 건수와 행 수 같음). 본문 PDF 5건 모두 펀드코드로 찾았고 기존 DART 본문 PDF와 sha256 같음
+- CodeRabbit 리뷰 반영(PR #133): 압축 데이터가 깨진 표지 XML을 표지 없음으로 읽음(`zlib.error`). 표지 요청이 일시 실패하면 본문 PDF를 다음 실행으로 미룸. 금투협 목록에 전체 건수 태그가 없으면 잘린 응답으로 봄(설계 문서의 완전 응답 기준과 맞춤). `docs/data-sources.md` 기준일 날짜 형식
+- 검증: pytest 425 통과(리뷰 반영 회귀 테스트 3건 포함. 고치기 전 코드에서는 3건 모두 실패. DB 테스트 55건은 로컬에서 DB 없이 건너뛰고 CI에서 실행), ruff, `@dbml/cli` dbml2sql 파싱 통과. 변환한 SQL에서 주석을 빼면 dev와 같음(표·칼럼·enum 변경 없음). `git diff --check` 통과
+- 바꾸지 않은 것
+  - 이전에 받은 `viewer_tree`·`cover_html` 파일, `loading/local_load.py`의 역할 매핑
+  - `docs/schema.dbml`의 표·칼럼·enum 값(설명 문구만 고침)
+  - 위험등급 CSV 칼럼과 결측 사유 코드(`NO_COVER`는 표지 XML과 본문 PDF가 모두 없다는 뜻으로 바뀜. 본문 PDF를 읽지 못하면 `PDF_UNREADABLE`)
+
 ## 2026-12-11 — 품질 리포트 미결 2건 결정 반영
 
 - 바꾼 것

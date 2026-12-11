@@ -91,3 +91,20 @@ def test_secrets_are_not_recorded() -> None:
     assert result.endpoint == "https://example.test/a"
     assert result.request_params == {"rcept_no": "20261002000026"}
     assert redact({"AUTH_KEY": "K", "authKey": "K", "page": "1"}) == {"page": "1"}
+
+
+def test_post_sends_body_and_retries_like_fetch() -> None:
+    seen: list[tuple[str, bytes]] = []
+    statuses = iter([503, 200])
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append((request.method, request.content))
+        return httpx.Response(next(statuses), content=b"<root></root>")
+
+    client = HttpClient(
+        "test", min_interval=0, backoff_base=0, transport=httpx.MockTransport(handler)
+    )
+    result = client.post("https://example.test/svc", b"<message/>")
+    assert result.outcome is Outcome.SUCCESS and len(result.tries) == 2
+    assert seen == [("POST", b"<message/>")] * 2
+    assert result.request_params == {}  # 본문은 기록하지 않음

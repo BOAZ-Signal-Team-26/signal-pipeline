@@ -13,6 +13,7 @@ HTTP 200이어도 내용상 실패인 경우(예: OPEN DART document.xml의 stat
 
 from __future__ import annotations
 
+import ssl
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -92,6 +93,7 @@ class HttpClient:
         max_retries: int = 5,
         backoff_base: float = 1.0,
         transport: httpx.BaseTransport | None = None,
+        verify: ssl.SSLContext | bool = True,
     ) -> None:
         self.min_interval = min_interval
         self.max_retries = max_retries
@@ -101,6 +103,7 @@ class HttpClient:
             timeout=timeout,
             follow_redirects=True,
             transport=transport,  # 테스트에서 가짜 응답을 넣을 때만 쓴다
+            verify=verify,  # 중간 인증서를 보내지 않는 서버용(collectors/kofia.py). 검증을 끄는 False는 쓰지 않음
         )
         self._last_end = 0.0
 
@@ -125,6 +128,25 @@ class HttpClient:
         headers: dict[str, str] | None = None,
     ) -> FetchResult:
         """GET 1건. 재시도 가능한 실패면 1·2·4·8·16초 간격으로 다시 보낸다."""
+        return self._send("GET", url, params, headers, None)
+
+    def post(
+        self,
+        url: str,
+        content: bytes,
+        headers: dict[str, str] | None = None,
+    ) -> FetchResult:
+        """POST 1건. 재시도·결과 분류는 fetch와 같다. 본문은 기록하지 않는다."""
+        return self._send("POST", url, None, headers, content)
+
+    def _send(
+        self,
+        method: str,
+        url: str,
+        params: dict[str, str] | None,
+        headers: dict[str, str] | None,
+        content: bytes | None,
+    ) -> FetchResult:
         result = FetchResult(
             endpoint=url.split("?")[0],
             request_params=redact(params),
@@ -137,8 +159,13 @@ class HttpClient:
             self._wait_interval()
             attempted_at = _now()
             try:
-                response = self._client.get(
-                    url, params=params, headers=headers, follow_redirects=follow
+                response = self._client.request(
+                    method,
+                    url,
+                    params=params,
+                    headers=headers,
+                    content=content,
+                    follow_redirects=follow,
                 )
             except httpx.TransportError as error:  # 타임아웃·연결 오류
                 status, outcome, reason = None, Outcome.RETRYABLE_FAILED, repr(error)
