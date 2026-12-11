@@ -120,11 +120,11 @@ class Attachment:
 
 
 def complete_response(xml: str) -> bool:
-    """잘리지 않은 응답인가. 끝 태그와 전체 건수·행 수를 함께 본다."""
+    """잘리지 않은 응답인가. 끝 태그가 있고, 전체 건수 태그가 있고, 건수가 행 수와 같아야 한다."""
     if not xml.rstrip().endswith("</root>"):
         return False
     total = re.search(r"<dbio_total_count_>(\d+)</dbio_total_count_>", xml)
-    return total is None or int(total.group(1)) == xml.count("<list>")
+    return total is not None and int(total.group(1)) == xml.count("<list>")
 
 
 def parse_list(xml: str) -> list[Announcement]:
@@ -260,7 +260,7 @@ class KofiaClient:
                     source=SOURCE,
                     request_key=request_key,
                     final_outcome=Outcome.RETRYABLE_FAILED,
-                    final_error="응답이 잘림(</root> 또는 건수 불일치)",
+                    final_error="응답이 잘림(</root> 없음, 건수 태그 없음 또는 건수 불일치)",
                 )
             found = parse_list(xml)
             stored = self.store.save(

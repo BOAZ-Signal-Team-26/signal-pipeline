@@ -51,6 +51,8 @@ def test_complete_response_checks_end_tag_and_row_count() -> None:
     assert complete_response(list_xml(row(), row()))
     assert not complete_response(list_xml(row(), row())[:-30])  # 잘린 응답
     assert not complete_response(list_xml(row(), total=2))  # 건수 불일치
+    assert not complete_response("<root></root>")  # 건수 태그 없음
+    assert complete_response(list_xml())  # 건수 0인 정상 빈 목록
 
 
 def test_parse_list_reads_fields_and_unescapes() -> None:

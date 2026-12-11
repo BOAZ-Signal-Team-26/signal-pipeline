@@ -12,6 +12,7 @@ from signal_pipeline.collectors.dart import (
     DartCrawler,
     Kind,
     classify_report,
+    cover_text,
     fund_code,
     fund_name,
 )
@@ -145,6 +146,22 @@ def test_fund_code_from_cover_zip() -> None:
     assert fund_code(b"not a zip") is None
 
 
+def test_corrupt_deflate_data_reads_as_no_cover() -> None:
+    # 시작 바이트는 ZIP이라 저장되지만 압축 데이터가 깨진 표지(PR #133 리뷰)
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("a.xml", "<P>(펀드코드 : EQ848 )</P>" * 50)
+    data = bytearray(buffer.getvalue())
+    start = (
+        30
+        + int.from_bytes(data[26:28], "little")
+        + int.from_bytes(data[28:30], "little")
+    )
+    data[start] |= 0b110  # DEFLATE 블록 종류를 쓰지 않는 값(11)으로 바꿈
+    assert cover_text(bytes(data)) == ""
+    assert fund_code(bytes(data)) is None
+
+
 def test_only_prospectus_is_crawled() -> None:
     # 신고서는 분류해 건수만 세고 요청하지 않음(10월 5일 결정)
     assert TARGET_KINDS == {Kind.PROSPECTUS}
@@ -192,6 +209,29 @@ def test_cover_014_falls_back_to_fund_name(tmp_path: Path) -> None:
     assert crawler.run(DAY, DAY, Watermark(tmp_path, "dart")) is True
     assert crawler.summary.cover_xml_014 == [RCEPT_NO]
     assert crawler.summary.body_matched_by == {"name": 1}
+
+
+def test_retryable_cover_failure_defers_body(tmp_path: Path) -> None:
+    # 표지가 일시 실패면 이름으로 본문을 고르지 않고 다음 실행으로 미룬다(PR #133 리뷰)
+    def dart(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("document.xml"):
+            return httpx.Response(500)
+        return dart_handler(b"")(request)
+
+    detail_requests: list[bytes] = []
+
+    def kofia(request: httpx.Request) -> httpx.Response:
+        if b"DISFtimeDetSO" in request.content:
+            detail_requests.append(request.content)
+        return kofia_handler(kofia_list(ANN_ROW))(request)
+
+    crawler = make_crawler(tmp_path, dart, kofia)
+    mark = Watermark(tmp_path, "dart")
+    assert crawler.run(DAY, DAY, mark) is True
+    assert detail_requests == []
+    assert crawler.summary.body_matched_by == {}
+    assert not (tmp_path / "raw" / "dart" / RCEPT_NO / "body_pdf__v1.pdf").exists()
+    assert mark.load() is None  # 그날은 완료되지 않음
 
 
 def test_not_found_is_permanent_and_does_not_block_day(tmp_path: Path) -> None:

@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import zipfile
+import zlib
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
@@ -110,11 +111,11 @@ def fund_name(report_nm: str) -> str:
 
 
 def cover_text(content: bytes) -> str:
-    """표지 XML zip 안 XML의 태그를 지운 글자. zip이 깨졌으면 빈 문자열."""
+    """표지 XML zip 안 XML의 태그를 지운 글자. zip이나 압축 데이터가 깨졌으면 빈 문자열."""
     try:
         with zipfile.ZipFile(io.BytesIO(content)) as archive:
             raw = archive.read(archive.namelist()[0]).decode("utf-8", "replace")
-    except (zipfile.BadZipFile, IndexError, KeyError):
+    except (zipfile.BadZipFile, zlib.error, EOFError, IndexError, KeyError):
         return ""
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
 
@@ -369,7 +370,13 @@ class DartCrawler:
         # 표지 XML을 먼저 받는다. 본문을 찾을 펀드코드가 여기에 있다
         if "cover_xml" in missing:
             outcomes["cover_xml"] = self.cover_xml(rcept_no)
-        if "body_pdf" in missing and outcomes.get("cover_xml") not in STOP_OUTCOMES:
+        # 표지가 일시 실패면 본문은 다음 실행으로 미룬다. 지금 이름으로 고르면
+        # 다음 실행에서 표지를 받아도 그 본문을 펀드코드로 다시 확인하지 않는다
+        cover = outcomes.get("cover_xml")
+        if "body_pdf" in missing and cover not in (
+            Outcome.RETRYABLE_FAILED,
+            *STOP_OUTCOMES,
+        ):
             outcomes["body_pdf"] = self.body_pdf(item)
             doc.new_pdf = outcomes["body_pdf"] is Outcome.SUCCESS
 
