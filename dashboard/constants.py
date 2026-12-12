@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections import Counter
+from collections.abc import Iterable, Mapping
+
 CONTRACT_VERSION = "dashboard-export-v1"
 
 DISCLAIMER_TEXT = (
@@ -88,6 +91,43 @@ AXIS4_ITEM_MAP: dict[str, dict[str, str]] = {row["item"]: row for row in AXIS4_I
 AXIS4_ITEM_ORDER: list[str] = [row["item"] for row in AXIS4_ITEMS]
 
 STATUS_ORDER: list[str] = ["있음", "없음", "판정 불가", "적용 대상 아님"]
+
+DEDUCTION_STATUSES = frozenset({"없음", "판정 불가"})
+
+
+def axis4_section_rows(judgments: Iterable[Mapping[str, str]]) -> list[dict]:
+    """한 문서의 축 4 항목 판정을 점검표 출처 절(source_section) 단위로 묶는다.
+
+    12월 12일 PM 결정: 완료 조건 「부·절별 점수와 감점 사유」를 파트 B 절별 점수 대신
+    축 4 판정으로 보여 준다(10월 8일 결정으로 절 단위 원지표를 만들지 않음).
+    감점 사유는 「없음」·「판정 불가」 항목. 행 순서는 점검표 항목 순서를 따른다.
+    """
+    by_section: dict[str, list[Mapping[str, str]]] = {}
+    for j in judgments:
+        section = AXIS4_ITEM_MAP[j["item"]]["source_section"]
+        by_section.setdefault(section, []).append(j)
+    rows = []
+    for section in dict.fromkeys(row["source_section"] for row in AXIS4_ITEMS):
+        items = by_section.get(section)
+        if not items:
+            continue
+        counts = Counter(j["status"] for j in items)
+        reasons = [
+            f"{j['item']} {AXIS4_ITEM_MAP[j['item']]['item_name']}({j['status']})"
+            for j in items
+            if j["status"] in DEDUCTION_STATUSES
+        ]
+        rows.append(
+            {
+                "부·절": section,
+                "항목": " · ".join(j["item"] for j in items),
+                **{status: counts.get(status, 0) for status in STATUS_ORDER},
+                "감점 사유": "; ".join(reasons) or "없음",
+            }
+        )
+    return rows
+
+
 STATUS_COLORS: dict[str, str] = {
     "있음": "#1B7F5C",
     "없음": "#D9383A",

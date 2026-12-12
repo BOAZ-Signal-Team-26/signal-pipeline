@@ -27,6 +27,7 @@ from constants import (
     REWRITE_DISCLAIMER_TEXT,
     STATUS_COLORS,
     STATUS_ORDER,
+    axis4_section_rows,
 )
 from data_loader import DashboardBundle, load_bundle, resolve_data_root
 
@@ -449,6 +450,17 @@ def _render_screen_2(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
         )
         st.dataframe(summary_table, width="stretch", hide_index=True)
 
+        st.markdown("#### 부·절별 판정 요약과 감점 사유")
+        st.caption(
+            "점검표 v0의 출처 절 기준으로 항목을 묶었습니다. "
+            "감점 사유는 「없음」·「판정 불가」 항목입니다."
+        )
+        st.dataframe(
+            pd.DataFrame(axis4_section_rows(sub.to_dict("records"))),
+            width="stretch",
+            hide_index=True,
+        )
+
         st.markdown("#### 항목별 근거 인용 및 판정 사유")
         for _, row in sub.iterrows():
             status = row["status"]
@@ -460,7 +472,7 @@ def _render_screen_2(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
                 )
 
     st.divider()
-    st.subheader("구역 B · 파트 B — 부·절별 읽기 난이도 점수 및 감점 사유")
+    st.subheader("구역 B · 파트 B — 문서 단위 읽기 난이도 점수")
     if bundle.official.get("has_part_b"):
         st.warning(PART_B_PROVISIONAL_TEXT)
         pb1, pb2, pb3, pb4 = st.columns(4)
@@ -492,41 +504,10 @@ def _render_screen_2(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
             if pd.notna(doc["axis2_raw"])
             else "-",
         )
-    if bundle.section_scores is not None and pd.notna(rcept_no):
-        sec = bundle.section_scores[
-            bundle.section_scores["rcept_no"] == rcept_no
-        ].copy()
-        if not sec.empty:
-            fig = px.bar(
-                sec,
-                x="section_title",
-                y="section_percentile",
-                hover_data=["axis1_score", "axis2_score", "deduction_reason"],
-                labels={"section_title": "부·절", "section_percentile": "층 내 백분위"},
-            )
-            st.plotly_chart(fig, width="stretch")
-            st.dataframe(
-                sec[
-                    [
-                        "part_no",
-                        "section_no",
-                        "section_title",
-                        "axis1_score",
-                        "axis2_score",
-                        "section_percentile",
-                        "deduction_reason",
-                    ]
-                ],
-                width="stretch",
-                hide_index=True,
-            )
-        else:
-            st.info("이 문서의 절별 파트 B 점수 행이 아직 없습니다.")
-    else:
-        st.info(
-            "축 1(언어 복잡도)·축 2(용어 부담) 절별 점수 파일(`section_scores.parquet`) 합류 대기 중입니다. "
-            "합류 시 이 구역에 부·절별 백분위 차트와 감점 사유 표가 자동으로 표시됩니다."
-        )
+    st.caption(
+        "파트 B는 문서 단위로만 계산합니다(절 단위 원지표는 만들지 않음, 10월 8일 결정). "
+        "부·절별 판정과 감점 사유는 구역 A의 「부·절별 판정 요약과 감점 사유」에 있습니다."
+    )
 
 
 def _render_screen_3(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
