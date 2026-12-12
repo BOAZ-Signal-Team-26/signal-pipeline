@@ -27,6 +27,7 @@ from constants import (
     AXIS4_ITEM_ORDER,
     FORBIDDEN_EXPORT_COLUMNS,
     assert_public_columns,
+    axis4_section_rows,
 )
 
 
@@ -58,6 +59,22 @@ def test_axis4_item_order_has_10_items() -> None:
         "4.3",
         "11.2",
     }
+
+
+def test_axis4_section_rows_groups_by_source_section() -> None:
+    judgments = _ten_item_judgments("20260929000001", unmet_items={"3.3"})
+    judgments[AXIS4_ITEM_ORDER.index("4.1")]["status"] = "판정 불가"
+    rows = axis4_section_rows(judgments)
+
+    by_section = {r["부·절"]: r for r in rows}
+    assert sum(r["있음"] + r["없음"] + r["판정 불가"] for r in rows) == 10
+    sec10 = by_section["제2부 10절"]
+    assert sec10["항목"] == "3.1 · 3.2 · 3.3"
+    assert (sec10["있음"], sec10["없음"]) == (2, 1)
+    assert sec10["감점 사유"] == "3.3 위험등급 의미와 유의사항(없음)"
+    assert "4.1 수수료와 보수(판정 불가)" in by_section["제2부 13절"]["감점 사유"]
+    assert by_section["표지"]["감점 사유"] == "없음"
+    assert rows[0]["부·절"] == "제2부 7·8·9절"  # 점검표 항목 순서를 따름
 
 
 def test_assert_public_columns_rejects_forbidden() -> None:
@@ -394,6 +411,8 @@ def test_app_renders_part_b_provisional_notice(
     at.sidebar.radio[0].set_value(screen2_opt).run()
     assert not at.exception
     assert any(PART_B_PROVISIONAL_TEXT in w.value for w in at.warning)
+    assert any("부·절별 판정 요약" in h.value for h in at.markdown)
+    assert not any("합류 대기" in i.value for i in at.info)
 
 
 def test_sanction_summary_audit_precision(tmp_path: Path) -> None:
