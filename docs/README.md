@@ -17,6 +17,7 @@
 | 9 | [파이프라인 아키텍처](architecture.md) | 완성 문서 3종 ① 다이어그램. 처리 흐름이 저장 계층 위에서 어떻게 실행되는지: DAG 2개, 단계별 입출력, 실행 환경, 인프라 결정 의견, 12월 8일 구축 상태 |
 | 10 | [대시보드 연결·내보내기 계약·3화면 와이어프레임](dashboard-design.md) | 대시보드 연결 확정, `exports/` Parquet·JSON 계약, 3화면 와이어프레임, 로컬에서 S3 전환 절차 |
 | 11 | [파이프라인 품질 리포트](pipeline-quality-report.md) | 완성 문서 3종 ③. 단계별 실측 품질 지표, 스키마-DDL 불일치 0건, 축 4 감사 정밀도, AWS 이전 결과, 알려진 한계 |
+| 12 | [완료 판정 재검증 체크리스트](acceptance-checklist.md) | 12월 23일 완료 판정용. 산출물 4종 완료 조건별 확인 방법·사전 점검 결과·인수 서명 4인 |
 | 참조 | [스키마 명세](schema-catalog.md), [DBML](schema.dbml) | 칼럼 단위 확인 |
 | 근거 | [records/](records/), [파트 B v0 민감도 리포트](part-b-sensitivity-report.md) | 결정의 실측 근거·검토 이력·파트 B v0 가중치 민감도 결과 |
 

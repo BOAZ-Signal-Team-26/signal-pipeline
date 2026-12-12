@@ -645,7 +645,7 @@ ERD v2.2를 PostgreSQL 16에 적용하면서 정한 자료형·제약·배치 6�
 
 DBML과 물리 형태의 차이:
 
-- 길이를 지정하지 않은 `varchar`는 `text`, 길이가 있는 `varchar(n)`은 그대로. `decimal`은 precision·scale 없는 `numeric`(정밀도는 「미결」). 그 외 `int`는 `integer`
+- 길이를 지정하지 않은 `varchar`는 `text`, 길이가 있는 `varchar(n)`은 그대로. `decimal`은 precision·scale 없는 `numeric`. 정밀도는 지정하지 않는다(12월 12일 PM 결정). 근거: 6개 칼럼(match_score, raw_score, numerator, denominator, normalized_score, top1_similarity)이 모두 점수·비율이라 고정 자릿수가 필요한 금액 칼럼이 없고, `numeric`은 값을 반올림하지 않음. 로컬 PostgreSQL 16과 RDS에 같은 DDL로 적용됨(12월 8일). 그 외 `int`는 `integer`
 - NOT NULL은 DBML의 `[not null]`과 PK 칼럼만 옮김(127개 칼럼, DBML과 같은 수). 나머지는 NULL 허용
 - 외래 키는 DBML 관계 42개 중 41개. `document.distributor_id` 1개는 「물리 결정」 6에 따라 만들지 않음
 - `attempt_outcome_enum`에 `STARTED` 추가. 「적재 순서」 1(시작 행 기록 → 결과 갱신)을 `outcome` NOT NULL을 유지한 채 지키기 위한 값
@@ -977,7 +977,6 @@ erDiagram
 | SCD2 구현 시 버전 PK와 논리 product_id 분리 방식. 현재 PK로 여러 버전 적재 불가 | 대현 / 2단계 데이터 파이프라인 Flow 설계 | 2026-09-30 |
 | 금투협 문서의 정정 계보 규칙(「투자설명서 변경」 공고 591건을 이전 공고와 잇는 방법). 결정 전까지 칸만 두고 로직 없음 | 대현·주영 | 금투협 수집 착수 전 (Week 5, [확인 필요: 일자]) |
 | ELS 식별 키(후보: 회차 번호 / KR6… 표준코드 / 일괄신고추가서류 단위)와 발행사 모델. ELS는 Phase 1 범위 밖(9차 미팅) | 팀 | Phase 2 착수 전 [확인 필요: 일자] |
-| 운영 DB 제품·버전, decimal 정밀도(PK 발급·CHECK·timestamp는 「물리 결정」으로 확정) | 팀 / 2단계 | 2026-10-07 (저장 계층 결정) |
 | 매칭 성공(run 무관)과 매칭 실패(run별)의 run 비대칭 해소 여부 | 팀 | 2026-09-30 |
 | 제재 문서 키: emOpenNo 8/8 공백이 구조적 결측인지, 후보 4필드의 전수 안정성, emOpenNo 두 소스 유일 여부 | 대현 / 다음 조회 가능일 실호출 | 제재 수집 착수 전 (Week 5, [확인 필요: 일자]) |
 | finlife 소스 자체의 존치(칼럼은 v2.2에서 제거). 09-16 안건 결과 기록 없음 | 팀 / 09-16 회의록 확인 | 2026-09-30 |

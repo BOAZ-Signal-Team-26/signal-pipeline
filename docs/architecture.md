@@ -27,7 +27,7 @@
 | 최소 DAG `signal_collect_dart`(DART 수집만, 매일 06시) | 저장소에 추가(12월 11일), EC2 등록·일시 중지 해제(12월 12일 확인). 12월 12일 06시 스케줄 실행 1회 성공. 2회 연속 확인은 이슈 #130에서 진행. 설계의 운영 DAG가 아니고, 수집분은 EC2 로컬 디스크에만 저장(S3·RDS에 쓰지 않음) | `dags/signal_collect_dart.py` |
 | 배포(GitHub Actions → CodeDeploy) | **없음**. EC2가 signal-pipeline을 직접 받는 방식 | |
 | 예산 동작 | EC2·RDS 중지 동작 2개(실제 비용 100%) | signal-infra PR #52 |
-| 대시보드(Streamlit Community Cloud + S3 `exports/`) | S3 `exports/` 게시 완료, 대시보드 전용 IAM 사용자 생성. 접근 키를 Streamlit 비밀값에 넣으면 공개 | signal-infra PR #53, signal-pipeline PR #126 |
+| 대시보드(Streamlit Community Cloud + S3 `exports/`) | S3 `exports/` 게시 완료(12월 12일 축 4 v2·쉬운 문장 3건 게시본), 대시보드 전용 IAM 사용자 생성. 접근 키를 Streamlit 비밀값에 넣으면 공개 | signal-infra PR #53, signal-pipeline PR #126·#135·#137 |
 
 - 6절 「지금 코드와 설계의 차이」 중 `run_id` 발급 주체, 적재 upsert 전환, EXTRACT 실행의 `inputs.json`은 DAG 작성 때 맞추기로 한 항목이라 아직 그대로다
 - DART 공개 뷰어(`dart.fss.or.kr`)는 AWS에서 연결되지 않는다(12월 11일 EC2·CloudShell 확인). DART 수집기는 본문 PDF를 금투협 공시 첨부에서 받도록 바뀌었다([이슈 #132](https://github.com/BOAZ-Signal-Team-26/signal-pipeline/issues/132), [데이터 소스 수집 명세](data-sources.md) 「DART」). EC2에서 금투협 공시 목록·다운로드 서버 연결은 12월 11일 확인
@@ -46,7 +46,7 @@
 - 그림 원본은 [architecture-v2.drawio](images/architecture-v2.drawio). draw.io로 열어 고친 뒤 PNG를 다시 내보냄. 원본을 넣은 SVG는 1MB를 넘어 PNG로 둠
 - 10월 22일 초안(데이터 엔지니어링·인프라(주영)): [architecture.drawio.svg](images/architecture.drawio.svg). 아래 두 항목은 초안 기준 설명
 - 그림에서 저장 계층 설계와 다른 곳은 없음. 추가한 것은 EC2 안의 작업 상자 4개와 로컬 디스크, 화살표의 표 이름
-- 금투협·금감원은 그리지 않음: 금감원 정기 수집은 보류(11차 미팅 안건 2), 금투협 Phase 1 포함은 결정 대기 D
+- 금투협·금감원은 그리지 않음: 금감원 정기 수집은 보류(11차 미팅 안건 2), 금투협 Phase 1 포함은 결정 대기 D. 단 12월 11일부터 DART 수집기가 본문 PDF를 금투협 공시 첨부에서 받는다(위 「구축 상태」, PR #133). 그림에는 반영하지 않음
 
 ## 2. 실행 단위와 DAG 구성
 
