@@ -19,6 +19,7 @@ from build_exports import (
     infer_baseline_date,
     load_audit_precision,
     load_residual_rows,
+    load_rewrite_rows,
     sanitize_residual_summary,
     sha256_file,
     verify_residual_matches_judgments,
@@ -397,15 +398,24 @@ def test_app_renders_part_b_provisional_notice(
         residual_json=residual_json,
         judgments_csv=judgments_csv,
         part_b_csv=part_b_csv,
+        rewrite_jsonl=_write_rewrite_jsonl(tmp_path),
         score_run_id="score-test-pb",
         out_root=out_root,
     )
+    official = json.loads((out_root / "official.json").read_text(encoding="utf-8"))
+    assert official["has_rewrites"] is True
 
     monkeypatch.setenv("DASHBOARD_DATA_ROOT", str(out_root))
     app_path = str(DASHBOARD_DIR / "app.py")
     at = st_testing.AppTest.from_file(app_path, default_timeout=30).run()
     assert not at.exception
     assert any(PART_B_PROVISIONAL_TEXT in w.value for w in at.warning)
+
+    screen3_opt = at.sidebar.radio[0].options[2]
+    at.sidebar.radio[0].set_value(screen3_opt).run()
+    assert not at.exception
+    assert any("쉬운 위험 설명" in m.value for m in at.markdown)
+    assert not any("통과 못한 변환" in m.value for m in at.markdown)
 
     screen2_opt = at.sidebar.radio[0].options[1]
     at.sidebar.radio[0].set_value(screen2_opt).run()
@@ -456,3 +466,49 @@ def test_sanction_summary_audit_precision(tmp_path: Path) -> None:
     bad.write_text(json.dumps({"status": "PROVISIONAL"}), encoding="utf-8")
     with pytest.raises(ValueError, match="없는 키"):
         load_audit_precision(bad)
+
+
+def _rewrite_record(rcept_no: str, text: str, *, allowed: bool) -> dict:
+    return {
+        "rcept_no": rcept_no,
+        "part_no": 2,
+        "section_no": 10,
+        "section_title": "투자위험",
+        "section_kind": "section_10",
+        "original_excerpt": "원문 발췌",
+        "simplified_text": text,
+        "meaning_preserved": allowed,
+        "display_allowed": allowed,
+    }
+
+
+def _write_rewrite_jsonl(tmp_path: Path, extra: list[dict] | None = None) -> Path:
+    rows = [
+        _rewrite_record("20260929000001", "쉬운 위험 설명", allowed=True),
+        _rewrite_record("20260929000001", "통과 못한 변환", allowed=False),
+        *(extra or []),
+    ]
+    path = tmp_path / "rewrite.jsonl"
+    path.write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def test_load_rewrite_rows_keeps_only_display_allowed(tmp_path: Path) -> None:
+    rows = load_rewrite_rows(_write_rewrite_jsonl(tmp_path), {"20260929000001"})
+    assert [r["simplified_text"] for r in rows] == ["쉬운 위험 설명"]
+    assert set(rows[0]) == {
+        "rcept_no",
+        "part_no",
+        "section_no",
+        "section_title",
+        "original_excerpt",
+        "simplified_text",
+        "meaning_preserved",
+    }
+
+    stray = _rewrite_record("20990101000001", "대표 문서 아님", allowed=True)
+    with pytest.raises(ValueError, match="대표 문서"):
+        load_rewrite_rows(_write_rewrite_jsonl(tmp_path, [stray]), {"20260929000001"})
