@@ -23,8 +23,8 @@
 | S3 데이터 버킷(`raw/`·`derived/`·`runs/`·`exports/`) | 구축, 로컬 원본 이전 완료 | signal-infra `scripts/aws/20-upload-raw-root.py` |
 | RDS `signal-db`(PostgreSQL 16.15) | 구축, Flyway V1 적용, 로컬 DB 데이터 이전 완료(행 수·md5 일치) | signal-infra `scripts/aws/README.md` 「로컬 결과를 옮기는 순서」 |
 | EC2 Airflow 2.11.2(웹 서버·스케줄러) | 동작 중 | signal-infra `scripts/aws/10-ec2-setup.sh` |
-| 운영 DAG `signal_extract`·`signal_score`(3절) | **없음**. EC2에 등록된 DAG 0개 | 수집·추출·적재·채점은 로컬에서 모듈 단위로 실행 |
-| 최소 DAG `signal_collect_dart`(DART 수집만, 매일 06시) | 저장소에 추가(12월 11일). EC2 반영과 스케줄 실행 2회 확인은 이슈 #130에서 진행. 설계의 운영 DAG가 아니고, 수집분은 EC2 로컬 디스크에만 저장(S3·RDS에 쓰지 않음) | `dags/signal_collect_dart.py` |
+| 운영 DAG `signal_extract`·`signal_score`(3절) | **없음** | 수집·추출·적재·채점은 로컬에서 모듈 단위로 실행 |
+| 최소 DAG `signal_collect_dart`(DART 수집만, 매일 06시) | 저장소에 추가(12월 11일), EC2 등록·일시 중지 해제(12월 12일 확인). 12월 12일 06시 스케줄 실행 1회 성공. 2회 연속 확인은 이슈 #130에서 진행. 설계의 운영 DAG가 아니고, 수집분은 EC2 로컬 디스크에만 저장(S3·RDS에 쓰지 않음) | `dags/signal_collect_dart.py` |
 | 배포(GitHub Actions → CodeDeploy) | **없음**. EC2가 signal-pipeline을 직접 받는 방식 | |
 | 예산 동작 | EC2·RDS 중지 동작 2개(실제 비용 100%) | signal-infra PR #52 |
 | 대시보드(Streamlit Community Cloud + S3 `exports/`) | S3 `exports/` 게시 완료, 대시보드 전용 IAM 사용자 생성. 접근 키를 Streamlit 비밀값에 넣으면 공개 | signal-infra PR #53, signal-pipeline PR #126 |
