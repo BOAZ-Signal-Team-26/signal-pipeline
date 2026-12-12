@@ -1,5 +1,14 @@
 # 작업 기록
 
+## 2026-12-12 — 대시보드 사용자 ListBucket 서술을 signal-infra PR #53에 맞춤(이슈 #138)
+
+- 바꾼 것
+  - `docs/dashboard-design.md` 「AWS 구축 후(S3 전환)」, `dashboard/README.md` 배포 절차 2번: 대시보드 전용 IAM 사용자 권한을 `exports/*`의 `s3:GetObject`만으로 고침. signal-infra PR #53과 실제 계정 정책(12월 12일 확인)이 `s3:ListBucket`을 주지 않음
+  - 영향을 적음: `official.json`에 적힌 선택 파일이 S3에 없으면 `NoSuchKey(404)`가 아니라 `AccessDenied(403)`로 오류가 남. 경로가 비어 있는 선택 파일은 읽지 않으므로 영향 없음
+- 바꾸지 않은 것
+  - `dashboard/data_loader.py`: `NoSuchKey`만 없는 파일로 보고 나머지 오류는 그대로 올리는 동작을 유지. 권한 오류를 숨기지 않기 위함
+- 검증: `git diff --check` 통과. 코드 변경 없음
+
 ## 2026-12-12 — 재검증 체크리스트 초안, 품질 리포트·아키텍처·스키마 문서 정리
 
 - 바꾼 것

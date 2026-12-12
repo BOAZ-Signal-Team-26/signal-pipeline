@@ -33,7 +33,7 @@ uv run --with-requirements dashboard/requirements.txt \
 ## 4. Streamlit Community Cloud 배포 (S3 전환)
 
 1. Streamlit Community Cloud 앱 설정에서 저장소 `BOAZ-Signal-Team-26/signal-pipeline`, 진입 파일 `dashboard/app.py`를 지정한다.
-2. 앱 비밀값(Secrets)에 아래 키를 등록한다(대시보드 전용 IAM 사용자: `exports/*`에 `s3:GetObject`, 조건 `s3:prefix: exports/*`로 제한한 `s3:ListBucket` 부여 — 누락 선택 객체가 `403` 대신 `NoSuchKey(404)`로 처리되도록 함).
+2. 앱 비밀값(Secrets)에 아래 키를 등록한다. 키는 대시보드 전용 IAM 사용자 `signal-dashboard-reader`의 것이다. 이 사용자는 `exports/*`의 `s3:GetObject`만 가지고 목록 조회(`s3:ListBucket`)는 없다. 그래서 `official.json`에 적힌 파일이 S3에 없으면 `AccessDenied(403)` 오류가 난다. 키 발급·확인·교체 절차는 signal-infra `scripts/aws/README.md` 「대시보드 접근 키」.
 
 ```toml
 DASHBOARD_DATA_ROOT = "s3://<버킷명>/exports"

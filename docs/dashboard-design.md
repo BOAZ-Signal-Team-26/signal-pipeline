@@ -281,7 +281,8 @@ flowchart LR
 2. **AWS 구축 후(S3 전환)**:
    - SCORE DAG의 게시 작업(작업 4, [파이프라인 아키텍처 초안](architecture.md) 3-2절)이 같은 구조의 파일을 `s3://<버킷>/exports/runs/{score_run_id}/`에 쓰고, 공식 지정 단계(작업 6)에서 `exports/official.json`을 갱신한다.
    - Streamlit Community Cloud 비밀값(`st.secrets`)에 `DASHBOARD_DATA_ROOT = "s3://<버킷>/exports"`와 대시보드 전용 IAM 사용자 키만 설정한다.
-   - 대시보드 전용 IAM 사용자 정책은 `s3:GetObject`(대상 `exports/*`)와 `s3:ListBucket`(조건 `s3:prefix: exports/*` 제한, signal-infra `docs/storage-design.md` 3.8절)을 함께 부여한다. `ListBucket` 조건부 권한이 있어야 누락된 선택 객체가 `403 AccessDenied`가 아니라 `NoSuchKey(404)`로 돌아와 정상 폴백되며, 실제 권한 오류(`403`)는 숨기지 않고 바로 드러낸다.
+   - 대시보드 전용 IAM 사용자 `signal-dashboard-reader`의 정책은 `exports/*`의 `s3:GetObject` 하나다. 목록 조회(`s3:ListBucket`)는 주지 않는다(signal-infra `docs/storage-design.md` 3.8절, `scripts/aws/08-dashboard-reader.sh`). 대시보드는 `exports/official.json`과 거기 적힌 파일만 읽기 때문이다.
+   - 그래서 S3에 없는 객체는 `NoSuchKey(404)`가 아니라 `AccessDenied(403)`로 돌아온다. `official.json`에 경로가 비어 있는 선택 파일은 읽지 않으므로 영향이 없다. `official.json`에 적힌 선택 파일이 S3에 없으면 폴백하지 않고 오류로 드러난다. 게시본이 `official.json`과 맞지 않는다는 뜻이므로 게시본을 다시 만든다.
    - `dashboard/data_loader.py`가 `s3://` 접두어를 감지해 `boto3`로 같은 파일 트리를 읽으므로 **화면 코드는 바꾸지 않는다.**
 
 ---
