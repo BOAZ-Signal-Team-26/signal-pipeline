@@ -620,23 +620,19 @@ def _render_screen_3(bundle: DashboardBundle, filtered: pd.DataFrame) -> None:
                 for _, rw in valid_rw.head(20).iterrows():
                     st.markdown(f"#### `{rw['rcept_no']}` · {rw['section_title']}")
                     left, right = st.columns(2)
+                    # 절 백분위·LLM 정답률 변화는 범위에서 뺌(12월 2일·12월 10일 PM 결정)
                     with left:
-                        st.caption(
-                            f"원문 · 백분위 {rw['section_percentile']:.1f} · LLM 정답률 {_format_pct(rw['llm_acc_before'])}"
-                        )
+                        st.caption("원문")
                         st.write(rw["original_excerpt"])
                     with right:
-                        st.caption(
-                            f"쉬운 문장 변환 · 재계산 백분위 {rw['simplified_percentile']:.1f} · "
-                            f"LLM 정답률 {_format_pct(rw['llm_acc_after'])}"
-                        )
-                        st.write(rw["simplified_text"])
+                        st.caption("쉬운 문장 변환(의미 보존 검사 통과)")
+                        st.markdown(rw["simplified_text"])
                     st.divider()
         else:
             st.info(
                 "제2부 10절(투자위험)·13절(수수료와 보수) 쉬운 문장 변환 결과(`section_scores.parquet`) "
                 "생성 대기 중입니다. 의미 보존 검사(수수료율·위험등급·원금손실 고지·핵심어)를 통과한 "
-                "변환문만 원문·재계산 백분위·LLM 정답률 변화와 함께 이 탭에 나란히 표시됩니다."
+                "변환문만 원문과 함께 이 탭에 나란히 표시됩니다."
             )
 
     with tab3:

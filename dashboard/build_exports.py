@@ -349,6 +349,43 @@ def load_audit_precision(audit_json: Path) -> dict[str, Any]:
     return audit
 
 
+REWRITE_COLUMNS = (
+    "rcept_no",
+    "part_no",
+    "section_no",
+    "section_title",
+    "original_excerpt",
+    "simplified_text",
+    "meaning_preserved",
+)
+
+
+def load_rewrite_rows(
+    rewrite_jsonl: Path, allowed_rcepts: set[str]
+) -> list[dict[str, Any]]:
+    """쉬운 문장 변환 결과(scoring/rewrite.py 출력)에서 표시 허용 행만 읽는다.
+
+    의미 보존 검사를 통과하지 못한 행(display_allowed 거짓)은 게시본에 넣지 않는다.
+    대표 문서가 아닌 접수번호는 화면에서 찾을 수 없으므로 오류로 멈춘다.
+    """
+    rows: list[dict[str, Any]] = []
+    for line_no, line in enumerate(
+        rewrite_jsonl.read_text(encoding="utf-8").splitlines(), 1
+    ):
+        if not line.strip():
+            continue
+        raw = json.loads(line)
+        if raw.get("rcept_no") not in allowed_rcepts:
+            raise ValueError(
+                f"{rewrite_jsonl}:{line_no} 접수번호 {raw.get('rcept_no')}는 대표 문서가 아님"
+            )
+        if raw.get("display_allowed") is True and raw.get("simplified_text"):
+            rows.append({col: raw.get(col) for col in REWRITE_COLUMNS})
+    if rows:
+        assert_public_columns(rows[0].keys(), "section_scores")
+    return rows
+
+
 def _write_parquet(rows: list[dict[str, Any]], dest: Path, schema: Any) -> None:
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -378,6 +415,7 @@ def build_exports(
     allow_sha_mismatch: bool = False,
     require_all_10: bool = True,
     audit_json: Path | None = None,
+    rewrite_jsonl: Path | None = None,
 ) -> Path:
     """대시보드 계약 파일 묶음(official.json + runs/{score_run_id}/)을 원자적으로 생성한다."""
     import pyarrow as pa
@@ -406,6 +444,12 @@ def build_exports(
     cleaned_summary = sanitize_residual_summary(raw_summary)
     if part_b_csv is not None:
         doc_rows = apply_part_b(doc_rows, part_b_csv)
+
+    rewrite_rows = (
+        load_rewrite_rows(rewrite_jsonl, allowed_rcepts)
+        if rewrite_jsonl is not None
+        else []
+    )
 
     sanction_rows: list[dict[str, Any]] | None = None
     sanction_summary: dict[str, Any] | None = None
@@ -451,6 +495,17 @@ def build_exports(
             ("status", pa.string()),
             ("evidence_sections", pa.string()),
             ("quote_or_reason", pa.string()),
+        ]
+    )
+    rewrite_schema = pa.schema(
+        [
+            ("rcept_no", pa.string()),
+            ("part_no", pa.int16()),
+            ("section_no", pa.int16()),
+            ("section_title", pa.string()),
+            ("original_excerpt", pa.string()),
+            ("simplified_text", pa.string()),
+            ("meaning_preserved", pa.bool_()),
         ]
     )
     sanction_schema = pa.schema(
@@ -513,6 +568,12 @@ def build_exports(
             files_map["sanction_validation"] = "sanction_validation.parquet"
             files_map["sanction_summary"] = "sanction_summary.json"
 
+        if rewrite_rows:
+            _write_parquet(
+                rewrite_rows, stage_dir / "section_scores.parquet", rewrite_schema
+            )
+            files_map["section_scores"] = "section_scores.parquet"
+
         try:
             stage_dir.rename(final_dir)
         except OSError:
@@ -536,7 +597,7 @@ def build_exports(
             "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
             "residual_default_model": "model_b",
             "has_part_b": part_b_csv is not None,
-            "has_rewrites": False,
+            "has_rewrites": bool(rewrite_rows),
             "has_sanction_audit": bool(
                 sanction_summary
                 and sanction_summary["audit_precision_status"] != "PENDING"
@@ -565,6 +626,7 @@ def main() -> None:
     parser.add_argument("--sanction-csv", type=Path, default=None)
     parser.add_argument("--part-b-csv", type=Path, default=None)
     parser.add_argument("--audit-precision-json", type=Path, default=None)
+    parser.add_argument("--rewrite-jsonl", type=Path, default=None)
     parser.add_argument("--score-run-id", type=str, default=None)
     parser.add_argument("--out-root", type=Path, required=True)
     parser.add_argument("--allow-sha-mismatch", action="store_true")
@@ -580,6 +642,7 @@ def main() -> None:
         part_b_csv=args.part_b_csv,
         allow_sha_mismatch=args.allow_sha_mismatch,
         audit_json=args.audit_precision_json,
+        rewrite_jsonl=args.rewrite_jsonl,
     )
     print(f"내보내기 생성 완료: {official_path}")
 
