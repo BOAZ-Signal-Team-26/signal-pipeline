@@ -2,14 +2,14 @@
 
 - 입력: 본문 PDF 1건. 임시 폴더에 복사해 parsing.extract.process_file로 절을 나누고, 축 4 판정 입력(DocInput)을 만든다.
   판정에 쓰는 절 텍스트는 axis4_inputs.TEXT_COND와 같은 규칙으로 고른다(scoring_view)
-- 판정: axis4_rules.judge_document와 공식 실행 키워드 자산(sha256 고정). LLM 항목(나2·4.1·4.2)은 이번 판에서 부르지 않아
-  판정 불가(LLM_NOT_RUN)로 남는다
+- 판정: axis4_rules.judge_document와 공식 실행 키워드 자산(sha256 고정). LLM 항목(나2·4.1·4.2)은 --with-llm일 때만
+  4필드를 불러 판정하고(axis4_llm), 아니면 판정 불가(LLM_NOT_RUN)로 남는다
 - 분포 안의 위치(백분위·잔차)는 10항목이 모두 판정됐을 때만 낸다(12월 20일 PM 결정). 키워드만 돌린 실행은 위치를 내지 않음
 - ETF·위험등급·운용사는 인자로 받거나 PDF에서 추정하고, 출처를 함께 적는다. KRX 확인은 없음
 - 쓰기: 임시 폴더와 --out 파일(새 파일만)뿐. DB 접속, S3·signal-data 쓰기 없음. 파트 B는 미지원
 
 사용: uv run python -m signal_pipeline.scoring.axis4_new 본문.pdf [--report-name 보고서명] [--etf auto|yes|no]
-        [--risk-grade 1-6] [--corp-code 운용사코드] [--out 결과.json]
+        [--risk-grade 1-6] [--corp-code 운용사코드] [--out 결과.json] [--with-llm --budget-usd 0.1]
 """
 
 from __future__ import annotations
@@ -27,9 +27,10 @@ from pathlib import Path
 from signal_pipeline.common.storage import write_new
 from signal_pipeline.extraction.inputs import is_etf
 from signal_pipeline.loading.local_load import _section_rows
+from signal_pipeline.parsing import fee_table
 from signal_pipeline.parsing.extract import parser_version, process_file
 from signal_pipeline.parsing.risk_grade import pdf_grade, pdf_head_text
-from signal_pipeline.scoring import axis4_reference, axis4_store
+from signal_pipeline.scoring import axis4_llm, axis4_reference, axis4_store
 from signal_pipeline.scoring.axis4_export import VALUE_TEXT, _quote, section_label
 from signal_pipeline.scoring.axis4_rules import (
     MET,
@@ -54,6 +55,7 @@ SCORING_TEXT = {
 COVER_HEAD = 300  # ETF 추정에 보는 표지 앞부분 글자 수
 JUDGED = {MET, UNMET, NOT_APPLICABLE}
 NO_SECTION = "출처 절 없음"
+LOCAL_PDF = "raw/dart/LOCAL/body_pdf__v1.pdf"  # 임시 폴더 안 복사 위치(일괄 처리와 같은 경로 형식)
 
 
 def scoring_text_visible(row: Mapping) -> bool:
@@ -96,7 +98,7 @@ def scoring_view(
 
 def parse_pdf(pdf: Path, work: Path) -> tuple[dict, list[dict]]:
     """(추출 기록, 절 행). 추출에 실패하면 절 행은 빈 목록. 절 ID는 이 문서 안에서만 쓰는 section_seq."""
-    copy = work / "raw" / "dart" / "LOCAL" / "body_pdf__v1.pdf"
+    copy = work / LOCAL_PDF
     copy.parent.mkdir(parents=True)
     shutil.copyfile(pdf, copy)
     record = process_file(work, copy, "local", parser_version()).record
@@ -244,19 +246,48 @@ def score(
     }
 
 
-def score_pdf(pdf: Path, args: argparse.Namespace) -> dict:
+def _run_llm(
+    rows: list[dict],
+    work: Path,
+    pdf_sha: str,
+    etf: bool,
+    args: argparse.Namespace,
+    client,
+) -> tuple[dict, dict]:
+    """임시 폴더 안에서 수수료 표 정리본을 만들고 LLM 4필드를 부른다. 반환: (필드별 선택 행, llm 보고)."""
+    if parser_version() != fee_table.SECTION_PARSER_VERSION:
+        raise ValueError(
+            f"파서 버전 {parser_version()}이 수수료 표 기준 {fee_table.SECTION_PARSER_VERSION}과 다름"
+        )
+    ctx = axis4_llm.make_context(work, args.budget_usd, client)
+    fee = axis4_llm.fee_table_for(rows, work, LOCAL_PDF, pdf_sha, args.report_name)
+    fis = axis4_llm.field_inputs(
+        rows, etf=etf, fee=fee, raw_sha=pdf_sha, parser=parser_version()
+    )
+    llm, summary = axis4_llm.run_llm(ctx, fis)
+    return llm, axis4_llm.report(ctx, summary) | {"fee_table": fee is not None}
+
+
+def score_pdf(pdf: Path, args: argparse.Namespace, client=None) -> dict:
+    """PDF 1건 채점. args.with_llm이면 LLM 4필드를 부른다(client는 시험용 주입)."""
     ref = axis4_reference.load()
+    pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    llm, llm_report = {}, {"enabled": False}
     with tempfile.TemporaryDirectory(prefix="axis4-new-") as tmp:
         record, rows = parse_pdf(pdf, Path(tmp))
-    etf = estimate_etf(args.etf, args.report_name, rows)
+        etf = estimate_etf(args.etf, args.report_name, rows)
+        if getattr(args, "with_llm", False) and rows:
+            llm, llm_report = _run_llm(
+                rows, Path(tmp), pdf_sha, etf["value"], args, client
+            )
     grade = estimate_grade(args.risk_grade, pdf)
     result = score(
         rows,
         etf=etf,
         grade=grade,
         corp_code=args.corp_code,
-        llm={},
-        llm_ran=False,
+        llm=llm,
+        llm_ran=llm_report["enabled"] and not llm_report.get("stop_reason"),
         ref=ref,
     )
     return {
@@ -266,7 +297,7 @@ def score_pdf(pdf: Path, args: argparse.Namespace) -> dict:
         "official": False,
         "input": {
             "pdf_name": pdf.name,
-            "pdf_sha256": hashlib.sha256(pdf.read_bytes()).hexdigest(),
+            "pdf_sha256": pdf_sha,
             "report_name": args.report_name,
             "parser_version": parser_version(),
             "keyword_asset_sha256": OFFICIAL_KEYWORD_SHA,
@@ -288,7 +319,7 @@ def score_pdf(pdf: Path, args: argparse.Namespace) -> dict:
             },
             "krx_confirmed": None,
         },
-        "llm": {"enabled": False},
+        "llm": llm_report,
     } | result
 
 
@@ -304,6 +335,16 @@ def main() -> int:
     ap.add_argument("--risk-grade", type=int, choices=range(1, 7))
     ap.add_argument("--corp-code")
     ap.add_argument("--out", type=Path, help="결과 JSON(새 파일만). 없으면 표준 출력")
+    ap.add_argument(
+        "--with-llm",
+        action="store_true",
+        help="LLM 3항목(나2·4.1·4.2)용 4필드 호출(비용 발생)",
+    )
+    ap.add_argument(
+        "--budget-usd",
+        type=float,
+        help="--with-llm 비용 상한(USD). 넘을 호출은 보내지 않음",
+    )
     args = ap.parse_args()
     if not args.pdf.is_file():
         print(f"PDF가 없음: {args.pdf}", file=sys.stderr)
@@ -312,8 +353,10 @@ def main() -> int:
         print("--out은 signal-data(RAW_ROOT) 밖이어야 함", file=sys.stderr)
         return 2
     try:
+        if args.with_llm:
+            axis4_llm.check_budget(args.budget_usd)
         result = score_pdf(args.pdf, args)
-    except ValueError as error:
+    except (ValueError, RuntimeError) as error:
         print(f"오류: {error}", file=sys.stderr)
         return 2
     text = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
@@ -321,7 +364,7 @@ def main() -> int:
         write_new(args.out, text.encode("utf-8"))
     else:
         sys.stdout.write(text)
-    return 0
+    return 1 if result["llm"].get("stop_reason") else 0
 
 
 if __name__ == "__main__":
