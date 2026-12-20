@@ -255,13 +255,14 @@ def _run_llm(
     etf: bool,
     args: argparse.Namespace,
     client,
+    ctx=None,
 ) -> tuple[dict, dict]:
     """임시 폴더 안에서 수수료 표 정리본을 만들고 LLM 4필드를 부른다. 반환: (필드별 선택 행, llm 보고)."""
     if parser_version() != fee_table.SECTION_PARSER_VERSION:
         raise ValueError(
             f"파서 버전 {parser_version()}이 수수료 표 기준 {fee_table.SECTION_PARSER_VERSION}과 다름"
         )
-    ctx = axis4_llm.make_context(work, args.budget_usd, client)
+    ctx = ctx or axis4_llm.make_context(work, args.budget_usd, client)
     fee = axis4_llm.fee_table_for(rows, work, LOCAL_PDF, pdf_sha, args.report_name)
     fis = axis4_llm.field_inputs(
         rows, etf=etf, fee=fee, raw_sha=pdf_sha, parser=parser_version()
@@ -270,8 +271,11 @@ def _run_llm(
     return llm, axis4_llm.report(ctx, summary) | {"fee_table": fee is not None}
 
 
-def score_pdf(pdf: Path, args: argparse.Namespace, client=None) -> dict:
-    """PDF 1건 채점. args.with_llm이면 LLM 4필드를 부른다(client는 시험용 주입)."""
+def score_pdf(pdf: Path, args: argparse.Namespace, client=None, ctx=None) -> dict:
+    """PDF 1건 채점. args.with_llm이면 LLM 4필드를 부른다.
+
+    client는 시험용 주입. ctx를 주면 여러 문서가 비용 상한 하나를 함께 쓴다(axis4_replay fresh).
+    """
     ref = axis4_reference.load()
     pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
     llm, llm_report = {}, {"enabled": False}
@@ -280,7 +284,7 @@ def score_pdf(pdf: Path, args: argparse.Namespace, client=None) -> dict:
         etf = estimate_etf(args.etf, args.report_name, rows)
         if getattr(args, "with_llm", False) and rows:
             llm, llm_report = _run_llm(
-                rows, Path(tmp), pdf_sha, etf["value"], args, client
+                rows, Path(tmp), pdf_sha, etf["value"], args, client, ctx
             )
     grade = estimate_grade(args.risk_grade, pdf)
     result = score(

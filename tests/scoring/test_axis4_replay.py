@@ -49,3 +49,13 @@ def test_replay_5040_and_csv_bytes():
     assert (result["docs"], result["slots"], result["equal"]) == (504, 5040, 5040)
     assert result["not_extracted_docs"] == 4
     assert result["csv_equal"]
+
+
+def test_agreement_counts_and_cross_table():
+    from signal_pipeline.scoring.axis4_replay import agreement
+
+    out = agreement(
+        [("나2", "MET", "MET"), ("나2", "UNMET", "MET"), ("4.1", "MET", "MET")]
+    )
+    assert out["나2"] == {"n": 2, "equal": 1, "cross": {"MET→MET": 1, "MET→UNMET": 1}}
+    assert out["4.1"]["equal"] == 1
