@@ -9,7 +9,7 @@
 - 쓰기: 임시 폴더와 --out 파일(새 파일만)뿐. DB 접속, S3·signal-data 쓰기 없음. 파트 B는 미지원
 
 사용: uv run python -m signal_pipeline.scoring.axis4_new 본문.pdf [--report-name 보고서명] [--etf auto|yes|no]
-        [--risk-grade 1-6] [--corp-code 운용사코드] [--out 결과.json] [--with-llm --budget-usd 0.1]
+        [--risk-grade 1-6] [--corp-code 운용사코드] [--out 결과.json] [--with-llm --budget-usd 0.1 [--save-raw 폴더]]
 """
 
 from __future__ import annotations
@@ -267,7 +267,7 @@ def _run_llm(
     fis = axis4_llm.field_inputs(
         rows, etf=etf, fee=fee, raw_sha=pdf_sha, parser=parser_version()
     )
-    llm, summary = axis4_llm.run_llm(ctx, fis)
+    llm, summary = axis4_llm.run_llm(ctx, fis, getattr(args, "save_raw", None))
     return llm, axis4_llm.report(ctx, summary) | {"fee_table": fee is not None}
 
 
@@ -351,12 +351,18 @@ def main() -> int:
         type=float,
         help="--with-llm 비용 상한(USD). 넘을 호출은 보내지 않음",
     )
+    ap.add_argument(
+        "--save-raw",
+        type=Path,
+        help="--with-llm 응답 원문 저장 폴더(진단용, 새 파일만)",
+    )
     args = ap.parse_args()
     if not args.pdf.is_file():
         print(f"PDF가 없음: {args.pdf}", file=sys.stderr)
         return 2
-    if args.out and _inside(args.out, os.environ.get("RAW_ROOT")):
-        print("--out은 signal-data(RAW_ROOT) 밖이어야 함", file=sys.stderr)
+    root = os.environ.get("RAW_ROOT")
+    if any(p and _inside(p, root) for p in (args.out, args.save_raw)):
+        print("--out·--save-raw는 signal-data(RAW_ROOT) 밖이어야 함", file=sys.stderr)
         return 2
     try:
         if args.with_llm:

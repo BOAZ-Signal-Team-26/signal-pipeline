@@ -256,7 +256,13 @@ def agreement(pairs: list[tuple[str, str, str]]) -> dict:
 
 
 def fresh(
-    header: dict, docs: list[dict], data_root: Path, *, sample: int, budget_usd: float
+    header: dict,
+    docs: list[dict],
+    data_root: Path,
+    *,
+    sample: int,
+    budget_usd: float,
+    save_raw: Path | None = None,
 ) -> dict:
     """새 PDF 경로 + LLM 새 호출로 sample건을 판정해 공식 판정과 대조한다. 비용 상한 하나를 모든 문서가 함께 쓴다.
 
@@ -281,6 +287,7 @@ def fresh(
                 corp_code=None,
                 with_llm=True,
                 budget_usd=budget_usd,
+                save_raw=save_raw / d["rcept_no"] if save_raw else None,
             )
             pdf = data_root / "raw/dart" / d["rcept_no"] / "body_pdf__v1.pdf"
             out = axis4_new.score_pdf(pdf, args, ctx=ctx)
@@ -348,15 +355,23 @@ def main() -> int:
     ap.add_argument("--run-id", default=SCORE_RUN)
     ap.add_argument("--sample", type=int, default=50, help="fresh: 문서 수")
     ap.add_argument("--budget-usd", type=float, help="fresh: 전체 비용 상한(USD)")
+    ap.add_argument(
+        "--save-raw", type=Path, help="fresh: 응답 원문 저장 폴더(signal-data 밖)"
+    )
     args = ap.parse_args()
     path = snapshot_path(args.data_root, args.run_id)
     try:
         if args.cmd == "fresh":
+            if args.save_raw and args.save_raw.resolve().is_relative_to(
+                args.data_root.resolve()
+            ):
+                raise ValueError("--save-raw는 signal-data 밖이어야 함")
             result = fresh(
                 *read_snapshot(path),
                 args.data_root,
                 sample=args.sample,
                 budget_usd=args.budget_usd,
+                save_raw=args.save_raw,
             )
             print(json.dumps(result, ensure_ascii=False, indent=1))
             return 0 if result["completed_docs"] == args.sample else 1

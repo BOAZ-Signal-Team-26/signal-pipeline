@@ -137,3 +137,22 @@ def test_no_source_section_skips_call(tmp_path, monkeypatch):
     assert (
         rows["key_risk_phrases"].value_json["reason_code"] == "SOURCE_SECTION_MISSING"
     )
+
+
+def test_tries_and_raw_saved_per_attempt(tmp_path, monkeypatch):
+    calls = []
+
+    def handler(request):
+        calls.append(request)
+        if len(calls) == 1:
+            return httpx.Response(500, content=b"boom")
+        return httpx.Response(200, content=_body(NOT_FOUND))
+
+    ctx = _ctx(tmp_path / "work", monkeypatch, handler, budget=1.0)
+    raw = tmp_path / "raw"
+    _, summary = L.run_llm(ctx, _fis()[:1], raw)
+    tries = summary["principal_loss_notice"]["tries"]
+    assert [t["reason_code"] for t in tries] == ["CALL_FAILED", "NOT_IN_DOCUMENT"]
+    assert (raw / "principal_loss_notice" / "attempt-1.json").read_bytes() == b"boom"
+    assert (raw / "principal_loss_notice" / "attempt-2.json").exists()
+    assert L.report(ctx, summary)["max_attempts"] == 2

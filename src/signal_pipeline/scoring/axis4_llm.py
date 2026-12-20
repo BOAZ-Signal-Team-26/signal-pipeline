@@ -93,13 +93,16 @@ def field_inputs(
     return [assemble_field_input(0, f, full, fee) for f in fields]
 
 
-def call_field(ctx: Context, fi: FieldInput) -> list[dict]:
-    """필드 1건의 시도 envelope 목록. 상한에 걸려 한 번도 못 불렀으면 빈 목록."""
+def call_field(ctx: Context, fi: FieldInput, raw_dir: Path | None = None) -> list[dict]:
+    """필드 1건의 시도 envelope 목록. 상한에 걸려 한 번도 못 불렀으면 빈 목록.
+
+    raw_dir를 주면 시도마다 응답 원문을 raw_dir/<필드>/attempt-<n>.json에 새 파일로 저장한다(진단용).
+    """
     if not fi.sections:
         return [convert(fi, NO_INPUT)]
     prompt = ctx.prompts[fi.field_name]
     attempts: list[dict] = []
-    for _ in range(MAX_ATTEMPTS):
+    for n in range(1, MAX_ATTEMPTS + 1):
         estimate = ctx.reserve(prompt.text, fi.input_text)
         if estimate is None:
             break
@@ -112,6 +115,8 @@ def call_field(ctx: Context, fi: FieldInput) -> list[dict]:
             if result.output_tokens is None
             else result.output_tokens,
         )
+        if raw_dir is not None and result.raw is not None:
+            write_new(raw_dir / fi.field_name / f"attempt-{n}.json", result.raw)
         envelope = convert(fi, result.text, call_error=result.error)
         attempts.append(envelope)
         if result_status(envelope) != "FAILED":
@@ -119,14 +124,24 @@ def call_field(ctx: Context, fi: FieldInput) -> list[dict]:
     return attempts
 
 
-def run_llm(ctx: Context, fis: Sequence[FieldInput]) -> tuple[dict[str, LlmRow], dict]:
-    """(필드별 선택 행, 필드별 요약). 선택 행의 extraction_id는 이 문서 안에서만 쓰는 1부터의 번호."""
+def run_llm(
+    ctx: Context, fis: Sequence[FieldInput], raw_dir: Path | None = None
+) -> tuple[dict[str, LlmRow], dict]:
+    """(필드별 선택 행, 필드별 요약). 선택 행의 extraction_id는 이 문서 안에서만 쓰는 1부터의 번호.
+
+    요약의 tries는 시도 순서대로 (status, reason_code). 호출 오류(CALL_FAILED)와 인용문 위치 실패
+    (EVIDENCE_NOT_LOCATED)를 구분해 볼 수 있게 남긴다.
+    """
     chosen: dict[str, dict] = {}
     summary: dict[str, dict] = {}
     for fi in fis:
-        attempts = call_field(ctx, fi)
+        attempts = call_field(ctx, fi, raw_dir)
         summary[fi.field_name] = {
             "attempts": len(attempts),
+            "tries": [
+                {"status": a["status"], "reason_code": a.get("reason_code")}
+                for a in attempts
+            ],
             "status": None,
             "reason_code": None,
         }
@@ -170,6 +185,7 @@ def report(ctx: Context, summary: dict) -> dict:
         "input_tokens": ctx.stats["input_tokens"],
         "output_tokens": ctx.stats["output_tokens"],
         "stop_reason": ctx.stop_reason,
+        "max_attempts": MAX_ATTEMPTS,
         "prompts_sha256": {k: p.sha256 for k, p in ctx.prompts.items()},
         "fields": summary,
     }
