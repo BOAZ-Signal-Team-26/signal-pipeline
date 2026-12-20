@@ -270,7 +270,7 @@ def fresh(
 
     keywords_for(header)
     picked = fresh_sample(docs, data_root, sample)
-    pairs, done, stopped_at = [], [], None
+    pairs, done, diffs, stopped_at = [], [], [], None
     with tempfile.TemporaryDirectory(prefix="axis4-fresh-") as tmp:
         ctx = axis4_llm.make_context(Path(tmp), budget_usd)
         for d in picked:
@@ -294,6 +294,19 @@ def fresh(
             }
             exp = {e["payload"]["item"]: e["payload"]["status"] for e in d["expected"]}
             pairs += [(i, got[i], exp[i]) for i in ITEMS]
+            diffs += [
+                {
+                    "rcept_no": d["rcept_no"],
+                    "item": j["item"],
+                    "got": j["status"],
+                    "expected": exp[j["item"]],
+                    "reason_code": j.get("reason_code"),
+                    "llm_fields": out["llm"]["fields"],
+                }
+                for g in out["part_a"]["sections"]
+                for j in g["judgments"]
+                if j["status"] != exp[j["item"]]
+            ]
             done.append(d["rcept_no"])
         llm = axis4_llm.report(ctx, {})
     llm_items = [p for p in pairs if p[0] in LLM_ITEMS]
@@ -323,6 +336,7 @@ def fresh(
                 "route",
             )
         },
+        "mismatches": diffs,
         "docs": done,
     }
 
