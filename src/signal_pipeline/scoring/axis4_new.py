@@ -52,7 +52,9 @@ SCORING_TEXT = {
     2: {"7", "8", "9", "10", "13"},
     5: {"2"},
 }  # axis4_inputs.TEXT_COND와 같은 규칙
-COVER_HEAD = 300  # ETF 추정에 보는 표지 앞부분 글자 수
+# ETF 추정에 보는 표지 앞부분 글자 수. 공식 실행 PDF 502건 실측(12월 20일): ETF 101건의 「상장지수」 첫 위치 50~668자,
+# 비ETF는 가장 이른 것이 5,919자. 800~2,000자에서 101건 모두 맞고 오탐 0건이라 양쪽 여유가 있는 1,500자
+COVER_HEAD = 1500
 JUDGED = {MET, UNMET, NOT_APPLICABLE}
 NO_SECTION = "출처 절 없음"
 LOCAL_PDF = "raw/dart/LOCAL/body_pdf__v1.pdf"  # 임시 폴더 안 복사 위치(일괄 처리와 같은 경로 형식)
