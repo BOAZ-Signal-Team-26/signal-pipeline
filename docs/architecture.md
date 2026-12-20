@@ -122,6 +122,7 @@
 | 5 | 실행 마감 | 로컬 기록 | `runs/{score_run_id}/run.json` 등 남은 기록 업로드 | `raw.pipeline_run` SUCCEEDED/FAILED | SUCCEEDED로 바꾸기 전 실행 폴더 파일 sha256 재대조(원본 보관 규칙 「실행 폴더 불변」). 실패 처리는 EXTRACT 작업 4와 같음 |
 | 6 | 공식 지정(수동, DAG 밖) | SUCCEEDED인 SCORE 실행, PM 승인 | `exports/official.json` | `raw.pipeline_run.is_official`·`published_at` 전환(이전 공식 해제) | SUCCEEDED인 SCORE 실행만([데이터 테이블·ERD 설계](data-model.md) 「실행 적재 검증」 공식 run). 주간 자동 실행마다 공식 후보가 생기지 않도록 DAG에 넣지 않음 |
 
+- 작업 6은 Phase 1에서 `dashboard/build_exports.py`로 `exports/official.json`만 만들고, RDS `is_official`·`published_at` 전환은 하지 않음. Phase 1의 공식 실행은 `official.json`이 가리키는 실행이다(12월 20일 PM 결정, [파이프라인 품질 리포트](pipeline-quality-report.md) 4절)
 - 작업 1~6은 코드가 없음. 이 표는 저장 계층 설계 S3 트리와 적재 순서 8~11을 작업으로 옮긴 것이고, 11월 4일 Flow 설계에서 상세화
 
 ### 3-3. 로컬(지금)과 S3(Week 7)의 경로 대응
