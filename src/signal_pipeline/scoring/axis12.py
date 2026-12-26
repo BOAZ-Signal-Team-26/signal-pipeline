@@ -49,7 +49,7 @@ ZERO_DENOMINATOR = "ZERO_DENOMINATOR"
 HEADINGS_NOT_FOUND = "HEADINGS_NOT_FOUND"
 SOURCE_SECTION_MISSING = "SOURCE_SECTION_MISSING"
 # 부 범위 중 계산에 들어가지 않은 비율이 이 값보다 크면 본문 누락으로 본다(새 문서에만 적용).
-# 실측: v0 문서 중 20260901000055가 83.1%, 다음으로 큰 문서가 2.2%. PM 확인 전 잠정값
+# 실측: v0 문서 중 20260901000055가 83.1%, 다음으로 큰 문서가 2.2%. 12월 26일 PM 확정
 MAX_UNCOVERED_PART_RATIO = 0.10
 
 # 숫자 1~3자리만 있는 줄(「13」, 「- 13 -」)
