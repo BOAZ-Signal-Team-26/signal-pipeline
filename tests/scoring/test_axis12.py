@@ -298,19 +298,20 @@ def test_new_document_missing_body(an):
     }
     assert after["axis2_raw"] is None and after["sentences"] == before["sentences"]
 
-    for extra, reason in ((1, None), (2, SOURCE_SECTION_MISSING)):  # 9.1%, 16.7%
-        padded = "가" * 10 + "나" * extra
-        near = make_structure(padded, [{**kept[0], "char_start": 0, "char_end": 10}])
+    for used, reason in ((90, None), (89, SOURCE_SECTION_MISSING)):  # 10%, 11%
+        padded = "가" * 100
+        near = make_structure(padded, [{**kept[0], "char_start": 0, "char_end": used}])
         checked = check_new_document(before, near)
         assert checked["asl_reason_code"] == reason
 
-    # 제1부 표제를 못 읽으면 누락 비율은 0이어도 판정 불가
-    only_second = make_structure(
-        text, kept, parts=[{**full["parts"][0], "part_seq": 2}]
-    )
-    assert uncovered_part_ratio(only_second) == 0
-    after = check_new_document(before, only_second)
-    assert after["asl_reason_code"] == SOURCE_SECTION_MISSING
+    # 제1부나 제2부 표제를 못 읽으면 누락 비율은 0이어도 판정 불가
+    for found in (1, 2):
+        one_part = make_structure(
+            text, kept, parts=[{**full["parts"][0], "part_seq": found}]
+        )
+        assert uncovered_part_ratio(one_part) == 0
+        after = check_new_document(before, one_part)
+        assert after["asl_reason_code"] == SOURCE_SECTION_MISSING
 
     no_parts = make_structure(text, kept, parts=[])
     after = check_new_document(compute(text, no_parts, an), no_parts)
