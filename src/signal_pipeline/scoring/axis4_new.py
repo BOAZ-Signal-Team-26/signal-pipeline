@@ -278,7 +278,7 @@ def score_pdf(pdf: Path, args: argparse.Namespace, client=None, ctx=None) -> dic
     """
     ref = axis4_reference.load()
     pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
-    llm, llm_report = {}, {"enabled": False}
+    llm, llm_report = {}, {"enabled": False, "fields": {}}
     with tempfile.TemporaryDirectory(prefix="axis4-new-") as tmp:
         record, rows = parse_pdf(pdf, Path(tmp))
         etf = estimate_etf(args.etf, args.report_name, rows)

@@ -308,6 +308,7 @@ def fresh(
                     "got": j["status"],
                     "expected": exp[j["item"]],
                     "reason_code": j.get("reason_code"),
+                    "extraction": out["extraction"],
                     "llm_fields": out["llm"]["fields"],
                 }
                 for g in out["part_a"]["sections"]
