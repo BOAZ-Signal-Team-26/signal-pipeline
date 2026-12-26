@@ -1,0 +1,7477 @@
+{
+ "version": "axis4-ref-v1",
+ "score_run_id": "score-20261210T130234Z-ff1b",
+ "residual_version": "axis4-residual-draft-1",
+ "residual_csv": {
+  "name": "axis4_residual__20261210.csv",
+  "sha256": "06f134196292851d123a088391bd0db8656479359c8ea261aa35c65895f3121d"
+ },
+ "residual_json": {
+  "name": "axis4_residual__20261210.json",
+  "sha256": "33cb7f5b11e9c806b5a653209b0e7546f1eb13649b811fda99251ff470b86a8e"
+ },
+ "inputs": {
+  "judgments_csv": "ffbebcf06d2c2e0ba066afdf16b071f08ab748cd21561c8d3d8ba96b724a8930",
+  "grades_csv": "fdd832ccf7509c57c74237280a2d5eccacd1554ca68ca8166447e657063782bc"
+ },
+ "none_ratio_def": "UNMET/(MET+UNMET)",
+ "used": 474,
+ "rows": [
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-Amundi올바른지구OCIO자산배분증권자투자신탁[혼합-재간접형]",
+   "rcept_no": "20260901000008",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-Amundi장기성장대표기업증권자투자신탁2호[주식]",
+   "rcept_no": "20260901000010",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-Amundi필승코리아증권투자신탁[주식]",
+   "rcept_no": "20260901000012",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-AmundiHANARO글로벌생성형AI액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260901000015",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-AmundiHANARO미국S&P500액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260901000022",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00419484",
+   "corp_name": "현대인베스트먼트자산운용",
+   "group_key": "현대인베스트먼트인덱스알파증권자투자신탁1호(주식-파생형)",
+   "rcept_no": "20260901000046",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00419484",
+   "corp_name": "현대인베스트먼트자산운용",
+   "group_key": "현대인베스트먼트H1혼합자산투자신탁1호(사모투자재간접형)",
+   "rcept_no": "20260901000055",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    3,
+    0,
+    7,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01276558",
+   "corp_name": "UBS(Lux)에쿼티시캐브",
+   "group_key": "UBS(Lux)에쿼티시캐브(UBS(Lux)EquitySICAV)",
+   "rcept_no": "20260901000057",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "01129162",
+   "corp_name": "퍼스트이글아문디",
+   "group_key": "퍼스트이글아문디",
+   "rcept_no": "20260901000062",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00188380",
+   "corp_name": "유진자산운용",
+   "group_key": "유진글로벌AI플러스증권자투자신탁(H)(주식)",
+   "rcept_no": "20260901000102",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01107586",
+   "corp_name": "머스트자산운용",
+   "group_key": "머스트원앤온리증권자투자신탁(사모투자재간접형)",
+   "rcept_no": "20260901000107",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KOSPI200인덱스플러스증권투자신탁[주식-파생형]",
+   "rcept_no": "20260902000014",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00251428",
+   "corp_name": "신영자산운용",
+   "group_key": "신영디딤자산배분증권자투자신탁(채권혼합)",
+   "rcept_no": "20260903000002",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259794",
+   "corp_name": "트러스톤자산운용",
+   "group_key": "트러스톤적격TDF2030증권자투자신탁[혼합-재간접형]",
+   "rcept_no": "20260903000003",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259794",
+   "corp_name": "트러스톤자산운용",
+   "group_key": "트러스톤적격TDF2040증권자투자신탁[혼합-재간접형]",
+   "rcept_no": "20260903000005",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259794",
+   "corp_name": "트러스톤자산운용",
+   "group_key": "트러스톤적격TDF2050증권자투자신탁[혼합-재간접형]",
+   "rcept_no": "20260903000006",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267526",
+   "corp_name": "마이다스에셋자산운용",
+   "group_key": "마이다스MIDAS머니마켓액티브증권상장지수투자신탁(채권)",
+   "rcept_no": "20260903000053",
+   "grade": 5,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00685935",
+   "corp_name": "케이씨지아이자산운용",
+   "group_key": "KCGI코리아퇴직연금증권자투자신탁[주식]",
+   "rcept_no": "20260903000085",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00685935",
+   "corp_name": "케이씨지아이자산운용",
+   "group_key": "케이씨지아이더우먼증권투자회사[주식]",
+   "rcept_no": "20260903000101",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00685935",
+   "corp_name": "케이씨지아이자산운용",
+   "group_key": "KCGI코리아증권투자신탁1호[주식]",
+   "rcept_no": "20260903000109",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267322",
+   "corp_name": "골든브릿지자산운용",
+   "group_key": "GB100년공모주증권자투자신탁1호[채권혼합]",
+   "rcept_no": "20260903000270",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    0,
+    0,
+    10,
+    0
+   ],
+   "excluded": "대표 문서 동률(AMBIGUOUS_DOCUMENT)"
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS국채선물3년증권상장지수투자신탁(채권-파생형)",
+   "rcept_no": "20260904000002",
+   "grade": 5,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화연금60증권전환형투자신탁(주식혼합)",
+   "rcept_no": "20260904000006",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS국채선물10년증권상장지수투자신탁(채권-파생형)",
+   "rcept_no": "20260904000007",
+   "grade": 4,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화연금증권전환형투자신탁(국공채)",
+   "rcept_no": "20260904000008",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS단기채권액티브증권상장지수투자신탁(채권)",
+   "rcept_no": "20260904000009",
+   "grade": 6,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS우량회사채50증권상장지수투자신탁(채권)",
+   "rcept_no": "20260904000011",
+   "grade": 5,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241412",
+   "corp_name": "교보자산운용",
+   "group_key": "교보파워SK그룹증권상장지수투자신탁[주식]",
+   "rcept_no": "20260904000016",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화연금증권전환형투자신탁(채권)",
+   "rcept_no": "20260904000020",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK베트남플러스아시아증권투자신탁[주식]",
+   "rcept_no": "20260904000031",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK밸류코리아증권자투자신탁2호[주식]",
+   "rcept_no": "20260904000039",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KBK-성장과지배구조50목표전환증권투자신탁6호(채권혼합-재간접형)[운용전환완료일부터](채권-재간접형)",
+   "rcept_no": "20260904000044",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK퇴직연금액티브30증권자투자신탁[채권혼합]",
+   "rcept_no": "20260904000050",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한마음편한RIF2040증권자투자신탁[주식혼합-재간접형]",
+   "rcept_no": "20260904000055",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK중소형주코리아소득공제증권자투자신탁[주식]",
+   "rcept_no": "20260904000056",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한마음편한RIF2040월배당증권자투자신탁[주식혼합-재간접형]",
+   "rcept_no": "20260904000058",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한마음편한RIF2050증권자투자신탁[주식혼합-재간접형]",
+   "rcept_no": "20260904000062",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한마음편한RIF2050월배당증권자투자신탁[주식혼합-재간접형]",
+   "rcept_no": "20260904000075",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국AI메모리TOP2플러스증권상장지수투자신탁[주식]",
+   "rcept_no": "20260904000239",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한지수연계증권투자신탁K-47호[채권]",
+   "rcept_no": "20260907000102",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX일본TOPIX100증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000006",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX차이나AI테크액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000007",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국AI테크TOP10증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000008",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국드론UAMTOP10증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000010",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국AI광통신네트워크증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000011",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국ETF산업Top10Indxx증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000012",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX유럽명품TOP10STOXX증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000016",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX테슬라밸류체인FactSet증권상장지수투자신탁[주식-파생형]",
+   "rcept_no": "20260908000017",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX글로벌비만치료제TOP2Plus증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000020",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01196881",
+   "corp_name": "티로프라이스펀드시카브",
+   "group_key": "티로프라이스펀드시카브",
+   "rcept_no": "20260908000024",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    6,
+    4,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국원자력SMR증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000026",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국나스닥AI테크액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260916000098",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX아시아AI반도체exChina액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000035",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국AI전력핵심인프라증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000040",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국AI소프트웨어TOP10증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000042",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국금융테크액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000043",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00717580",
+   "corp_name": "블랙록자산운용",
+   "group_key": "아이셰어즈트러스트",
+   "rcept_no": "20260908000044",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    7,
+    3,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국스마트모빌리티S&P증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000046",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국CPU반도체TOP10증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000048",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX모닝스타멀티에셋하이인컴증권상장지수투자신탁[채권혼합-파생재간접형](H)",
+   "rcept_no": "20260908000049",
+   "grade": 4,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국S&P500금융증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000051",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국바이오테크증권상장지수투자신탁[주식-파생형](합성)",
+   "rcept_no": "20260908000052",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국AI반도체TOP3플러스증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000053",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국나스닥100증권상장지수투자신탁[주식](H)",
+   "rcept_no": "20260908000054",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국S&P500배당귀족커버드콜증권상장지수투자신탁[주식-파생형](합성)(H)",
+   "rcept_no": "20260908000056",
+   "grade": 3,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX차이나H증권상장지수투자신탁[주식]",
+   "rcept_no": "20260916000015",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국S&P500데일리커버드콜OTM증권상장지수투자신탁[주식-파생형]",
+   "rcept_no": "20260908000060",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국서학개미증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000061",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX차이나항셍테크증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000062",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX3대농산물선물특별자산상장지수투자신탁[농산물-파생형](H)",
+   "rcept_no": "20260908000063",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEXWTI원유선물인버스특별자산상장지수투자신탁[원유-파생형](H)",
+   "rcept_no": "20260908000064",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEXWTI원유선물특별자산상장지수투자신탁[원유-파생형](H)",
+   "rcept_no": "20260908000065",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01194731",
+   "corp_name": "삼성액티브자산운용",
+   "group_key": "삼성코스닥벤처플러스증권투자신탁1호[주식]",
+   "rcept_no": "20260915000015",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01194731",
+   "corp_name": "삼성액티브자산운용",
+   "group_key": "삼성통일코리아증권자투자신탁1호[주식]",
+   "rcept_no": "20260908000095",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01194731",
+   "corp_name": "삼성액티브자산운용",
+   "group_key": "삼성중소형FOCUS증권자투자신탁1호[주식]",
+   "rcept_no": "20260908000101",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01194731",
+   "corp_name": "삼성액티브자산운용",
+   "group_key": "삼성뉴딜코리아증권투자신탁1호[주식]",
+   "rcept_no": "20260908000104",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01194731",
+   "corp_name": "삼성액티브자산운용",
+   "group_key": "삼성액티브KoActK수출핵심기업TOP30액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000218",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01194731",
+   "corp_name": "삼성액티브자산운용",
+   "group_key": "삼성액티브KoAct코스닥액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260908000259",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01194731",
+   "corp_name": "삼성액티브자산운용",
+   "group_key": "삼성액티브코스닥FOCUS증권투자신탁[주식]",
+   "rcept_no": "20260908000271",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUSAI반도체소부장액티브증권상장지수투자신탁(주식)",
+   "rcept_no": "20260909000004",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-Amundi법인MMF1호[국공채]",
+   "rcept_no": "20260909000006",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-Amundi법인MMF5호",
+   "rcept_no": "20260909000007",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS코리아HBM반도체증권상장지수투자신탁(주식)",
+   "rcept_no": "20260909000008",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-Amundi법인신종MMF1호",
+   "rcept_no": "20260909000009",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DB단기국공채공모주증권투자신탁1호[채권혼합]",
+   "rcept_no": "20260909000026",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    0,
+    1,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리시가평가법인MMF1호",
+   "rcept_no": "20260909000041",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리삼성그룹증권자투자신탁1호(주식)",
+   "rcept_no": "20260909000043",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리하이플러스채권증권자투자신탁3호(USD)[채권]",
+   "rcept_no": "20260909000047",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리베스트초이스증권자투자신탁(주식)",
+   "rcept_no": "20260909000050",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DB디딤OCIO자산배분중립형증권자투자신탁[혼합-재간접형]",
+   "rcept_no": "20260909000068",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DB마이티미국피지컬AI액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260909000073",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DBOCIO자산배분성장형증권자투자신탁[혼합-재간접형]",
+   "rcept_no": "20260909000078",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DB글로벌차세대모빌리티증권자투자신탁(H)[주식]",
+   "rcept_no": "20260909000086",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움공모주스마트채움플러스증권투자신탁1호[채권혼합]",
+   "rcept_no": "20260910000006",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움글로벌구독경제증권자투자신탁2호(H)[주식]",
+   "rcept_no": "20260910000009",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움슈로더월배당유로하이일드증권자투자신탁(H)[채권-재간접형]",
+   "rcept_no": "20260910000012",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움슈로더유로하이일드증권자투자신탁(H)[채권-재간접형]",
+   "rcept_no": "20260910000014",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움프런티어개인용MMF1호[국공채]",
+   "rcept_no": "20260910000015",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00314790",
+   "corp_name": "코레이트자산운용",
+   "group_key": "코레이트코스닥벤처플러스증권투자신탁[주식혼합-파생형]",
+   "rcept_no": "20260910000037",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움코리아인덱스증권자투자신탁2호[주식]",
+   "rcept_no": "20260910000051",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움OCIO타겟리턴성장형증권투자신탁[혼합-재간접형]",
+   "rcept_no": "20260910000055",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋TIGER현대차LG전자고정피지컬AI밸류체인증권상장지수투자신탁(주식)",
+   "rcept_no": "20260910000057",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움OCIO타겟리턴안정형증권투자신탁[채권혼합-재간접형]",
+   "rcept_no": "20260910000058",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00251428",
+   "corp_name": "신영자산운용",
+   "group_key": "신영K순수가치증권자투자신탁(주식)",
+   "rcept_no": "20260910000140",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260514",
+   "corp_name": "브이아이자산운용",
+   "group_key": "브이아이혁신기업투자증권투자신탁1호[주식]",
+   "rcept_no": "20260910000177",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00695394",
+   "corp_name": "현대자산운용",
+   "group_key": "현대연금저축60증권전환형자투자신탁1호[주식혼합]",
+   "rcept_no": "20260910000190",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBKIBK한미대표기업TOP2+채권혼합50액티브증권상장지수투자신탁[채권혼합]",
+   "rcept_no": "20260910000203",
+   "grade": 4,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260514",
+   "corp_name": "브이아이자산운용",
+   "group_key": "브이아이한국형글로벌자산배분증권투자신탁[혼합-재간접형]",
+   "rcept_no": "20260910000207",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260514",
+   "corp_name": "브이아이자산운용",
+   "group_key": "브이아이글로벌멀티에셋70증권자투자신탁[주식혼합-재간접형]",
+   "rcept_no": "20260910000219",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00695394",
+   "corp_name": "현대자산운용",
+   "group_key": "현대퇴직연금증권자투자신탁1호[채권]",
+   "rcept_no": "20260910000225",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260514",
+   "corp_name": "브이아이자산운용",
+   "group_key": "브이아이로이스미국스몰캡증권자투자신탁UH[주식-재간접형]",
+   "rcept_no": "20260910000233",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260514",
+   "corp_name": "브이아이자산운용",
+   "group_key": "브이아이실적포커스30증권투자신탁1호[채권혼합]",
+   "rcept_no": "20260910000237",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260514",
+   "corp_name": "브이아이자산운용",
+   "group_key": "브이아이로이스미국스몰캡증권자투자신탁H[주식-재간접형]",
+   "rcept_no": "20260910000245",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260514",
+   "corp_name": "브이아이자산운용",
+   "group_key": "브이아이글로벌리츠부동산투자신탁[재간접형]",
+   "rcept_no": "20260910000265",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00685935",
+   "corp_name": "케이씨지아이자산운용",
+   "group_key": "KCGI코리아배당성장30증권투자신탁[채권혼합]",
+   "rcept_no": "20260910000343",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241412",
+   "corp_name": "교보자산운용",
+   "group_key": "교보대형주증권투자신탁[주식]",
+   "rcept_no": "20260911000005",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00501545",
+   "corp_name": "알파자산운용",
+   "group_key": "알파글로벌신재생에너지증권자투자신탁1호[주식]",
+   "rcept_no": "20260911000006",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241412",
+   "corp_name": "교보자산운용",
+   "group_key": "교보그린디지털증권자투자신탁2호[주식]",
+   "rcept_no": "20260911000007",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나공모주&지배구조증권자투자신탁[채권혼합]",
+   "rcept_no": "20260911000011",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나라이프싸이클2020증권자투자신탁(1호)[채권혼합]",
+   "rcept_no": "20260911000012",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    0,
+    0,
+    10,
+    0
+   ],
+   "excluded": "있음+없음 0"
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나라이프싸이클2030증권자투자신탁(1호)[채권혼합]",
+   "rcept_no": "20260911000013",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나미국토탈일드증권자투자신탁[주식-재간접형]",
+   "rcept_no": "20260911000015",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나코리아증권자투자신탁[주식]",
+   "rcept_no": "20260911000016",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나미국대표지수40빨리드림증권투자신탁[채권혼합-재간접형]",
+   "rcept_no": "20260911000017",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나Big&Style증권자투자신탁(1호)[주식]",
+   "rcept_no": "20260911000022",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나그레이터코리아증권자투자신탁[주식]",
+   "rcept_no": "20260911000028",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    0,
+    1,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX미국AI에이전트액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000035",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나그레이터코리아증권자투자신탁2호[주식]",
+   "rcept_no": "20260929000255",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자ACE미국CPU반도체TOP3+증권상장지수투자신탁(주식)",
+   "rcept_no": "20260911000038",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나코리아장기소득공제전환형증권자투자신탁[주식혼합]",
+   "rcept_no": "20260929000263",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나파워장기주택마련증권자투자신탁(1호)[채권혼합]",
+   "rcept_no": "20260929000271",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나퇴직연금블루칩바스켓40증권자투자신탁[채권혼합]",
+   "rcept_no": "20260929000283",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나가치성장30증권자투자신탁[채권혼합]",
+   "rcept_no": "20260929000301",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL차이나강소기업CSI500증권상장지수투자신탁[주식-파생형](합성H)",
+   "rcept_no": "20260911000056",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00326272",
+   "corp_name": "하나자산운용",
+   "group_key": "하나가족사랑짱적립식증권자투자신탁(K-1호)[주식혼합]",
+   "rcept_no": "20260929000317",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL2차전지소부장Fn증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000061",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL자동차TOP3플러스증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000063",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한미국나스닥100인덱스증권자투자신탁(UH)[주식-파생형]",
+   "rcept_no": "20260911000067",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한해피라이프연금희망증권전환형자투자신탁1호[주식]",
+   "rcept_no": "20260918000140",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한퇴직연금명품펀드셀렉션증권자투자신탁[주식-재간접형]",
+   "rcept_no": "20260911000087",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL미국AI반도체칩메이커증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000088",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL반도체후공정증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000090",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한MAN글로벌투자등급채권증권투자신탁(H)[채권-재간접형]",
+   "rcept_no": "20260911000093",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOLAI반도체소부장증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000095",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL조선TOP3플러스증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000096",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL코리아고배당증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000098",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL미국넥스트테크TOP10액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000103",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL반도체전공정증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000106",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260480",
+   "corp_name": "베어링자산운용",
+   "group_key": "베어링고배당플러스증권투자신탁(주식)",
+   "rcept_no": "20260911000107",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260480",
+   "corp_name": "베어링자산운용",
+   "group_key": "베어링밸류스타일증권자투자신탁(주식)",
+   "rcept_no": "20260911000114",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00380942",
+   "corp_name": "카디안자산운용",
+   "group_key": "카디안골드리치특별자산투자신탁[금-파생형]",
+   "rcept_no": "20260911000121",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL미국우주항공TOP10증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000163",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL전고체배터리&실리콘음극재증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000172",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL코리아밸류업TotalReturn증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000177",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한삼성전자알파증권자투자신탁1호[채권혼합]",
+   "rcept_no": "20260911000180",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한삼성전자알파증권자투자신탁2호[채권혼합]",
+   "rcept_no": "20260911000187",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00380942",
+   "corp_name": "카디안자산운용",
+   "group_key": "카디안월지급아시아퍼시픽고배당증권자투자신탁(H)[주식-재간접형]",
+   "rcept_no": "20260911000231",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00380942",
+   "corp_name": "카디안자산운용",
+   "group_key": "카디안미국뱅크론특별자산자투자신탁(H)[대출채권-재간접형]",
+   "rcept_no": "20260911000281",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL미국테크TOP10증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000283",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL코스닥TOP10증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000302",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL미국AI소프트웨어증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000308",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00380942",
+   "corp_name": "카디안자산운용",
+   "group_key": "카디안미국뱅크론특별자산자투자신탁(미달러)[대출채권-재간접형]",
+   "rcept_no": "20260911000316",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL미국양자컴퓨팅TOP10증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000320",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL미국AI전력인프라증권상장지수투자신탁[주식]",
+   "rcept_no": "20260911000329",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00380942",
+   "corp_name": "카디안자산운용",
+   "group_key": "카디안미국뱅크론특별자산자투자신탁(UH)[대출채권-재간접형]",
+   "rcept_no": "20260923000377",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한일반채권증권투자신탁1호[채권]",
+   "rcept_no": "20260911000448",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260514",
+   "corp_name": "브이아이자산운용",
+   "group_key": "브이아이아름다운인생OCIOEMP증권투자신탁[혼합-재간접형]",
+   "rcept_no": "20260914000126",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259794",
+   "corp_name": "트러스톤자산운용",
+   "group_key": "트러스톤인덱스알파증권자투자신탁[주식-파생형]",
+   "rcept_no": "20260915000008",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259794",
+   "corp_name": "트러스톤자산운용",
+   "group_key": "트러스톤장기고배당증권자투자신탁[주식]",
+   "rcept_no": "20260915000010",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259794",
+   "corp_name": "트러스톤자산운용",
+   "group_key": "트러스톤매크로채권전략증권투자신탁[채권]",
+   "rcept_no": "20260915000012",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00717580",
+   "corp_name": "블랙록자산운용",
+   "group_key": "블랙록글로벌펀드(SICAV)",
+   "rcept_no": "20260915000014",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00422424",
+   "corp_name": "디더블유에스자산운용",
+   "group_key": "DWS컨셉(DWSConcept)",
+   "rcept_no": "20260915000033",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    8,
+    1,
+    1,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋퇴직연금증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260929000023",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋ETF로자산배분적격TDF2040증권자투자신탁1호(주식혼합-재간접형)",
+   "rcept_no": "20260915000054",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋월드광업주증권자투자신탁(주식-재간접형)(H)",
+   "rcept_no": "20260915000060",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋ETF로자산배분적격TDF2040증권자투자신탁2호(주식혼합-재간접형)",
+   "rcept_no": "20260915000062",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋ETF로자산배분적격TDF2045증권자투자신탁(주식혼합-재간접형)",
+   "rcept_no": "20260915000067",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋ETF로자산배분적격TDF2050증권자투자신탁(주식혼합-재간접형)",
+   "rcept_no": "20260915000069",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋퇴직플랜BRICs업종대표40증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260915000073",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋퇴직플랜이머징업종대표40증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260915000077",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01194731",
+   "corp_name": "삼성액티브자산운용",
+   "group_key": "삼성ESG착한책임투자증권투자신탁1호[주식]",
+   "rcept_no": "20260915000078",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋월드광업주증권자투자신탁(주식-재간접형)(UH)",
+   "rcept_no": "20260915000083",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋글로벌자산배분증권투자신탁(주식혼합-재간접형)(H)",
+   "rcept_no": "20260915000086",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋개인연금증권전환형투자신탁1호(채권혼합)",
+   "rcept_no": "20260915000087",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋다이와일본밸류중소형증권자투자신탁1호(H)(주식)",
+   "rcept_no": "20260915000091",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋드림타겟증권투자회사(주식)",
+   "rcept_no": "20260915000092",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋베스트펀드컬렉션증권자투자신탁1호(주식-재간접형)",
+   "rcept_no": "20260915000097",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋인디펜던스증권자투자회사(주식혼합)",
+   "rcept_no": "20260915000107",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋퇴직플랜동유럽업종대표40증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260915000109",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋퇴직플랜친디아업종대표40증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260915000111",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋고배당포커스연금저축증권전환형자투자신탁1호(주식)",
+   "rcept_no": "20260915000134",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋배당커버드콜액티브연금저축증권전환형자투자신탁1호(주식혼합)",
+   "rcept_no": "20260915000139",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋밸런스TRF안정형증권자투자신탁(채권혼합)",
+   "rcept_no": "20260915000143",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋연금글로벌배당커버드콜액티브증권자투자신탁1호(주식혼합)",
+   "rcept_no": "20260915000147",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋퇴직연금다이와일본밸류중소형증권자투자신탁1호(주식)",
+   "rcept_no": "20260915000152",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋ETF로자산배분적격TDF2025증권자투자신탁(채권혼합-재간접형)",
+   "rcept_no": "20260915000170",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋ETF로자산배분적격TDF2030증권자투자신탁(채권혼합-재간접형)",
+   "rcept_no": "20260915000175",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋ETF로자산배분적격TDF2035증권자투자신탁(채권혼합-재간접형)",
+   "rcept_no": "20260915000180",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋ETF로자산배분적격TDF2055증권자투자신탁(혼합-재간접형)",
+   "rcept_no": "20260915000187",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋글로벌주식EMP증권자투자신탁(주식-재간접형)",
+   "rcept_no": "20260915000196",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋우리아이ETF로자산배분2035년만기증권자투자신탁(혼합-재간접형)",
+   "rcept_no": "20260915000198",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋투자하며또박또박연금받는증권자투자신탁(채권혼합-재간접형)",
+   "rcept_no": "20260915000201",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋글로벌리츠부동산자투자신탁(재간접형)",
+   "rcept_no": "20260915000293",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화글로벌헬스케어40증권자투자신탁(채권혼합)",
+   "rcept_no": "20260916000001",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화신종개인연금50증권전환형투자신탁SL1호(채권혼합)",
+   "rcept_no": "20260916000003",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화글로벌매크로증권자투자신탁(주식혼합-재간접형)",
+   "rcept_no": "20260916000004",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화분기배당형에너지인프라MLP특별자산자투자회사(인프라-재간접형)",
+   "rcept_no": "20260916000005",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS200위클리커버드콜채권혼합증권상장지수투자신탁(채권혼합-파생형)",
+   "rcept_no": "20260916000006",
+   "grade": 3,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화K리츠플러스부동산자투자신탁(H)(리츠-재간접형)",
+   "rcept_no": "20260916000007",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS고배당주위클리고정커버드콜증권상장지수투자신탁(주식-파생형)",
+   "rcept_no": "20260916000009",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화K리츠플러스분기배당형부동산자투자신탁(H)(리츠-재간접형)",
+   "rcept_no": "20260916000010",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX반도체증권상장지수투자신탁[주식]",
+   "rcept_no": "20260916000012",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS고배당저변동50증권상장지수투자신탁(주식)",
+   "rcept_no": "20260916000013",
+   "grade": 3,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화글로벌리츠부동산자투자신탁(리츠-재간접형)",
+   "rcept_no": "20260916000014",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX골드선물특별자산상장지수투자신탁[금-파생형](H)",
+   "rcept_no": "20260916000017",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS금채권혼합증권상장지수투자신탁(채권혼합-재간접형)",
+   "rcept_no": "20260916000018",
+   "grade": 4,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX한중반도체증권상장지수투자신탁[주식-파생형](합성)",
+   "rcept_no": "20260916000019",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00760494",
+   "corp_name": "얼라이언스번스틴",
+   "group_key": "ABFCPI",
+   "rcept_no": "20260916000020",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    8,
+    2,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS주도업종증권상장지수투자신탁(주식)",
+   "rcept_no": "20260916000021",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX한중전기차증권상장지수투자신탁[주식-파생형](합성)",
+   "rcept_no": "20260916000023",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성재형코리아인덱스40증권자투자신탁1호[채권혼합-파생형]",
+   "rcept_no": "20260916000024",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS미국배당증가성장주데일리커버드콜증권상장지수투자신탁(주식-파생형)",
+   "rcept_no": "20260916000025",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX인버스증권상장지수투자신탁[주식-파생형]",
+   "rcept_no": "20260916000026",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01091647",
+   "corp_name": "베어링독일성장펀드",
+   "group_key": "베어링독일성장펀드",
+   "rcept_no": "20260916000028",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    8,
+    2,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS중형주저변동50증권상장지수투자신탁(주식)",
+   "rcept_no": "20260916000030",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX200선물인버스2X증권상장지수투자신탁[주식-파생형]",
+   "rcept_no": "20260916000031",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성인덱스파워증권자투자신탁1호[주식-파생형]",
+   "rcept_no": "20260916000032",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00980867",
+   "corp_name": "베어링인베스트먼트엄브렐라펀드",
+   "group_key": "베어링인베스트먼트엄브렐라펀드",
+   "rcept_no": "20260916000033",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    8,
+    2,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS은채권혼합증권상장지수투자신탁(채권혼합-재간접형)",
+   "rcept_no": "20260916000034",
+   "grade": 4,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KBRISE삼성SK그룹증권상장지수투자신탁(주식)",
+   "rcept_no": "20260916000035",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX한국대만IT프리미어증권상장지수투자신탁[주식-파생형]",
+   "rcept_no": "20260916000038",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화100세시대퇴직연금글로벌리츠증권자투자신탁(채권혼합)",
+   "rcept_no": "20260916000042",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리템플턴글로벌증권자투자신탁(E)(채권-재간접형)",
+   "rcept_no": "20260916000043",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS코스닥150증권상장지수투자신탁(주식)",
+   "rcept_no": "20260916000044",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS테슬라위클리커버드콜채권혼합증권상장지수투자신탁(채권혼합-파생형)",
+   "rcept_no": "20260916000045",
+   "grade": 3,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324830",
+   "corp_name": "유리자산운용",
+   "group_key": "유리KOSPI200인덱스증권자투자신탁[주식-파생형]",
+   "rcept_no": "20260916000047",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00170460",
+   "corp_name": "브이자산운용",
+   "group_key": "브이인덱스프리미엄증권자투자신탁1호(주식-파생형)",
+   "rcept_no": "20260916000048",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    0,
+    1,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS코스피50증권상장지수투자신탁(주식)",
+   "rcept_no": "20260916000050",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성당신을위한인덱스증권자투자신탁1호[주식-파생형]",
+   "rcept_no": "20260916000051",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리템플턴연금저축글로벌증권자투자신탁(채권-재간접형)",
+   "rcept_no": "20260916000053",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01431711",
+   "corp_name": "퍼스트스테이트글로벌엄브렐러펀드피엘씨",
+   "group_key": "퍼스트센티어인베스터스글로벌엄브렐러펀드피엘씨(FirstSentierInvestorsGlobalUmbrellaFundplc)",
+   "rcept_no": "20260916000055",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    7,
+    2,
+    1,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화100세시대퇴직연금글로벌리츠증권자투자신탁2호(채권혼합)",
+   "rcept_no": "20260916000056",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화그린히어로증권자투자신탁(주식)",
+   "rcept_no": "20260916000057",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리템플턴퇴직연금글로벌증권자투자신탁(채권-재간접형)",
+   "rcept_no": "20260916000060",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324830",
+   "corp_name": "유리자산운용",
+   "group_key": "유리글로벌Top10주식과단기채증권자투자신탁[채권혼합]",
+   "rcept_no": "20260916000061",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성픽테로보틱스증권자투자신탁H[주식-재간접형]",
+   "rcept_no": "20260916000063",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEXIT증권상장지수투자신탁[주식]",
+   "rcept_no": "20260916000065",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX200ITTotalReturn증권상장지수투자신탁[주식]",
+   "rcept_no": "20260916000072",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX차이나과창판STAR50증권상장지수투자신탁[주식-파생형](합성)",
+   "rcept_no": "20260916000079",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성당신을위한신연금코리아인덱스증권전환형자투자신탁1호[주식-파생형]",
+   "rcept_no": "20260916000083",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    8,
+    1,
+    1,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEXTop5PlusTotalReturn증권상장지수투자신탁[주식]",
+   "rcept_no": "20260916000084",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성프리미엄코리아인덱스증권자투자신탁1호[주식-파생형]",
+   "rcept_no": "20260916000086",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화그린히어로증권자투자신탁(채권혼합)",
+   "rcept_no": "20260916000087",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX코리아소버린AI증권상장지수투자신탁[주식]",
+   "rcept_no": "20260916000088",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성코리아인덱스장기소득공제증권전환형자투자신탁1호[주식-파생형]",
+   "rcept_no": "20260916000091",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화글로벌리츠부동산자투자신탁2호(리츠-재간접형)",
+   "rcept_no": "20260916000092",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리프랭클린미국하이일드증권자투자신탁(채권-재간접형)",
+   "rcept_no": "20260916000094",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성E-스마트인덱스증권자투자신탁1호[주식-파생형]",
+   "rcept_no": "20260916000095",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화PLUS코스피증권상장지수투자신탁(주식)",
+   "rcept_no": "20260916000096",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KODEX200증권상장지수투자신탁[주식]",
+   "rcept_no": "20260916000100",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리템플턴글로벌증권자투자신탁(채권-재간접형)",
+   "rcept_no": "20260916000102",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO미달러단기채증권투자신탁(USD)[채권_재간접형]",
+   "rcept_no": "20260916000103",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성MMF법인1호[국공채]",
+   "rcept_no": "20260916000105",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리템플턴퇴직연금글로벌채권50증권자투자신탁(채권-재간접형)",
+   "rcept_no": "20260916000106",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화스마트법인MMF1호",
+   "rcept_no": "20260916000107",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성퇴직연금스마트플랜실버K40증권자투자신탁1호[채권혼합]",
+   "rcept_no": "20260916000109",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO토탈리턴증권투자신탁(USD)[채권_재간접형]",
+   "rcept_no": "20260916000110",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성EMP리얼리턴맥스증권자투자신탁UH[주식-재간접형]",
+   "rcept_no": "20260916000111",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO토탈리턴증권자투자신탁[채권_재간접형](H)",
+   "rcept_no": "20260916000112",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리프랭클린글로벌스트레티지증권자투자신탁(채권)",
+   "rcept_no": "20260916000116",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성달러표시MMF법인1호(USD)",
+   "rcept_no": "20260916000117",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리템플턴월지급글로벌증권자투자신탁(채권-재간접형)",
+   "rcept_no": "20260916000119",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성연타남녀3040증권자투자신탁H[채권혼합-재간접형]",
+   "rcept_no": "20260916000120",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO글로벌투자등급증권자투자신탁[채권_재간접형](UH)",
+   "rcept_no": "20260916000121",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO전략적인컴증권자투자신탁[채권혼합_재간접형](H)",
+   "rcept_no": "20260916000123",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리본토벨글로벌하이플러스증권자투자신탁(USD)(채권-재간접형)",
+   "rcept_no": "20260916000126",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성퇴직연금글로벌올에셋증권자투자신탁H[채권혼합-재간접형]",
+   "rcept_no": "20260916000127",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성EMP리얼리턴맥스증권자투자신탁H[주식-재간접형]",
+   "rcept_no": "20260916000131",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성미국달러우량채권2034년만기인컴증권자투자신탁UH[채권]",
+   "rcept_no": "20260916000132",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성연타남녀4050증권자투자신탁H[채권혼합-재간접형]",
+   "rcept_no": "20260916000139",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KOSPI200인덱스프리미엄증권투자회사[주식-파생형]",
+   "rcept_no": "20260916000141",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성글로벌AI에이전트증권자투자신탁UH[주식]",
+   "rcept_no": "20260916000143",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO글로벌투자등급증권투자신탁(USD)[채권_재간접형]",
+   "rcept_no": "20260916000145",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267526",
+   "corp_name": "마이다스에셋자산운용",
+   "group_key": "마이다스AIAgent코스피알파증권자투자신탁(주식)",
+   "rcept_no": "20260916000146",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO분산투자증권자투자신탁[채권_재간접형](H)",
+   "rcept_no": "20260916000147",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성글로벌AI에이전트증권자투자신탁H[주식]",
+   "rcept_no": "20260916000148",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리본토벨글로벌하이플러스증권자투자신탁(H)(채권-재간접형)",
+   "rcept_no": "20260916000151",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리프랭클린월지급미국하이일드증권자투자신탁(채권-재간접형)",
+   "rcept_no": "20260916000154",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267526",
+   "corp_name": "마이다스에셋자산운용",
+   "group_key": "마이다스기본적격TDF2030혼합자산자투자신탁",
+   "rcept_no": "20260916000156",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KOSPI200인덱스알파증권투자신탁1호[주식-파생형]",
+   "rcept_no": "20260916000158",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267526",
+   "corp_name": "마이다스에셋자산운용",
+   "group_key": "마이다스기본적격TDF2040혼합자산자투자신탁",
+   "rcept_no": "20260916000160",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01944312",
+   "corp_name": "AQRUCITSFUNDS",
+   "group_key": "에이큐알유씨츠펀드(AQRUCITSFunds)",
+   "rcept_no": "20260916000164",
+   "grade": null,
+   "is_etf": false,
+   "counts": [
+    8,
+    2,
+    0,
+    0
+   ],
+   "excluded": "등급 없음(FOREIGN_UMBRELLA)"
+  },
+  {
+   "corp_code": "00267526",
+   "corp_name": "마이다스에셋자산운용",
+   "group_key": "마이다스기본적격TDF2050혼합자산자투자신탁",
+   "rcept_no": "20260916000165",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO전략적인컴증권자투자신탁[채권혼합_재간접형](UH)",
+   "rcept_no": "20260916000180",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267526",
+   "corp_name": "마이다스에셋자산운용",
+   "group_key": "마이다스기본적격TDF2060혼합자산자투자신탁",
+   "rcept_no": "20260916000182",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO분산투자증권투자신탁(USD)[채권_재간접형]",
+   "rcept_no": "20260916000183",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리PIMCO글로벌투자등급증권자투자신탁[채권_재간접형](H)",
+   "rcept_no": "20260916000184",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리본토벨글로벌하이플러스증권자투자신탁(UH)(채권-재간접형)",
+   "rcept_no": "20260916000186",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성아문디유럽중소형증권자투자신탁UH[주식-재간접형]",
+   "rcept_no": "20260916000188",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성코스닥150인덱스증권투자신탁[주식-파생형]",
+   "rcept_no": "20260916000190",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성글로벌EMP적격TDF2040증권자투자신탁[주식혼합-재간접형]",
+   "rcept_no": "20260916000193",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성픽테로보틱스증권자투자신탁UH[주식-재간접형]",
+   "rcept_no": "20260916000197",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성KOSPI200인버스인덱스증권투자신탁1호[채권-파생형]",
+   "rcept_no": "20260916000201",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성글로벌클린에너지30증권자투자신탁1호[채권혼합]",
+   "rcept_no": "20260916000215",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화인컴플러스10증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260916000336",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화코리아레전드60증권자투자신탁(주식혼합)",
+   "rcept_no": "20260916000339",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243395",
+   "corp_name": "한화자산운용",
+   "group_key": "한화에너지인프라MLP특별자산자투자회사(인프라-재간접형)",
+   "rcept_no": "20260916000341",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-Amundi100년기업그린코리아증권투자신탁[주식]",
+   "rcept_no": "20260917000012",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-AmundiUSD초단기채권증권자투자신탁(USD)[채권]",
+   "rcept_no": "20260917000015",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-AmundiUSD초단기채권증권자투자신탁(UH)[채권]",
+   "rcept_no": "20260917000017",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00453804",
+   "corp_name": "엔에이치아문디자산운용",
+   "group_key": "NH-Amundi글로벌웰스&헬스증권자투자신탁2호(H)[주식]",
+   "rcept_no": "20260917000018",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00564030",
+   "corp_name": "한국투자밸류자산운용",
+   "group_key": "한국밸류지속성장ESG증권자투자신탁(주식)",
+   "rcept_no": "20260918000021",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한SOL글로벌DRAM반도체플러스증권상장지수투자신탁[주식]",
+   "rcept_no": "20260918000022",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움글로벌구독경제증권자투자신탁2호(UH)[주식]",
+   "rcept_no": "20260918000027",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움연금장대트리플플러스전환형증권자투자신탁1호[채권혼합]",
+   "rcept_no": "20260918000034",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00188380",
+   "corp_name": "유진자산운용",
+   "group_key": "유진챔피언초단기채혼합자산투자신탁",
+   "rcept_no": "20260918000038",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한더드림코브릭스증권자투자신탁1호(H)[주식]",
+   "rcept_no": "20260918000040",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한배당쏠쏠증권자투자신탁1호[주식]",
+   "rcept_no": "20260918000042",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한해피라이프연금증권전환형자투자신탁1호[주식]",
+   "rcept_no": "20260918000049",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한엄마사랑어린이적립식증권자투자신탁1호[주식]",
+   "rcept_no": "20260918000052",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한좋은아침희망증권자투자신탁1호[주식]",
+   "rcept_no": "20260918000054",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움KIWOOM미국달러선물특별자산상장지수투자신탁[미국달러-파생형]",
+   "rcept_no": "20260918000056",
+   "grade": 4,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK단기국공채업코리아20증권자투자신탁[채권혼합]",
+   "rcept_no": "20260918000075",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00685935",
+   "corp_name": "케이씨지아이자산운용",
+   "group_key": "KCGI글로벌성장기반증권자투자신탁[주식]",
+   "rcept_no": "20260918000080",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK평생설계연금증권전환형자투자신탁[주식혼합]",
+   "rcept_no": "20260918000082",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00685935",
+   "corp_name": "케이씨지아이자산운용",
+   "group_key": "KCGI코리아증권자투자신탁1호[채권]",
+   "rcept_no": "20260918000084",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    7,
+    3,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한S-MORE증권자투자신탁[주식]",
+   "rcept_no": "20260918000118",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한옵티마포트폴리오증권자투자신탁1호[채권혼합]",
+   "rcept_no": "20260918000119",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한재형좋은아침희망60증권자투자신탁[주식혼합]",
+   "rcept_no": "20260918000121",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한좋은아침희망소득공제장기50증권전환형자투자신탁[채권혼합]",
+   "rcept_no": "20260918000123",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한좋은아침희망소득공제장기증권전환형자투자신탁[주식]",
+   "rcept_no": "20260918000124",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한퇴직연금좋은아침희망40증권자투자신탁[채권혼합]",
+   "rcept_no": "20260918000125",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움차세대작은거인증권자투자신탁2호[주식]",
+   "rcept_no": "20260918000126",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한패러다임코리아증권자투자신탁2호[주식]",
+   "rcept_no": "20260918000128",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움차세대작은거인증권자투자신탁3호[주식]",
+   "rcept_no": "20260918000129",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움KIWOOM200TotalReturn증권상장지수투자신탁[주식]",
+   "rcept_no": "20260918000133",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한BEST장기주택마련증권자투자신탁1호[주식혼합]",
+   "rcept_no": "20260918000134",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움차세대작은거인증권자투자신탁1호[주식]",
+   "rcept_no": "20260918000135",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성알아서글로벌주도테마EMP목표전환형증권투자신탁4호[채권혼합-재간접형](전환완료일이후)삼성알아서글로벌주도테마EMP목표전환형증권투자신탁4호[채권-재간접형]",
+   "rcept_no": "20260918000136",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK업코리아증권자투자신탁2호[주식]",
+   "rcept_no": "20260918000137",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움차세대작은거인50증권자투자신탁1호[채권혼합]",
+   "rcept_no": "20260918000139",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움차세대작은거인장기소득공제증권자투자신탁[주식혼합]",
+   "rcept_no": "20260918000143",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한아름다운SRI증권자투자신탁2호[주식]",
+   "rcept_no": "20260918000144",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK평생설계연금증권전환형자투자신탁[주식]",
+   "rcept_no": "20260918000146",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK업코리아증권자투자신탁1호[주식]",
+   "rcept_no": "20260918000151",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한좋은아침코어셀렉션플러스증권자투자신탁1호[주식]",
+   "rcept_no": "20260918000152",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBKIBK코스피액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260918000154",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한패러다임코리아증권자투자신탁[주식]",
+   "rcept_no": "20260918000155",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한프레스티지고배당증권자투자신탁1호[주식]",
+   "rcept_no": "20260918000159",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한프레스티지적립식안정형증권자투자신탁1호[채권혼합]",
+   "rcept_no": "20260918000161",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한BEST개인용MMF1호",
+   "rcept_no": "20260918000389",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": "대표 문서 동률(AMBIGUOUS_DOCUMENT)"
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한아름다운SRI증권자투자신탁1호[주식]",
+   "rcept_no": "20260918000197",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB핵심성장자산배분증권자투자신탁(주식혼합)",
+   "rcept_no": "20260918000206",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB그로스포커스증권자투자신탁(주식)",
+   "rcept_no": "20260918000209",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB사과나무증권자투자신탁1호(주식)",
+   "rcept_no": "20260918000242",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB성장포커스증권자투자신탁(주식)",
+   "rcept_no": "20260918000245",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한개인용MMF2호",
+   "rcept_no": "20260918000246",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB그린성장포커스증권자투자신탁(주식)",
+   "rcept_no": "20260918000251",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB그로스적립식증권자투자신탁1호(주식)",
+   "rcept_no": "20260918000254",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB업종대표주증권자투자신탁1호(주식)",
+   "rcept_no": "20260918000258",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB글로벌AI밸류체인ETF모아드림EMP증권투자신탁(주식-재간접형)",
+   "rcept_no": "20260918000260",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB미국핵심ETF모아드림EMP증권투자신탁(주식-재간접형)",
+   "rcept_no": "20260918000266",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB미국고배당ETF모아드림EMP증권투자신탁(주식-재간접형)",
+   "rcept_no": "20260918000268",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한글로벌EMP증권자투자신탁1호[주식-재간접형]",
+   "rcept_no": "20260918000269",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KBRISE미국반도체인버스증권상장지수투자신탁(주식-파생형)(합성H)",
+   "rcept_no": "20260918000271",
+   "grade": 1,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한BEST신종법인용MMFGS-2호",
+   "rcept_no": "20260918000285",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한개인용MMF1호",
+   "rcept_no": "20260918000308",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한패러다임코리아30증권자투자신탁[채권혼합]",
+   "rcept_no": "20260918000312",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한패러다임코리아30증권자투자신탁3호[채권혼합]",
+   "rcept_no": "20260918000337",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한패러다임코리아30증권자투자신탁2호[채권혼합]",
+   "rcept_no": "20260918000352",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한패러다임코리아50증권자투자신탁[채권혼합]",
+   "rcept_no": "20260918000361",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한신종개인용MMF",
+   "rcept_no": "20260918000381",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한패러다임코리아증권자투자신탁4호[주식]",
+   "rcept_no": "20260918000387",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한패러다임코리아증권자투자신탁3호[주식]",
+   "rcept_no": "20260918000479",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한해피라이프연금글로벌ETF증권전환형자투자신탁1호[주식-재간접형]",
+   "rcept_no": "20260918000492",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한마음편한적격TDF2045증권자투자신탁(UH)[주식혼합-재간접형]",
+   "rcept_no": "20260918000497",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한마음편한적격TDF2050증권자투자신탁(UH)[주식혼합-재간접형]",
+   "rcept_no": "20260918000498",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한마음편한적격TDF2055증권자투자신탁(UH)[주식혼합-재간접형]",
+   "rcept_no": "20260918000499",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DB지수연계증권투자신탁KSE-31호(온라인전용)[ELS-파생형]",
+   "rcept_no": "20260921000010",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한지수연계증권투자신탁K-48호[채권]",
+   "rcept_no": "20260921000049",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "01688896",
+   "corp_name": "삼성FN리츠",
+   "group_key": "삼성에프엔위탁관리부동산투자회사주식회사",
+   "rcept_no": "20260922000056",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    0,
+    0,
+    10,
+    0
+   ],
+   "excluded": "있음+없음 0"
+  },
+  {
+   "corp_code": "00243553",
+   "corp_name": "신한자산운용",
+   "group_key": "신한지수연계하이파이브증권투자신탁K-1호(온라인전용)[채권]",
+   "rcept_no": "20260921000116",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00686776",
+   "corp_name": "BNK자산운용",
+   "group_key": "BNK스팩&공모주30증권투자신탁1호(채권혼합)",
+   "rcept_no": "20260922000003",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00686776",
+   "corp_name": "BNK자산운용",
+   "group_key": "BNK공모주플러스10증권투자신탁1호(채권혼합)",
+   "rcept_no": "20260922000004",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260480",
+   "corp_name": "베어링자산운용",
+   "group_key": "베어링글로벌이머징마켓증권자투자신탁[H](주식-재간접형)",
+   "rcept_no": "20260922000058",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260480",
+   "corp_name": "베어링자산운용",
+   "group_key": "베어링글로벌이머징마켓증권자투자신탁[UH](주식-재간접형)",
+   "rcept_no": "20260922000060",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK퇴직연금밸류40증권자투자신탁[채권혼합]",
+   "rcept_no": "20260922000073",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK밸류코리아증권자투자신탁5호[주식]",
+   "rcept_no": "20260922000094",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00516468",
+   "corp_name": "아이비케이자산운용",
+   "group_key": "IBK골드마이닝증권자투자신탁1호[주식]",
+   "rcept_no": "20260922000104",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DB정통크레딧증권자투자신탁[채권]",
+   "rcept_no": "20260923000004",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241412",
+   "corp_name": "교보자산운용",
+   "group_key": "교보하이코리아증권투자신탁K-1호(주식)",
+   "rcept_no": "20260923000005",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267331",
+   "corp_name": "다올자산운용",
+   "group_key": "다올액티브자산배분형증권자투자회사2호[주식혼합]",
+   "rcept_no": "20260923000006",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB미국ESG배당귀족증권자투자신탁(주식)(H)",
+   "rcept_no": "20260923000007",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241412",
+   "corp_name": "교보자산운용",
+   "group_key": "교보퇴직연금2040증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260923000008",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB스타단기국공채증권자투자신탁(채권)",
+   "rcept_no": "20260923000009",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267331",
+   "corp_name": "다올자산운용",
+   "group_key": "다올액티브자산배분형증권자투자회사3호[주식혼합]",
+   "rcept_no": "20260923000010",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB미국ESG배당귀족증권자투자신탁(주식)(UH)",
+   "rcept_no": "20260923000011",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241412",
+   "corp_name": "교보자산운용",
+   "group_key": "교보중단기우량채ESG증권투자신탁[채권]",
+   "rcept_no": "20260923000012",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB다이나믹적격TDF2060증권자투자신탁(주식혼합-재간접형)",
+   "rcept_no": "20260923000013",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267331",
+   "corp_name": "다올자산운용",
+   "group_key": "다올에버스타증권투자회사[채권혼합]",
+   "rcept_no": "20260923000015",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00251428",
+   "corp_name": "신영자산운용",
+   "group_key": "신영신종개인연금배당60증권전환형자투자신탁(주식혼합)",
+   "rcept_no": "20260923000017",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DB해오름인덱스알파증권투자회사[주식-파생형]",
+   "rcept_no": "20260923000019",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00251428",
+   "corp_name": "신영자산운용",
+   "group_key": "신영법인용MMF제4-26호",
+   "rcept_no": "20260923000022",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋AI퀀트미국투자등급회사채증권자투자신탁(채권)",
+   "rcept_no": "20260923000029",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00241388",
+   "corp_name": "디비자산운용",
+   "group_key": "DB마이티신약포커스바이오액티브증권상장지수투자신탁[주식]",
+   "rcept_no": "20260923000031",
+   "grade": 2,
+   "is_etf": true,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋Eastern유라시아업종대표증권자투자신탁1호(주식)",
+   "rcept_no": "20260923000035",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋MMF1호",
+   "rcept_no": "20260923000049",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋브라질러시아업종대표증권자투자신탁1호(주식)",
+   "rcept_no": "20260923000060",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋BRICs업종대표장기주택마련증권자투자신탁1호(주식)",
+   "rcept_no": "20260923000065",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋연금한국헬스케어증권자투자신탁1호(주식)",
+   "rcept_no": "20260923000069",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋BRICs업종대표증권자투자신탁1호(주식)",
+   "rcept_no": "20260923000074",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋변액보험채권증권투자신탁(채권)",
+   "rcept_no": "20260923000082",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋연금선진시장증권자투자신탁1호(주식-재간접형)",
+   "rcept_no": "20260923000086",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00267331",
+   "corp_name": "다올자산운용",
+   "group_key": "다올배당플러스찬스증권투자신탁[채권혼합]",
+   "rcept_no": "20260923000090",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB타겟리턴적극형OCIO증권투자신탁(혼합-재간접형)",
+   "rcept_no": "20260923000095",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB한국대표그룹주증권자투자신탁(주식)",
+   "rcept_no": "20260923000118",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB스타코리아인덱스증권투자신탁(주식-파생형)",
+   "rcept_no": "20260923000124",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB베트남포커스증권자투자신탁(주식)(H)",
+   "rcept_no": "20260923000141",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋글로벌자산배분밸런스형증권투자신탁(혼합-재간접형)(H)",
+   "rcept_no": "20260923000158",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋글로벌자산배분밸런스형증권투자신탁(혼합-재간접형)(UH)",
+   "rcept_no": "20260923000168",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋인사이트증권자투자신탁1호(주식혼합)",
+   "rcept_no": "20260923000173",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00110918",
+   "corp_name": "대신자산운용",
+   "group_key": "대신배당주증권자투자신탁2호[주식]",
+   "rcept_no": "20260923000195",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자한미어닝포커스증권투자신탁1호(사모투자재간접형)",
+   "rcept_no": "20260923000216",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자한미어닝포커스증권투자신탁2호(사모투자재간접형)",
+   "rcept_no": "20260923000222",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋전략배분적격TDF2055혼합자산자투자신탁",
+   "rcept_no": "20260923000223",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB스타ESG우량중단기채증권자투자신탁(채권)",
+   "rcept_no": "20260923000267",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB퇴직연금성장40증권자투자신탁(채권혼합)",
+   "rcept_no": "20260923000284",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋EasternEURICs업종대표증권자투자신탁1호(주식)",
+   "rcept_no": "20260923000306",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋법인용달러MMF(USD)",
+   "rcept_no": "20260923000311",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋차이나브라질업종대표증권자투자신탁1호(주식)",
+   "rcept_no": "20260923000317",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋차이나코어테크증권자투자신탁(주식)(H)",
+   "rcept_no": "20260923000324",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋차이나코어테크증권자투자신탁(주식)(UH)",
+   "rcept_no": "20260923000332",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00380942",
+   "corp_name": "카디안자산운용",
+   "group_key": "카디안스탠다드플러스증권투자신탁[채권]",
+   "rcept_no": "20260923000368",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00110918",
+   "corp_name": "대신자산운용",
+   "group_key": "대신배당주증권자투자신탁3호[주식]",
+   "rcept_no": "20260923000378",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260480",
+   "corp_name": "베어링자산운용",
+   "group_key": "베어링독일증권자투자신탁[H](주식-재간접형)",
+   "rcept_no": "20260923000416",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260480",
+   "corp_name": "베어링자산운용",
+   "group_key": "베어링독일증권자투자신탁[UH](주식-재간접형)",
+   "rcept_no": "20260923000420",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259776",
+   "corp_name": "미래에셋자산운용",
+   "group_key": "미래에셋국민참여형국민성장혼합자산투자신탁2호(사모투자재간접형)",
+   "rcept_no": "20260928000006",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    9,
+    0,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00104500",
+   "corp_name": "KB자산운용",
+   "group_key": "KB국민참여형국민성장혼합자산투자신탁2호(사모투자재간접형)",
+   "rcept_no": "20260928000007",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00260453",
+   "corp_name": "삼성자산운용",
+   "group_key": "삼성국민참여형국민성장혼합자산투자신탁2호[사모투자재간접형]",
+   "rcept_no": "20260928000029",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움장기코어밸류증권자투자신탁2호[주식]",
+   "rcept_no": "20260928000064",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움장기코어밸류증권자투자신탁3호[주식]",
+   "rcept_no": "20260928000068",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움PTR특허가치나스닥액티브증권자투자신탁(UH)[주식]",
+   "rcept_no": "20260928000073",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움키워드림적격TDF2060증권자투자신탁1호(UH)[주식혼합-재간접형]",
+   "rcept_no": "20260928000076",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움키워드림적격TDF2060증권자투자신탁1호(H)[주식혼합-재간접형]",
+   "rcept_no": "20260928000079",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00120191",
+   "corp_name": "키움투자자산운용",
+   "group_key": "키움프런티어신종법인용MMF1호",
+   "rcept_no": "20260928000080",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00259794",
+   "corp_name": "트러스톤자산운용",
+   "group_key": "트러스톤장기성장퇴직연금증권자투자신탁[주식]",
+   "rcept_no": "20260929000003",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋아시아퀄리티증권투자신탁(채권-재간접형)(H)",
+   "rcept_no": "20260929000013",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00330725",
+   "corp_name": "흥국자산운용",
+   "group_key": "흥국공모주로우볼채움플러스증권투자신탁1호[채권혼합]",
+   "rcept_no": "20260929000014",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    0,
+    1,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋월드골드증권자투자신탁(주식-재간접형)(H)",
+   "rcept_no": "20260929000015",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋월드골드증권자투자신탁(주식-재간접형)(UH)",
+   "rcept_no": "20260929000019",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리미국단기채공모주증권자투자신탁1호(UH)(채권혼합)",
+   "rcept_no": "20260929000024",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋퇴직연금증권자투자신탁1호(채권)",
+   "rcept_no": "20260929000025",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00330725",
+   "corp_name": "흥국자산운용",
+   "group_key": "흥국싱가포르리츠플러스부동산자투자신탁1호(H)[리츠-재간접형]",
+   "rcept_no": "20260929000026",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋퇴직연금40증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260929000031",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋개인연금증권전환형자투자신탁1호(채권)",
+   "rcept_no": "20260929000032",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00631475",
+   "corp_name": "아이엠에셋자산운용",
+   "group_key": "iM에셋개인연금증권전환형자투자신탁1호(채권혼합)",
+   "rcept_no": "20260929000036",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리에이스공모주알파증권투자신탁(채권혼합)",
+   "rcept_no": "20260929000038",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00330725",
+   "corp_name": "흥국자산운용",
+   "group_key": "흥국싱가포르리츠플러스부동산자투자신탁2호(UH)[리츠-재간접형]",
+   "rcept_no": "20260929000041",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리미국단기채공모주증권자투자신탁1호(H)(채권혼합)",
+   "rcept_no": "20260929000050",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00330725",
+   "corp_name": "흥국자산운용",
+   "group_key": "흥국글로벌이노베이션증권자투자신탁1호(H)[주식-재간접형]",
+   "rcept_no": "20260929000056",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리프랭클린테크놀로지증권자투자신탁(UH)(주식-재간접형)",
+   "rcept_no": "20260929000059",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자신종개인연금네비게이터중국본토증권전환형자투자신탁2호H(주식)",
+   "rcept_no": "20260929000066",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리파워연금인덱스증권전환형자투자신탁1호(주식)",
+   "rcept_no": "20260929000070",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00330725",
+   "corp_name": "흥국자산운용",
+   "group_key": "흥국글로벌이노베이션증권자투자신탁2호(UH)[주식-재간접형]",
+   "rcept_no": "20260929000071",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자연금저축롱텀밸류증권자투자신탁(주식)",
+   "rcept_no": "20260929000077",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리다같이국공채법인달러MMF1호(USD)",
+   "rcept_no": "20260929000086",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자삼성그룹증권투자신탁1호(주식)",
+   "rcept_no": "20260929000094",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리큰만족신종MMF6호",
+   "rcept_no": "20260929000112",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리프랭클린테크놀로지증권자투자신탁(H)(주식-재간접형)",
+   "rcept_no": "20260929000113",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00331478",
+   "corp_name": "우리자산운용",
+   "group_key": "우리WON삼성전자현대차채권혼합50증권상장지수투자신탁(채권혼합)",
+   "rcept_no": "20260929000129",
+   "grade": 4,
+   "is_etf": true,
+   "counts": [
+    8,
+    1,
+    0,
+    1
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자골드적립식삼성그룹증권투자신탁1호(주식)",
+   "rcept_no": "20260929000198",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자퇴직연금중소밸류40증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260929000206",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자퇴직연금LCF2010증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260929000217",
+   "grade": 5,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자중소밸류증권자투자신탁(주식)",
+   "rcept_no": "20260929000222",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자퇴직연금삼성그룹40증권자투자신탁1호(채권혼합)",
+   "rcept_no": "20260929000231",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자엄브렐러증권전환형투자신탁1호(채권혼합)",
+   "rcept_no": "20260929000348",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자연금베트남그로스증권자투자신탁(주식)",
+   "rcept_no": "20260929000349",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자EMP글로벌자산배분증권자투자신탁(주식혼합-재간접형)",
+   "rcept_no": "20260929000353",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자EMP글로벌자산배분증권자투자신탁(채권혼합-재간접형)",
+   "rcept_no": "20260929000356",
+   "grade": 4,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자신종개인용MMF10호",
+   "rcept_no": "20260929000361",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자더블라인미국듀얼가치증권자투자신탁H(주식-재간접파생형)",
+   "rcept_no": "20260929000367",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자더블라인미국듀얼가치증권자투자신탁UH(주식-재간접파생형)",
+   "rcept_no": "20260929000372",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자엄브렐러인덱스증권전환형투자신탁1호(주식-파생형)",
+   "rcept_no": "20260929000456",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자엄브렐러리버스인덱스증권전환형투자신탁1호(주식-파생형)",
+   "rcept_no": "20260929000463",
+   "grade": 1,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자법인용달러MMF(USD)",
+   "rcept_no": "20260929000469",
+   "grade": 6,
+   "is_etf": false,
+   "counts": [
+    10,
+    0,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자차이나항셍테크증권자투자신탁H(주식)",
+   "rcept_no": "20260929000475",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자차이나항셍테크증권자투자신탁UH(주식)",
+   "rcept_no": "20260929000481",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자글로벌브랜드파워증권자투자신탁(주식혼합)",
+   "rcept_no": "20260929000484",
+   "grade": 3,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  },
+  {
+   "corp_code": "00324548",
+   "corp_name": "한국투자신탁운용",
+   "group_key": "한국투자미국테크스텝업분할매수증권투자신탁(혼합-재간접형)",
+   "rcept_no": "20260929000488",
+   "grade": 2,
+   "is_etf": false,
+   "counts": [
+    9,
+    1,
+    0,
+    0
+   ],
+   "excluded": null
+  }
+ ],
+ "models": {
+  "A": {
+   "columns": [
+    "절편",
+    "등급2",
+    "등급3",
+    "등급4",
+    "등급5",
+    "등급6",
+    "ETF"
+   ],
+   "coef": [
+    0.026465870600736355,
+    0.018590489625459825,
+    -0.005111126544206522,
+    -0.006500354400523375,
+    0.0036779139898747686,
+    -0.015540674890068128,
+    0.03779530294396285
+   ],
+   "dropped_collinear": [],
+   "r2": 0.17624167352480846
+  },
+  "B": {
+   "columns": [
+    "절편",
+    "등급2",
+    "등급3",
+    "등급4",
+    "등급5",
+    "등급6",
+    "ETF",
+    "운용사:00110918",
+    "운용사:00120191",
+    "운용사:00170460",
+    "운용사:00188380",
+    "운용사:00241388",
+    "운용사:00241412",
+    "운용사:00243395",
+    "운용사:00243553",
+    "운용사:00251428",
+    "운용사:00259776",
+    "운용사:00259794",
+    "운용사:00260453",
+    "운용사:00260480",
+    "운용사:00260514",
+    "운용사:00267331",
+    "운용사:00267526",
+    "운용사:00314790",
+    "운용사:00324548",
+    "운용사:00324830",
+    "운용사:00326272",
+    "운용사:00330725",
+    "운용사:00331478",
+    "운용사:00380942",
+    "운용사:00419484",
+    "운용사:00453804",
+    "운용사:00501545",
+    "운용사:00516468",
+    "운용사:00564030",
+    "운용사:00631475",
+    "운용사:00685935",
+    "운용사:00686776",
+    "운용사:00695394",
+    "운용사:01107586",
+    "운용사:01194731"
+   ],
+   "coef": [
+    0.027122905630511465,
+    0.017024772767228222,
+    0.007735241985302806,
+    0.0031663443928564034,
+    0.01604445638345466,
+    -0.0022320525032395746,
+    0.023595690773632397,
+    -0.027122905630511465,
+    -0.035807614980561724,
+    -0.027122905630511458,
+    -0.03514513382223879,
+    -0.031199272452908287,
+    -0.03785626594878113,
+    -0.046162428416669926,
+    0.007053812504797029,
+    -0.03586886498652977,
+    -0.018847592314666057,
+    -0.03207737488007095,
+    0.046883855293910245,
+    -0.02154703934255983,
+    0.051267407987238174,
+    -0.03836068860866538,
+    -0.00762907067602479,
+    -0.027122905630511458,
+    -0.006172859213377093,
+    0.07129392217306037,
+    -0.027184740261541468,
+    -0.030850271303203874,
+    -0.014961380183017074,
+    -0.03996291307709894,
+    -0.02712290563051147,
+    -0.03584433535771751,
+    -0.027122905630511458,
+    0.021022963939892655,
+    0.05585232160226032,
+    0.01080303492428122,
+    0.08350449877889868,
+    -0.04316736201396612,
+    -0.03451926576250579,
+    -0.02712290563051145,
+    0.056987369878437034
+   ],
+   "dropped_collinear": [],
+   "r2": 0.5329915645862275
+  }
+ },
+ "strata": {
+  "key": [
+   "grade",
+   "is_etf"
+  ],
+  "min_funds": 30
+ }
+}
