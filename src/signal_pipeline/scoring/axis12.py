@@ -483,6 +483,9 @@ def compute(text: str, structure: Mapping, an: Analyzer) -> dict:
 
 # ---- 새 문서에만 적용하는 검사 ----
 
+# 표제를 못 읽은 부는 누락 비율의 분모에서도 빠지므로 따로 확인한다. v0 입력 중 부가 있는 499개는 모두 제1부·제2부가 있다
+REQUIRED_PARTS = {1, 2}
+
 
 def uncovered_part_ratio(structure: Mapping) -> float | None:
     """부 범위 중 계산에 들어간 본문 절에 들지 않은 비율. 부 정보가 없으면 None."""
@@ -506,15 +509,17 @@ def check_new_document(result: Mapping, structure: Mapping) -> dict:
     """새 문서 검사를 적용한 새 결과. 판정 불가인 지표는 값을 비우고 분자·분모는 남긴다.
 
     - 부 정보가 없으면 본문 누락을 확인할 수 없어 전부 판정 불가(HEADINGS_NOT_FOUND)
-    - 본문 절에 들지 않은 비율이 기준보다 크면 전부 판정 불가(SOURCE_SECTION_MISSING)
+    - 제1부나 제2부를 찾지 못했거나, 본문 절에 들지 않은 비율이 기준보다 크면
+      전부 판정 불가(SOURCE_SECTION_MISSING)
     - 문장·명사·700선 용어가 0개면 그 수를 분모로 쓰는 지표가 판정 불가(ZERO_DENOMINATOR)
     - 2-1과 2-2 중 하나라도 판정 불가면 축 2도 판정 불가
     v0 결과에는 적용하지 않는다.
     """
     ratio = uncovered_part_ratio(structure)
+    found_parts = {p["part_seq"] for p in structure["parts"]}
     if ratio is None:
         whole = HEADINGS_NOT_FOUND
-    elif ratio > MAX_UNCOVERED_PART_RATIO:
+    elif not REQUIRED_PARTS <= found_parts or ratio > MAX_UNCOVERED_PART_RATIO:
         whole = SOURCE_SECTION_MISSING
     else:
         whole = None
@@ -613,7 +618,7 @@ def compare(v0: Mapping[str, Mapping], results: Mapping[str, Mapping]) -> dict:
         limit = RATIO_TOLERANCE if c in RATIO_COLUMNS else 0.0
         diffs = {r: column_diff(c, v0[r][c], results[r][c]) for r in results}
         report[c] = {
-            "mismatch": [r for r, d in diffs.items() if d is None or d > limit],
+            "mismatch": [r for r, d in diffs.items() if d is None or not d <= limit],
             "max_diff": max((d for d in diffs.values() if d is not None), default=0.0),
         }
     return report

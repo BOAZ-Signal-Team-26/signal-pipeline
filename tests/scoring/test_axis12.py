@@ -71,7 +71,10 @@ def section(text: str, title: str, body: str) -> dict:
 
 
 def make_structure(text: str, sections=(), blocks=(), parts=None, **extra) -> dict:
-    whole = [{"char_start": 0, "char_end": len(text)}]
+    whole = [
+        {"part_seq": 1, "char_start": 0, "char_end": len(text)},
+        {"part_seq": 2, "char_start": len(text), "char_end": len(text)},
+    ]
     return {
         "table_split_status": "OK",
         "page_starts": [0],
@@ -180,7 +183,11 @@ def test_english_term_counted_only_as_occurrence(an):
     got = axis12.term_density(an, text, tokenize_lines(an.kiwi, text))
     assert (got["term_types"], got["noun_types"]) == (1, 1)
     assert got["english_term_count"] == 2
-    assert got["term_density_1000"] is None  # 1,000어절 미만
+
+    for words, density in ((999, None), (1000, 1.0)):
+        text = "환매 " * words
+        got = axis12.term_density(an, text, tokenize_lines(an.kiwi, text))
+        assert got["term_density_1000"] == density
 
 
 def test_fixed_length_density_drops_short_tail(an):
@@ -219,8 +226,12 @@ def test_glossary_uses_last_heading():
 
 
 def test_parts_only_document(an):
-    text = "표지\n제1부 모집\n환매는 투자자가 신청한다."
-    parts = [{"char_start": text.index("제1부"), "char_end": len(text)}]
+    text = "표지\n제1부 모집\n서류를 낸다.\n제2부 펀드\n환매는 투자자가 신청한다."
+    first, second = text.index("제1부"), text.index("제2부")
+    parts = [
+        {"part_seq": 1, "char_start": first, "char_end": second},
+        {"part_seq": 2, "char_start": second, "char_end": len(text)},
+    ]
     structure = make_structure(text, parts=parts)
     got = compute(text, structure, an)
     assert (got["body_source"], got["note"]) == ("parts", axis12.PARTS_NOTE)
@@ -287,6 +298,20 @@ def test_new_document_missing_body(an):
     }
     assert after["axis2_raw"] is None and after["sentences"] == before["sentences"]
 
+    for extra, reason in ((1, None), (2, SOURCE_SECTION_MISSING)):  # 9.1%, 16.7%
+        padded = "가" * 10 + "나" * extra
+        near = make_structure(padded, [{**kept[0], "char_start": 0, "char_end": 10}])
+        checked = check_new_document(before, near)
+        assert checked["asl_reason_code"] == reason
+
+    # 제1부 표제를 못 읽으면 누락 비율은 0이어도 판정 불가
+    only_second = make_structure(
+        text, kept, parts=[{**full["parts"][0], "part_seq": 2}]
+    )
+    assert uncovered_part_ratio(only_second) == 0
+    after = check_new_document(before, only_second)
+    assert after["asl_reason_code"] == SOURCE_SECTION_MISSING
+
     no_parts = make_structure(text, kept, parts=[])
     after = check_new_document(compute(text, no_parts, an), no_parts)
     assert after["asl_reason_code"] == HEADINGS_NOT_FOUND
@@ -305,5 +330,7 @@ def test_compare_reports_mismatch():
     assert not any(r["mismatch"] for r in axis12.compare(v0, same).values())
     other = {"1": {"asl": 2.1, "sentences": None, "unexplained_terms": ["환매"]}}
     assert all(r["mismatch"] == ["1"] for r in axis12.compare(v0, other).values())
+    nan = {"1": {**same["1"], "asl": float("nan")}}
+    assert axis12.compare(v0, nan)["asl"]["mismatch"] == ["1"]
     with pytest.raises(ValueError, match="계산하지 않는 v0 칼럼"):
         axis12.compare({"1": {"모르는칼럼": ""}}, same)
