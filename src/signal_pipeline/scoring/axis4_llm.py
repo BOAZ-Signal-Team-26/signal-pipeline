@@ -41,6 +41,12 @@ def check_budget(budget_usd: float | None) -> float:
     return budget_usd
 
 
+def check_raw_dir(path: Path | None) -> None:
+    """응답 원문 폴더가 비었거나 아직 없어야 통과. 비용을 쓴 뒤 write_new에서 멈추지 않게 호출 전에 부른다."""
+    if path and path.exists() and (not path.is_dir() or any(path.iterdir())):
+        raise ValueError(f"--save-raw는 새 폴더이거나 빈 폴더여야 함: {path}")
+
+
 def fee_table_for(
     rows: Sequence[Mapping],
     work: Path,

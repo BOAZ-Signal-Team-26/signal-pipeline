@@ -135,6 +135,26 @@ def test_out_inside_raw_root_refused(tmp_path):
     assert not N._inside(tmp_path / "b.json", None)
 
 
+@pytest.mark.parametrize("option", ["--out", "--save-raw"])
+def test_existing_output_refused_before_scoring(tmp_path, monkeypatch, option):
+    """결과 파일이나 응답 원문 폴더에 이전 실행 결과가 있으면 채점(유료 호출) 전에 끝낸다."""
+    pdf = tmp_path / "a.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    old = tmp_path / "raw/fee_structure/attempt-1.json"
+    old.parent.mkdir(parents=True)
+    old.write_bytes(b"old")
+    target = old if option == "--out" else tmp_path / "raw"
+    called = []
+    monkeypatch.setattr(N, "score_pdf", lambda *a, **k: called.append(a))
+    monkeypatch.delenv("RAW_ROOT", raising=False)
+    argv = ["axis4_new", str(pdf), "--with-llm", "--budget-usd", "0.1"]
+    monkeypatch.setattr("sys.argv", [*argv, option, str(target)])
+
+    assert N.main() == 2
+    assert called == []
+    assert old.read_bytes() == b"old"
+
+
 @pytest.mark.skipif(
     not RAW_ROOT
     or not (Path(RAW_ROOT) / "raw/dart/20260901000010/body_pdf__v1.pdf").exists(),

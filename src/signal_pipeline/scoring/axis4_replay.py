@@ -274,6 +274,9 @@ def fresh(
 
     from signal_pipeline.scoring import axis4_llm, axis4_new
 
+    if sample < 1:
+        raise ValueError(f"--sample은 1 이상이어야 함: {sample}")
+    axis4_llm.check_raw_dir(save_raw)
     keywords_for(header)
     picked = fresh_sample(docs, data_root, sample)
     pairs, done, diffs, stopped_at = [], [], [], None
@@ -357,7 +360,9 @@ def main() -> int:
     ap.add_argument("--sample", type=int, default=50, help="fresh: 문서 수")
     ap.add_argument("--budget-usd", type=float, help="fresh: 전체 비용 상한(USD)")
     ap.add_argument(
-        "--save-raw", type=Path, help="fresh: 응답 원문 저장 폴더(signal-data 밖)"
+        "--save-raw",
+        type=Path,
+        help="fresh: 응답 원문 저장 폴더(signal-data 밖, 새 폴더나 빈 폴더)",
     )
     args = ap.parse_args()
     path = snapshot_path(args.data_root, args.run_id)

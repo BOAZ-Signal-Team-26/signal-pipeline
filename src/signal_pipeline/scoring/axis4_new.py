@@ -354,7 +354,7 @@ def main() -> int:
     ap.add_argument(
         "--save-raw",
         type=Path,
-        help="--with-llm 응답 원문 저장 폴더(진단용, 새 파일만)",
+        help="--with-llm 응답 원문 저장 폴더(진단용, 새 폴더나 빈 폴더)",
     )
     args = ap.parse_args()
     if not args.pdf.is_file():
@@ -364,9 +364,13 @@ def main() -> int:
     if any(p and _inside(p, root) for p in (args.out, args.save_raw)):
         print("--out·--save-raw는 signal-data(RAW_ROOT) 밖이어야 함", file=sys.stderr)
         return 2
+    if args.out and args.out.exists():
+        print(f"--out 파일이 이미 있음: {args.out}", file=sys.stderr)
+        return 2
     try:
         if args.with_llm:
             axis4_llm.check_budget(args.budget_usd)
+            axis4_llm.check_raw_dir(args.save_raw)
         result = score_pdf(args.pdf, args)
     except (ValueError, RuntimeError) as error:
         print(f"오류: {error}", file=sys.stderr)

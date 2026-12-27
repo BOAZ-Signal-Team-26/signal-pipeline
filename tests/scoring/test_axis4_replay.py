@@ -124,3 +124,36 @@ def test_fresh_continues_after_extraction_failure(tmp_path, monkeypatch):
     assert all(m["llm_fields"] == {} for m in failed)
     assert all(m["extraction"]["status"] != "EXTRACT_OK" for m in failed)
     assert all(m["extraction"]["reason"] for m in failed)
+
+
+def _refuse_paid_calls(monkeypatch):
+    def fail(*args, **kwargs):
+        raise AssertionError("유료 호출 준비까지 진행됨")
+
+    monkeypatch.setattr(axis4_llm, "make_context", fail)
+    return {"keyword_asset": {"sha256": axis4_new.OFFICIAL_KEYWORD_SHA}}
+
+
+@pytest.mark.parametrize("sample", [0, -1])
+def test_fresh_refuses_non_positive_sample(tmp_path, monkeypatch, sample):
+    header = _refuse_paid_calls(monkeypatch)
+    with pytest.raises(ValueError, match="--sample"):
+        RP.fresh(header, [], tmp_path, sample=sample, budget_usd=0.1)
+
+
+def test_fresh_refuses_used_raw_dir(tmp_path, monkeypatch):
+    header = _refuse_paid_calls(monkeypatch)
+    raw = tmp_path / "raw-out"
+    (raw / "2026").mkdir(parents=True)
+    with pytest.raises(ValueError, match="--save-raw"):
+        RP.fresh(header, [], tmp_path, sample=1, budget_usd=0.1, save_raw=raw)
+
+
+def test_raw_dir_new_or_empty_allowed(tmp_path):
+    axis4_llm.check_raw_dir(None)
+    axis4_llm.check_raw_dir(tmp_path / "new")
+    axis4_llm.check_raw_dir(tmp_path)
+    file = tmp_path / "file"
+    file.write_bytes(b"")
+    with pytest.raises(ValueError, match="--save-raw"):
+        axis4_llm.check_raw_dir(file)
