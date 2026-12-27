@@ -686,6 +686,7 @@ uv run python -m signal_pipeline.scoring.new_doc 투자설명서.pdf \
 - 접수한 뒤 실패한 이유는 `error.code`로 낸다: `TOO_MANY_PAGES`(300쪽 초과), `TIMEOUT`(10분 초과), `SCORING_FAILED`
 - `DONE`이어도 채점이 일부만 됐을 수 있다. 화면은 결과의 `disclosure.state`, `reading.state`, `llm.state`를 함께 확인한다. 글자를 읽을 수 없는 PDF는 `DONE`이고 `extraction.status`가 `EXTRACT_OK`가 아니다
 - LLM 비용: 문서당 0.05달러를 먼저 잡고 끝나면 실제 비용으로 바꾼다. 날짜(한국 시각)별 금액을 파일에 남겨 서버를 다시 시작해도 이어진다. 채점이 비정상으로 끝나면 먼저 잡은 0.05달러가 그대로 남는다
+- 하루 상한은 1달러로 운영하고, 2027년 1월 18~23일에는 하루 상한을 적용하지 않는다(12월 27일 PM 결정). 이 기간에도 문서당 0.05달러 상한과 사용액 기록은 유지한다
 - 올린 PDF는 채점이 끝나면 지운다. 결과는 서버 메모리에 최근 20건만 두며, 서버를 다시 시작하면 사라진다
 - 배포할 때 지킬 것: systemd로 실행하고 `PrivateTmp=yes`를 켠다(`KillMode`는 기본값). 서버를 끄면 채점 프로세스와 임시 파일이 함께 정리된다. 서버 접속은 CloudFront에서 오는 것만 허용한다
 - 서버 프로세스는 1개만 띄운다. 설정이 빠졌거나 700선 파일의 내용이 다르면 서버가 시작하지 않는다. 환경 변수는 `new_doc_api.py` 머리말 참고

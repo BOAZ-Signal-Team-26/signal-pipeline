@@ -227,3 +227,33 @@ def test_bedrock_key_is_passed_only_when_used(serve, monkeypatch):
         client = serve(daily_usd=usd)
         _wait(client, _submit(client).json()["id"])
     assert [S.TOKEN_ENV in env for _, env in serve.commands] == [False, True]
+
+
+@pytest.mark.parametrize(
+    ("today", "accepted"),
+    [
+        ("2027-01-17", False),
+        ("2027-01-18", True),
+        ("2027-01-23", True),
+        ("2027-01-24", False),
+    ],
+)
+def test_no_daily_limit_only_in_given_days(tmp_path, monkeypatch, today, accepted):
+    class Clock(S.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls.fromisoformat(f"{today}T12:00:00+09:00")
+
+    monkeypatch.setattr(S, "datetime", Clock)
+    days = S.parse_days("2027-01-18/2027-01-23")
+    budget = S.DailyBudget(tmp_path, S.DOCUMENT_USD, days)
+    assert budget.reserve() == today
+    assert (budget.reserve() == today) is accepted
+    spent = json.loads((tmp_path / "daily_cost.json").read_text())
+    assert spent[today] == pytest.approx(S.DOCUMENT_USD * (2 if accepted else 1))
+
+
+@pytest.mark.parametrize("text", ["2027-01-18", "2027-01-23/2027-01-18", "1/18~1/23"])
+def test_bad_no_limit_days_stop_the_server(text):
+    with pytest.raises(ValueError):
+        S.parse_days(text)

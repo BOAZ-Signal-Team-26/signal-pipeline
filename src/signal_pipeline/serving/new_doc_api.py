@@ -8,7 +8,8 @@
 - 올린 PDF와 결과 파일은 임시 폴더에 두고 채점이 끝나면 지운다
 
 환경 변수: SIGNAL_API_PASSWORD(12자 이상), SIGNAL_API_TERMS, SIGNAL_API_KIWI_DICT, SIGNAL_API_STATE_DIR,
-  SIGNAL_API_DAILY_USD(하루 LLM 비용 상한. 0이면 LLM을 부르지 않음), AWS_BEARER_TOKEN_BEDROCK(LLM을 켤 때)
+  SIGNAL_API_DAILY_USD(하루 LLM 비용 상한. 0이면 LLM을 부르지 않음), AWS_BEARER_TOKEN_BEDROCK(LLM을 켤 때),
+  SIGNAL_API_NO_LIMIT_DAYS(선택. 하루 상한을 적용하지 않는 기간. 예: 2027-01-18/2027-01-23, 양 끝 날짜 포함)
 사용: uv run python -m signal_pipeline.serving.new_doc_api [--host 127.0.0.1] [--port 8000]
 """
 
@@ -27,7 +28,7 @@ import threading
 import uuid
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
@@ -75,6 +76,7 @@ class Settings:
     kiwi_dict: Path
     state_dir: Path
     daily_usd: float
+    no_limit_days: tuple[date, date] | None = None
 
 
 @dataclass(frozen=True)
@@ -83,6 +85,14 @@ class Job:
     step: str | None = None
     result: dict | None = None
     error: str | None = None
+
+
+def parse_days(text: str) -> tuple[date, date]:
+    """「시작일/종료일」. 형식이 다르거나 순서가 바뀌면 ValueError."""
+    first, last = map(date.fromisoformat, text.split("/"))
+    if first > last:
+        raise ValueError(f"종료일이 시작일보다 빠름: {text}")
+    return first, last
 
 
 def load_settings(env: Mapping[str, str]) -> Settings:
@@ -99,6 +109,9 @@ def load_settings(env: Mapping[str, str]) -> Settings:
         kiwi_dict=Path(env["SIGNAL_API_KIWI_DICT"]),
         state_dir=Path(env["SIGNAL_API_STATE_DIR"]),
         daily_usd=float(env["SIGNAL_API_DAILY_USD"]),
+        no_limit_days=parse_days(days)
+        if (days := env.get("SIGNAL_API_NO_LIMIT_DAYS"))
+        else None,
     )
     if len(settings.password) < MIN_PASSWORD or not settings.password.isascii():
         raise ValueError(
@@ -119,10 +132,16 @@ class DailyBudget:
     파일에 남기므로 서버를 다시 시작해도 0으로 돌아가지 않는다. 채점이 비정상으로 끝나면 먼저 더한 금액이 남는다.
     """
 
-    def __init__(self, state_dir: Path, limit: float) -> None:
+    def __init__(
+        self,
+        state_dir: Path,
+        limit: float,
+        no_limit_days: tuple[date, date] | None = None,
+    ) -> None:
         state_dir.mkdir(parents=True, exist_ok=True)
         self._path = state_dir / "daily_cost.json"
         self._limit = limit
+        self._no_limit_days = no_limit_days
         self._lock = threading.Lock()
         self._read()  # 파일이 손상됐으면 서버를 띄울 때 멈춘다
 
@@ -139,9 +158,12 @@ class DailyBudget:
 
     def reserve(self) -> str | None:
         """예산을 잡은 날짜. 하루 상한을 넘으면 None."""
-        day = datetime.now(KST).date().isoformat()
+        today = datetime.now(KST).date()
+        day = today.isoformat()
+        days = self._no_limit_days
+        limit = math.inf if days and days[0] <= today <= days[1] else self._limit
         with self._lock:
-            if self._read().get(day, 0.0) + DOCUMENT_USD > self._limit + 1e-9:
+            if self._read().get(day, 0.0) + DOCUMENT_USD > limit + 1e-9:
                 return None
             self._add(day, DOCUMENT_USD)
         return day
@@ -156,7 +178,9 @@ class Scorer:
 
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
-        self._budget = DailyBudget(settings.state_dir, settings.daily_usd)
+        self._budget = DailyBudget(
+            settings.state_dir, settings.daily_usd, settings.no_limit_days
+        )
         self._slot = threading.Lock()
         self._jobs: dict[str, Job] = {}
 
