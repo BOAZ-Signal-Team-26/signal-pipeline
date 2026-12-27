@@ -1,6 +1,7 @@
 """축 1·2 원지표 계산 테스트. 단어목록은 직접 만든 가짜이고 700선 원본과 signal-data를 쓰지 않는다."""
 
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -335,3 +336,46 @@ def test_compare_reports_mismatch():
     assert axis12.compare(v0, nan)["asl"]["mismatch"] == ["1"]
     with pytest.raises(ValueError, match="계산하지 않는 v0 칼럼"):
         axis12.compare({"1": {"모르는칼럼": ""}}, same)
+
+
+def _extracted(root: Path, sha: str, key: str) -> Path:
+    folder = root / "derived" / sha / axis12.PARSER_VERSION
+    folder.mkdir(parents=True)
+    body = json.dumps({"source_key": key})
+    (folder / "structure.json").write_text(body, encoding="utf-8")
+    return folder
+
+
+def test_duplicate_folders_refused(tmp_path):
+    first = _extracted(tmp_path, "a", "1")
+    assert axis12.find_folders(tmp_path) == {"1": first}
+    _extracted(tmp_path, "b", "1")
+    with pytest.raises(ValueError, match="둘 이상"):
+        axis12.find_folders(tmp_path)
+
+
+def _run_main(monkeypatch, root, files, *extra):
+    argv = ["axis12", str(root), "--terms", str(files[0]), "--kiwi-dict", str(files[1])]
+    monkeypatch.setattr("sys.argv", [*argv, *extra])
+    return axis12.main()
+
+
+@pytest.mark.parametrize("limit", ["0", "-1"])
+def test_limit_must_be_positive(tmp_path, monkeypatch, files, limit):
+    with pytest.raises(SystemExit) as error:
+        _run_main(monkeypatch, tmp_path, files, "--limit", limit)
+    assert error.value.code == 2
+
+
+def test_unreadable_document_is_input_error(tmp_path, monkeypatch, files, capsys):
+    """text.txt가 없으면 대조 불일치(1)가 아니라 입력 오류(2)로 끝난다."""
+    _extracted(tmp_path, "a", "1")
+    monkeypatch.setattr(axis12, "check_sha256", lambda *a: None)
+    monkeypatch.setattr(axis12, "read_axis12", lambda path: {"1": {}})
+    monkeypatch.setattr(axis12, "_init_worker", _no_analyzer)
+    assert _run_main(monkeypatch, tmp_path, files, "--workers", "1") == 2
+    assert "text.txt" in capsys.readouterr().err
+
+
+def _no_analyzer(terms: Path, kiwi_dict: Path) -> None:
+    """작업 프로세스에서 700선 원본 없이 시작하게 한다."""

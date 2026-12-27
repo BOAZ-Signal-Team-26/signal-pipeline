@@ -591,11 +591,14 @@ def read_document(folder: Path) -> tuple[str, dict]:
 
 
 def find_folders(data_root: Path) -> dict[str, Path]:
-    """접수번호 → 추출 결과 폴더."""
-    return {
-        json.loads(p.read_text(encoding="utf-8"))["source_key"]: p.parent
-        for p in data_root.glob(f"derived/*/{PARSER_VERSION}/structure.json")
-    }
+    """접수번호 → 추출 결과 폴더. 한 접수번호의 폴더가 둘 이상이면 어느 원본인지 알 수 없어 ValueError."""
+    folders: dict[str, Path] = {}
+    for p in sorted(data_root.glob(f"derived/*/{PARSER_VERSION}/structure.json")):
+        key = json.loads(p.read_text(encoding="utf-8"))["source_key"]
+        if key in folders:
+            raise ValueError(f"추출 폴더가 둘 이상인 접수번호: {key}")
+        folders[key] = p.parent
+    return folders
 
 
 def column_diff(column: str, v0: str, value: object) -> float | None:
@@ -646,6 +649,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, help="v0 앞에서부터 문서 N건만")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
+    if args.limit is not None and args.limit < 1:
+        ap.error("--limit은 1 이상이어야 함")
     try:
         check_sha256(args.terms, TERMS_SHA256)
         check_sha256(args.kiwi_dict, KIWI_DICT_SHA256)
@@ -668,13 +673,20 @@ def main() -> int:
         return 2
 
     done = {}
-    with ProcessPoolExecutor(
-        args.workers, initializer=_init_worker, initargs=(args.terms, args.kiwi_dict)
-    ) as pool:
-        for key, pair in zip(keys, pool.map(_run_folder, [folders[k] for k in keys])):
-            done[key] = pair
-            if len(done) % 50 == 0:
-                print(f"{len(done)}/{len(keys)}", file=sys.stderr, flush=True)
+    try:
+        with ProcessPoolExecutor(
+            args.workers,
+            initializer=_init_worker,
+            initargs=(args.terms, args.kiwi_dict),
+        ) as pool:
+            pairs = pool.map(_run_folder, [folders[k] for k in keys])
+            for key, pair in zip(keys, pairs):
+                done[key] = pair
+                if len(done) % 50 == 0:
+                    print(f"{len(done)}/{len(keys)}", file=sys.stderr, flush=True)
+    except (ValueError, OSError) as error:
+        print(f"입력 오류: {error}", file=sys.stderr)
+        return 2
 
     results = {
         r: not_computed(*V0_NOT_COMPUTED[r], None)
