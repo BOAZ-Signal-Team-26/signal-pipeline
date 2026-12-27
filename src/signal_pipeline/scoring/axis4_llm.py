@@ -41,10 +41,29 @@ def check_budget(budget_usd: float | None) -> float:
     return budget_usd
 
 
+def _under_file(path: Path) -> bool:
+    """상위 경로에 일반 파일이 있어 폴더를 만들 수 없는지."""
+    return any(p.exists() and not p.is_dir() for p in path.resolve().parents)
+
+
 def check_raw_dir(path: Path | None) -> None:
     """응답 원문 폴더가 비었거나 아직 없어야 통과. 비용을 쓴 뒤 write_new에서 멈추지 않게 호출 전에 부른다."""
-    if path and path.exists() and (not path.is_dir() or any(path.iterdir())):
+    if path is None:
+        return
+    if _under_file(path) or (
+        path.exists() and (not path.is_dir() or any(path.iterdir()))
+    ):
         raise ValueError(f"--save-raw는 새 폴더이거나 빈 폴더여야 함: {path}")
+
+
+def check_out_path(out: Path | None, raw_dir: Path | None) -> None:
+    """결과 파일을 끝에 저장할 수 있는 경로여야 통과. check_raw_dir과 같은 이유로 호출 전에 부른다."""
+    if out is None:
+        return
+    if _under_file(out):
+        raise ValueError(f"--out의 상위 경로가 폴더가 아님: {out}")
+    if raw_dir and raw_dir.resolve().is_relative_to(out.resolve()):
+        raise ValueError(f"--out이 --save-raw와 같거나 그 상위 경로임: {out}")
 
 
 def fee_table_for(

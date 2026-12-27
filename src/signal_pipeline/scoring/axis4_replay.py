@@ -191,6 +191,8 @@ def replay(header: dict, docs: list[dict]) -> dict:
     keywords = keywords_for(header)
     mismatches, rows, not_extracted = [], [], 0
     for d in docs:
+        if [e["payload"]["item"] for e in d["expected"]] != list(ITEMS):
+            raise ValueError(f"스냅숏의 공식 판정이 10항목이 아님: {d['rcept_no']}")
         judgments = judge_document(doc_input(d["document_id"], d["input"]), keywords)
         not_extracted += judgments[0].reason_code == "DOCUMENT_NOT_EXTRACTED"
         sections = {s["section_id"]: s for s in d["export_sections"]}
@@ -215,16 +217,24 @@ def replay(header: dict, docs: list[dict]) -> dict:
     out = io.StringIO()
     w = csv.writer(out, lineterminator="\n")
     w.writerow(COLUMNS)
+    csv_error = None
     for n, (rcept, row, sections) in enumerate(rows, 1):
-        w.writerow(_row(n, rcept, row, sections))
+        try:
+            w.writerow(_row(n, rcept, row, sections))
+        except KeyError as error:  # 공식 판정에 없던 근거 절. 판정 불일치에도 잡힌다
+            csv_error = (
+                f"{rcept} {row['score_payload']['item']}: 스냅숏에 없는 절 {error}"
+            )
+            break
     slots = len(docs) * len(ITEMS)
     return {
         "docs": len(docs),
         "slots": slots,
         "equal": slots - len(mismatches),
         "not_extracted_docs": not_extracted,
-        "csv_equal": _sha(out.getvalue().encode("utf-8-sig"))
-        == header["official_csv_sha256"],
+        "csv_equal": csv_error is None
+        and _sha(out.getvalue().encode("utf-8-sig")) == header["official_csv_sha256"],
+        "csv_error": csv_error,
         "mismatches": mismatches[:20],
     }
 

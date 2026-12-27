@@ -190,6 +190,7 @@ def placement_for(
     judgments: Sequence[Judgment],
     *,
     llm_ran: bool,
+    llm_stopped: bool = False,
     grade: int | None,
     etf: bool,
     corp_code: str | None,
@@ -198,6 +199,8 @@ def placement_for(
     """(위치, 위치를 내지 않은 사유). 10항목이 모두 판정됐을 때만 위치를 낸다."""
     if judgments[0].reason_code == "DOCUMENT_NOT_EXTRACTED":
         return None, "NOT_EXTRACTED"
+    if llm_stopped:
+        return None, "LLM_BUDGET_STOPPED"
     if not llm_ran:
         return None, "LLM_NOT_RUN"
     open_items = [j.item for j in judgments if j.status not in JUDGED]
@@ -221,6 +224,7 @@ def score(
     corp_code: str | None,
     llm: Mapping[str, LlmRow],
     llm_ran: bool,
+    llm_stopped: bool = False,
     ref: axis4_reference.Reference,
 ) -> dict:
     """절 행과 추정값 → 판정·절별 묶음·위치. PDF·파일을 다루지 않는 순수 단계."""
@@ -229,6 +233,7 @@ def score(
     place, reason = placement_for(
         judgments,
         llm_ran=llm_ran,
+        llm_stopped=llm_stopped,
         grade=grade["value"],
         etf=etf["value"],
         corp_code=corp_code,
@@ -294,6 +299,7 @@ def score_pdf(pdf: Path, args: argparse.Namespace, client=None, ctx=None) -> dic
         corp_code=args.corp_code,
         llm=llm,
         llm_ran=llm_report["enabled"] and not llm_report.get("stop_reason"),
+        llm_stopped=bool(llm_report.get("stop_reason")),
         ref=ref,
     )
     return {
@@ -368,6 +374,7 @@ def main() -> int:
         print(f"--out 파일이 이미 있음: {args.out}", file=sys.stderr)
         return 2
     try:
+        axis4_llm.check_out_path(args.out, args.save_raw)
         if args.with_llm:
             axis4_llm.check_budget(args.budget_usd)
             axis4_llm.check_raw_dir(args.save_raw)

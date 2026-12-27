@@ -75,10 +75,11 @@ def _judgments(statuses):
     ]
 
 
-def _place(statuses, ref, llm_ran=True):
+def _place(statuses, ref, llm_ran=True, llm_stopped=False):
     return N.placement_for(
         _judgments(statuses),
         llm_ran=llm_ran,
+        llm_stopped=llm_stopped,
         grade=2,
         etf=False,
         corp_code=None,
@@ -88,6 +89,11 @@ def _place(statuses, ref, llm_ran=True):
 
 def test_keyword_only_has_no_placement(ref):
     assert _place([MET] * 10, ref, llm_ran=False) == (None, "LLM_NOT_RUN")
+
+
+def test_budget_stop_is_not_reported_as_not_run(ref):
+    got = _place([MET] * 10, ref, llm_ran=False, llm_stopped=True)
+    assert got == (None, "LLM_BUDGET_STOPPED")
 
 
 def test_all_judged_has_placement(ref):
@@ -153,6 +159,34 @@ def test_existing_output_refused_before_scoring(tmp_path, monkeypatch, option):
     assert N.main() == 2
     assert called == []
     assert old.read_bytes() == b"old"
+
+
+@pytest.mark.parametrize(
+    ("out", "raw"),
+    [
+        ("a.pdf/sub/o.json", None),  # 상위 경로가 일반 파일
+        (None, "a.pdf/sub"),
+        ("x", "x/raw"),  # 원문 저장이 결과 파일 자리에 폴더를 만든다
+        ("x", "x"),
+    ],
+)
+def test_unwritable_output_refused_before_scoring(tmp_path, monkeypatch, out, raw):
+    pdf = tmp_path / "a.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    called = []
+    monkeypatch.setattr(N, "score_pdf", lambda *a, **k: called.append(a))
+    monkeypatch.delenv("RAW_ROOT", raising=False)
+    argv = ["axis4_new", str(pdf), "--with-llm", "--budget-usd", "0.1"]
+    for option, value in (("--out", out), ("--save-raw", raw)):
+        argv += [option, str(tmp_path / value)] if value else []
+    monkeypatch.setattr("sys.argv", argv)
+
+    assert N.main() == 2
+    assert called == []
+
+
+def test_output_beside_raw_dir_allowed(tmp_path):
+    N.axis4_llm.check_out_path(tmp_path / "r/o.json", tmp_path / "r/raw")
 
 
 @pytest.mark.skipif(

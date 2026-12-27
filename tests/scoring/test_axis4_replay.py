@@ -8,7 +8,14 @@ import pytest
 
 from signal_pipeline.scoring import axis4_llm, axis4_new
 from signal_pipeline.scoring import axis4_replay as RP
-from signal_pipeline.scoring.axis4_rules import ITEMS, DocInput, LlmRow, SectionRow
+from signal_pipeline.scoring.axis4_rules import (
+    ITEMS,
+    MET,
+    DocInput,
+    Judgment,
+    LlmRow,
+    SectionRow,
+)
 
 RAW_ROOT = os.environ.get("RAW_ROOT")
 
@@ -157,3 +164,40 @@ def test_raw_dir_new_or_empty_allowed(tmp_path):
     file.write_bytes(b"")
     with pytest.raises(ValueError, match="--save-raw"):
         axis4_llm.check_raw_dir(file)
+
+
+def _replay_doc(items):
+    empty = DocInput(1, (), {}, etf_confirmed=False, etf_by_name=False)
+    return {
+        "document_id": 1,
+        "rcept_no": "20260901000001",
+        "input": json.loads(json.dumps(RP._doc_json(empty))),
+        "expected": [{"payload": {"item": i}, "reason_code": None} for i in items],
+        "export_sections": [],
+    }
+
+
+REPLAY_HEADER = {
+    "keyword_asset": {"sha256": axis4_new.OFFICIAL_KEYWORD_SHA},
+    "official_csv_sha256": "0" * 64,
+}
+
+
+@pytest.mark.parametrize("items", [ITEMS[:-1], (*ITEMS, "x"), ITEMS[::-1]])
+def test_replay_refuses_wrong_expected_items(items):
+    with pytest.raises(ValueError, match="10항목"):
+        RP.replay(REPLAY_HEADER, [_replay_doc(items)])
+
+
+def test_replay_reports_section_missing_from_snapshot(monkeypatch):
+    """새 판정의 근거 절이 스냅숏에 없어도 멈추지 않고 불일치 요약을 낸다."""
+    evidence = ({"section_id": 9, "char_start": 0, "char_end": 1},)
+    monkeypatch.setattr(
+        RP,
+        "judge_document",
+        lambda *a: [Judgment(item=i, status=MET, evidence=evidence) for i in ITEMS],
+    )
+    result = RP.replay(REPLAY_HEADER, [_replay_doc(ITEMS)])
+    assert result["equal"] == 0
+    assert not result["csv_equal"]
+    assert "20260901000001" in result["csv_error"]
