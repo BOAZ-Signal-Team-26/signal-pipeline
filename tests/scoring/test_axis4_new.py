@@ -64,7 +64,7 @@ def test_not_extracted_gives_ten_undetermined_and_no_placement(ref):
     )
     assert out["part_a"]["counts"]["UNDETERMINED"] == len(ITEMS)
     assert (out["placement"], out["placement_reason"]) == (None, "NOT_EXTRACTED")
-    assert out["part_a"]["sections"][0]["section"] == N.NO_SECTION
+    assert len(out["part_a"]["sections"]) == 8
     assert out["part_b"]["status"] == "UNSUPPORTED"
 
 

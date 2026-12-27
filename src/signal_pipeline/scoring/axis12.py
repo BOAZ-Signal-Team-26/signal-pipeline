@@ -189,7 +189,23 @@ class BodyTexts:
     term: str = ""  # 쪽 머리글·쪽 번호만 제외
 
 
-def body_texts(text: str, structure: Mapping) -> BodyTexts:
+@dataclass(frozen=True)
+class BodyRegions:
+    """본문 범위와 뺄 구간. 위치는 모두 text.txt 기준 글자 위치."""
+
+    source: str  # sections, parts, 없음
+    ranges: Sequence[Region] = ()
+    furniture: Sequence[Region] = ()  # 쪽 머리글·쪽 번호
+    titles: Sequence[Region] = ()
+    tables: Sequence[Region] = ()
+    tables_without_sentences: Sequence[Region] = ()
+
+    @property
+    def asl_removed(self) -> list[Region]:
+        return [*self.tables_without_sentences, *self.furniture, *self.titles]
+
+
+def body_regions(text: str, structure: Mapping) -> BodyRegions:
     sections, parts = body_sections(structure), structure["parts"]
     if sections:
         source = "sections"
@@ -199,7 +215,7 @@ def body_texts(text: str, structure: Mapping) -> BodyTexts:
         source = "parts"
         ranges = [(parts[0]["char_start"], parts[-1]["char_end"])]
     else:
-        return BodyTexts("없음")
+        return BodyRegions("없음")
     titles = [
         (s["title_char_start"], s["title_char_end"])
         for s in sections
@@ -213,15 +229,27 @@ def body_texts(text: str, structure: Mapping) -> BodyTexts:
     ]
     furniture += missed_page_numbers(text, structure["page_starts"], furniture)
     tables = [b for b in blocks if b["kind"] == "table"]
-    all_tables = [(b["char_start"], b["char_end"]) for b in tables]
-    no_sentence = [
-        (b["char_start"], b["char_end"]) for b in tables if not b["has_sentences"]
-    ]
-    return BodyTexts(
+    return BodyRegions(
         source,
-        asl=cut_text(text, ranges, no_sentence + furniture + titles),
-        asl_comparison=cut_text(text, ranges, all_tables + furniture + titles),
-        term=cut_text(text, ranges, furniture),
+        ranges,
+        furniture,
+        titles,
+        tables=[(b["char_start"], b["char_end"]) for b in tables],
+        tables_without_sentences=[
+            (b["char_start"], b["char_end"]) for b in tables if not b["has_sentences"]
+        ],
+    )
+
+
+def body_texts(text: str, structure: Mapping) -> BodyTexts:
+    r = body_regions(text, structure)
+    if r.source == "없음":
+        return BodyTexts(r.source)
+    return BodyTexts(
+        r.source,
+        asl=cut_text(text, r.ranges, r.asl_removed),
+        asl_comparison=cut_text(text, r.ranges, [*r.tables, *r.furniture, *r.titles]),
+        term=cut_text(text, r.ranges, r.furniture),
     )
 
 

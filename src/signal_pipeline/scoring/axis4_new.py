@@ -56,7 +56,6 @@ SCORING_TEXT = {
 # 비ETF는 가장 이른 것이 5,919자. 800~2,000자에서 101건 모두 맞고 오탐 0건이라 양쪽 여유가 있는 1,500자
 COVER_HEAD = 1500
 JUDGED = {MET, UNMET, NOT_APPLICABLE}
-NO_SECTION = "출처 절 없음"
 LOCAL_PDF = "raw/dart/LOCAL/body_pdf__v1.pdf"  # 임시 폴더 안 복사 위치(일괄 처리와 같은 경로 형식)
 
 
@@ -143,6 +142,7 @@ def _judgment_json(j: Judgment, by_id: Mapping[int, Mapping]) -> dict:
         "notes": j.notes,
         "evidence": [
             {
+                "section_seq": by_id[e["section_id"]]["section_seq"],
                 "section": section_label(by_id[e["section_id"]]),
                 "char_start": e["char_start"],
                 "char_end": e["char_end"],
@@ -155,27 +155,28 @@ def _judgment_json(j: Judgment, by_id: Mapping[int, Mapping]) -> dict:
     }
 
 
+def status_counts(judgments: Sequence[Judgment]) -> dict[str, int]:
+    return {s: sum(j.status == s for j in judgments) for s in VALUE_TEXT}
+
+
 def group_by_section(
     judgments: Sequence[Judgment], rows: Sequence[Mapping]
 ) -> list[dict]:
-    """판정을 근거 절(없으면 검사한 절) 첫 번째 기준으로 묶는다. 절 순서대로. 숫자 점수는 붙이지 않음."""
+    """판정을 점검표 출처 절(항목마다 고정)로 묶는다. 점검표 항목 순서대로. 숫자 점수는 붙이지 않음.
+
+    근거 문장이 나온 절은 판정의 evidence에 남는다. counts로 「3개 중 1개 없음」을 표시한다.
+    """
     by_id = {r["section_id"]: r for r in rows}
-    groups: dict[int | None, list[dict]] = {}
+    groups: dict[str, list[Judgment]] = {}
     for j in judgments:
-        ids = list(dict.fromkeys(e["section_id"] for e in j.evidence)) or list(
-            j.checked_section_ids
-        )
-        groups.setdefault(ids[0] if ids else None, []).append(_judgment_json(j, by_id))
-    order = sorted(
-        groups, key=lambda k: (k is None, by_id[k]["section_seq"] if k else 0)
-    )
+        groups.setdefault(axis4_store.ITEM_SECTIONS[j.item], []).append(j)
     return [
         {
-            "section": section_label(by_id[k]) if k else NO_SECTION,
-            "title": by_id[k]["section_title"] if k else None,
-            "judgments": groups[k],
+            "section": section,
+            "counts": status_counts(group),
+            "judgments": [_judgment_json(j, by_id) for j in group],
         }
-        for k in order
+        for section, group in groups.items()
     ]
 
 
@@ -190,6 +191,7 @@ def placement_for(
     judgments: Sequence[Judgment],
     *,
     llm_ran: bool,
+    llm_stopped: bool = False,
     grade: int | None,
     etf: bool,
     corp_code: str | None,
@@ -198,6 +200,8 @@ def placement_for(
     """(위치, 위치를 내지 않은 사유). 10항목이 모두 판정됐을 때만 위치를 낸다."""
     if judgments[0].reason_code == "DOCUMENT_NOT_EXTRACTED":
         return None, "NOT_EXTRACTED"
+    if llm_stopped:
+        return None, "LLM_BUDGET_STOPPED"
     if not llm_ran:
         return None, "LLM_NOT_RUN"
     open_items = [j.item for j in judgments if j.status not in JUDGED]
@@ -221,6 +225,7 @@ def score(
     corp_code: str | None,
     llm: Mapping[str, LlmRow],
     llm_ran: bool,
+    llm_stopped: bool = False,
     ref: axis4_reference.Reference,
 ) -> dict:
     """절 행과 추정값 → 판정·절별 묶음·위치. PDF·파일을 다루지 않는 순수 단계."""
@@ -229,6 +234,7 @@ def score(
     place, reason = placement_for(
         judgments,
         llm_ran=llm_ran,
+        llm_stopped=llm_stopped,
         grade=grade["value"],
         etf=etf["value"],
         corp_code=corp_code,
@@ -236,12 +242,12 @@ def score(
     )
     return {
         "part_a": {
-            "counts": {s: sum(j.status == s for j in judgments) for s in VALUE_TEXT},
+            "counts": status_counts(judgments),
             "sections": group_by_section(judgments, rows),
         },
         "part_b": {
             "status": "UNSUPPORTED",
-            "reason": "축 1·2 계산 코드가 저장소에 없음",
+            "reason": "이 명령은 축 4만 채점함. 축 1·2까지 함께 내려면 scoring.new_doc을 씀",
         },
         "placement": place,
         "placement_reason": reason,
@@ -271,21 +277,63 @@ def _run_llm(
     return llm, axis4_llm.report(ctx, summary) | {"fee_table": fee is not None}
 
 
+def llm_state(requested: bool, has_rows: bool, report: Mapping) -> str:
+    """LLM 단계가 어떻게 끝났는지. 판정 불가 항목의 이유를 화면에서 구분하는 데 쓴다."""
+    if not requested:
+        return "NOT_REQUESTED"
+    if not has_rows:
+        return "SKIPPED_NO_SECTIONS"
+    if report.get("stop_reason"):
+        return "BUDGET_STOPPED"
+    failed = {
+        f["reason_code"] for f in report["fields"].values() if f["status"] == "FAILED"
+    }
+    if "CALL_FAILED" in failed:
+        return "CALL_FAILED"
+    return "PARTIAL" if failed else "COMPLETED"
+
+
+def llm_step(
+    rows: list[dict],
+    work: Path,
+    pdf_sha: str,
+    args: argparse.Namespace,
+    client=None,
+    ctx=None,
+) -> tuple[dict, dict]:
+    """(필드별 선택 행, llm 보고). args.with_llm이 아니거나 절이 없으면 부르지 않는다."""
+    requested = getattr(args, "with_llm", False)
+    llm, report = {}, {"enabled": False, "fields": {}}
+    if requested and rows:
+        etf = estimate_etf(args.etf, args.report_name, rows)["value"]
+        llm, report = _run_llm(rows, work, pdf_sha, etf, args, client, ctx)
+    return llm, report | {"state": llm_state(requested, bool(rows), report)}
+
+
 def score_pdf(pdf: Path, args: argparse.Namespace, client=None, ctx=None) -> dict:
-    """PDF 1건 채점. args.with_llm이면 LLM 4필드를 부른다.
+    """PDF 1건을 추출해 축 4만 채점한다. args.with_llm이면 LLM 4필드를 부른다.
 
     client는 시험용 주입. ctx를 주면 여러 문서가 비용 상한 하나를 함께 쓴다(axis4_replay fresh).
     """
-    ref = axis4_reference.load()
     pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
-    llm, llm_report = {}, {"enabled": False, "fields": {}}
     with tempfile.TemporaryDirectory(prefix="axis4-new-") as tmp:
         record, rows = parse_pdf(pdf, Path(tmp))
-        etf = estimate_etf(args.etf, args.report_name, rows)
-        if getattr(args, "with_llm", False) and rows:
-            llm, llm_report = _run_llm(
-                rows, Path(tmp), pdf_sha, etf["value"], args, client, ctx
-            )
+        llm, report = llm_step(rows, Path(tmp), pdf_sha, args, client, ctx)
+    return score_extracted(pdf, pdf_sha, record, rows, args, llm, report)
+
+
+def score_extracted(
+    pdf: Path,
+    pdf_sha: str,
+    record: Mapping,
+    rows: list[dict],
+    args: argparse.Namespace,
+    llm: Mapping[str, LlmRow],
+    llm_report: dict,
+) -> dict:
+    """추출 결과(parse_pdf)와 LLM 결과(llm_step)로 축 4를 채점한다. LLM은 부르지 않는다."""
+    ref = axis4_reference.load()
+    etf = estimate_etf(args.etf, args.report_name, rows)
     grade = estimate_grade(args.risk_grade, pdf)
     result = score(
         rows,
@@ -294,6 +342,7 @@ def score_pdf(pdf: Path, args: argparse.Namespace, client=None, ctx=None) -> dic
         corp_code=args.corp_code,
         llm=llm,
         llm_ran=llm_report["enabled"] and not llm_report.get("stop_reason"),
+        llm_stopped=bool(llm_report.get("stop_reason")),
         ref=ref,
     )
     return {
@@ -333,8 +382,8 @@ def _inside(path: Path, root: str | None) -> bool:
     return bool(root) and path.resolve().is_relative_to(Path(root).resolve())
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+def add_arguments(ap: argparse.ArgumentParser) -> None:
+    """PDF 1건을 채점하는 명령의 공통 인자(axis4_new, new_doc)."""
     ap.add_argument("pdf", type=Path)
     ap.add_argument("--report-name")
     ap.add_argument("--etf", choices=("auto", "yes", "no"), default="auto")
@@ -356,30 +405,41 @@ def main() -> int:
         type=Path,
         help="--with-llm 응답 원문 저장 폴더(진단용, 새 폴더나 빈 폴더)",
     )
-    args = ap.parse_args()
+
+
+def check_arguments(args: argparse.Namespace) -> None:
+    """채점(유료 호출) 전에 막아야 할 입력이면 ValueError."""
     if not args.pdf.is_file():
-        print(f"PDF가 없음: {args.pdf}", file=sys.stderr)
-        return 2
+        raise ValueError(f"PDF가 없음: {args.pdf}")
     root = os.environ.get("RAW_ROOT")
     if any(p and _inside(p, root) for p in (args.out, args.save_raw)):
-        print("--out·--save-raw는 signal-data(RAW_ROOT) 밖이어야 함", file=sys.stderr)
-        return 2
+        raise ValueError("--out·--save-raw는 signal-data(RAW_ROOT) 밖이어야 함")
     if args.out and args.out.exists():
-        print(f"--out 파일이 이미 있음: {args.out}", file=sys.stderr)
-        return 2
+        raise ValueError(f"--out 파일이 이미 있음: {args.out}")
+    if args.with_llm:
+        axis4_llm.check_budget(args.budget_usd)
+        axis4_llm.check_raw_dir(args.save_raw)
+
+
+def write_result(result: dict, out: Path | None) -> None:
+    text = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
+    if out:
+        write_new(out, text.encode("utf-8"))
+    else:
+        sys.stdout.write(text)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    add_arguments(ap)
+    args = ap.parse_args()
     try:
-        if args.with_llm:
-            axis4_llm.check_budget(args.budget_usd)
-            axis4_llm.check_raw_dir(args.save_raw)
+        check_arguments(args)
         result = score_pdf(args.pdf, args)
     except (ValueError, RuntimeError) as error:
         print(f"오류: {error}", file=sys.stderr)
         return 2
-    text = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
-    if args.out:
-        write_new(args.out, text.encode("utf-8"))
-    else:
-        sys.stdout.write(text)
+    write_result(result, args.out)
     return 1 if result["llm"].get("stop_reason") else 0
 
 
