@@ -5,12 +5,20 @@ description = "BOAZ Signal 투자설명서 수집·파싱·채점·추출 파이
 requires-python = ">=3.12"
 dependencies = [
     "httpx>=0.28.1",
+    "kiwipiepy==0.24.1",
+    "kiwipiepy-model==0.24.0",
     "pdfplumber>=0.11.10",
     "psycopg[binary]>=3.3.6",
 ]
 
 [dependency-groups]
+# 새 투자설명서 채점 서버(serving/new_doc_api.py). 서버에는 uv sync --no-dev --group api로 설치
+api = [
+    "fastapi>=0.121",
+    "uvicorn>=0.38",
+]
 dev = [
+    { include-group = "api" },
     "pre-commit>=4",
     "pytest>=9.1.1",
     "ruff>=0.16.9",
