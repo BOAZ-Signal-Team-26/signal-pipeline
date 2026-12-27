@@ -7,7 +7,7 @@
 
 사용: uv run python -m signal_pipeline.scoring.new_doc 본문.pdf --terms <700선 단어목록 CSV> \\
         --kiwi-dict <Kiwi 등록 단어 파일> [--out 결과.json] [--with-llm --budget-usd 0.1] [axis4_new의 다른 인자]
-종료 코드: 0 = 두 채점이 끝까지 실행됨, 1 = 일부만 실행됨(결과는 나옴), 2 = 입력 오류
+종료 코드: 0 = 두 채점이 끝까지 실행됨, 1 = 일부만 실행됨(결과는 나옴), 2 = 입력 오류, 3 = 쪽수 초과(--max-pages)
 """
 
 from __future__ import annotations
@@ -19,6 +19,8 @@ import sys
 import tempfile
 from collections.abc import Callable, Mapping
 from pathlib import Path
+
+import pdfplumber
 
 from signal_pipeline.extraction.bedrock import BedrockClient
 from signal_pipeline.scoring import (
@@ -43,6 +45,7 @@ LLM_TIMEOUT = 60.0  # 호출 1회 제한 시간(초). 화면에서 기다리는 
 COMPLETED = "COMPLETED"
 NOT_RUN = "NOT_RUN"
 FAILED = "FAILED"
+EXIT_TOO_MANY_PAGES = 3
 NOT_EXTRACTED = "DOCUMENT_NOT_EXTRACTED"  # axis4_rules와 같은 사유 코드
 
 
@@ -218,6 +221,16 @@ def finished(result: Mapping) -> bool:
     )
 
 
+def page_count(pdf: Path) -> int | None:
+    """쪽수. 읽을 수 없는 PDF면 None(추출 단계에서 실패 사유가 나온다)."""
+    try:
+        with pdfplumber.open(pdf) as doc:
+            return len(doc.pages)
+    except Exception:
+        log.exception("쪽수를 셀 수 없음")
+        return None
+
+
 def add_arguments(ap: argparse.ArgumentParser) -> None:
     axis4_new.add_arguments(ap)
     ap.add_argument(
@@ -226,6 +239,7 @@ def add_arguments(ap: argparse.ArgumentParser) -> None:
         help="700선 단어목록 CSV. 없으면 읽기 난이도를 계산하지 않음",
     )
     ap.add_argument("--kiwi-dict", type=Path, help="700선 Kiwi 등록 단어 파일")
+    ap.add_argument("--max-pages", type=int, help="쪽수가 이보다 많으면 채점하지 않음")
 
 
 def main() -> int:
@@ -239,8 +253,12 @@ def main() -> int:
     except ValueError as error:
         print(f"오류: {error}", file=sys.stderr)
         return 2
+    pages = page_count(args.pdf) if args.max_pages else None
+    if pages and pages > args.max_pages:
+        print(f"오류: {pages}쪽(상한 {args.max_pages}쪽)", file=sys.stderr)
+        return EXIT_TOO_MANY_PAGES
     result = score_document(
-        args.pdf, args, on_step=lambda s: print(STEPS[s], file=sys.stderr)
+        args.pdf, args, on_step=lambda s: print(STEPS[s], file=sys.stderr, flush=True)
     )
     axis4_new.write_result(result, args.out)
     return 0 if finished(result) else 1

@@ -671,6 +671,30 @@ uv run python -m signal_pipeline.scoring.new_doc 투자설명서.pdf \
 - 실측(12월 27일): 원본 PDF 6건에서 기존 `axis4_new`의 판정과 모두 같고, LLM을 뺀 실행 시간은 4~30초. 56건에서 용어 1,440개의 위치가 모두 원문과 같고, 긴 문장 148개의 시작 위치가 모두 원문과 같음. 실제 LLM을 켠 1건은 4회 호출에 0.025달러, 전체 36초
 - 한계: 쪽을 넘는 문장은 축 1 계산 규칙에 따라 두 문장으로 나뉜다. 긴 문장에는 표가 섞여 한 문장으로 잡힌 것도 들어 있다
 
+### 채점 서버(`serving/new_doc_api.py`)
+
+새 투자설명서 채점 화면이 PDF를 보내고 결과를 받는 웹 서버(이슈 #147). `new_doc`을 별도 프로세스로 실행하므로 결과는 명령행과 같다.
+
+| 요청 | 응답 |
+|---|---|
+| `POST /api/documents`(본문에 PDF를 그대로 담음. 선택 인자 `report_name`, `etf`, `risk_grade`, `corp_code`) | 202, 접수 번호(`id`)와 단계 목록(`steps`) |
+| `GET /api/documents/{id}` | `status`(`RUNNING`, `DONE`, `FAILED`), 지금 단계(`step`), 실패 사유(`error`), 결과(`result`) |
+| `GET /api/health` | 서버 상태. 비밀번호 없음 |
+
+- 비밀번호는 `Authorization: Bearer <비밀번호>` 헤더로 보낸다. 화면은 접수한 뒤 1~2초마다 상태를 조회한다
+- 거절할 때는 `detail.code`와 화면에 보여 줄 문장(`detail.message`)을 낸다: `UNAUTHORIZED`(401), `NOT_PDF`(415), `TOO_LARGE`(413, 30MB 초과), `BUSY`(429, 다른 문서를 채점 중), `DAILY_LIMIT`(429, 하루 비용 상한), `NOT_FOUND`(404)
+- 접수한 뒤 실패한 이유는 `error.code`로 낸다: `TOO_MANY_PAGES`(300쪽 초과), `TIMEOUT`(10분 초과), `SCORING_FAILED`
+- `DONE`이어도 채점이 일부만 됐을 수 있다. 화면은 결과의 `disclosure.state`, `reading.state`, `llm.state`를 함께 확인한다. 글자를 읽을 수 없는 PDF는 `DONE`이고 `extraction.status`가 `EXTRACT_OK`가 아니다
+- LLM 비용: 문서당 0.05달러를 먼저 잡고 끝나면 실제 비용으로 바꾼다. 날짜(한국 시각)별 금액을 파일에 남겨 서버를 다시 시작해도 이어진다. 채점이 비정상으로 끝나면 먼저 잡은 0.05달러가 그대로 남는다
+- 올린 PDF는 채점이 끝나면 지운다. 결과는 서버 메모리에 최근 20건만 두며, 서버를 다시 시작하면 사라진다
+- 배포할 때 지킬 것: systemd로 실행하고 `PrivateTmp=yes`를 켠다(`KillMode`는 기본값). 서버를 끄면 채점 프로세스와 임시 파일이 함께 정리된다. 서버 접속은 CloudFront에서 오는 것만 허용한다
+- 서버 프로세스는 1개만 띄운다. 설정이 빠졌거나 700선 파일의 내용이 다르면 서버가 시작하지 않는다. 환경 변수는 `new_doc_api.py` 머리말 참고
+
+```bash
+uv sync --no-dev --group api
+uv run --no-dev python -m signal_pipeline.serving.new_doc_api --port 8000
+```
+
 ### 실측 결과(12월 20일)
 
 | 확인 | 대상 | 결과 |

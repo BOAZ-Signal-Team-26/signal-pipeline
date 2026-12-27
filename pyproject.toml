@@ -12,7 +12,13 @@ dependencies = [
 ]
 
 [dependency-groups]
+# 새 투자설명서 채점 서버(serving/new_doc_api.py). 서버에는 uv sync --no-dev --group api로 설치
+api = [
+    "fastapi>=0.121",
+    "uvicorn>=0.38",
+]
 dev = [
+    { include-group = "api" },
     "pre-commit>=4",
     "pytest>=9.1.1",
     "ruff>=0.16.9",
